@@ -411,7 +411,7 @@
     justify-content:center;
     gap:clamp(8px,1.25vw,22px);
     font:600 clamp(11px,.92vw,14px)/1.4 'DM Sans',sans-serif;
-    color:#e8ddf8;
+    color:#2B2230;
   }
   #home.hero.mk-unified-hero .mk-home-legend {display:flex;align-items:center;gap:8px}
   #home.hero.mk-unified-hero .mk-legend-chip {
@@ -444,9 +444,9 @@
     padding:clamp(10px,.8vw,14px)!important;
     overflow:auto!important;
     z-index:12!important;
-    border:1px solid rgba(204,171,255,.27)!important;
+    border:1px solid #E3D6C0!important;
     border-radius:14px!important;
-    background:rgba(22,15,40,.88)!important;
+    background:#F1E8D8!important;
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
     box-shadow:0 12px 30px rgba(4,2,12,.26)!important;
@@ -580,7 +580,7 @@
     gap:8px!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-welcome-transcript summary {
-    color:#8a5fbb!important;
+    color:#7A4E6D!important;
     font-size:12px!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-socials.mk-socials-top {
