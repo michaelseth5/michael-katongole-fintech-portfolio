@@ -1,70 +1,46 @@
-/* Consolidated homepage and Featured Projects styles. No changes to other routes. */
 
-/* Shared hero geometry, mobile/tablet first. Existing colors and interactions remain. */
-:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel > p{ text-align:center!important;max-width:100%;overflow-wrap:break-word;text-wrap:pretty; }
-:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel .subtitle{ text-align:center!important; }
-:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-copy{height:auto!important;min-height:0!important;overflow:visible!important;}
-:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel[hidden]{display:none!important;}
-@media(max-width:1199px){
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) > .mk-unified-identity{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:auto!important;max-width:100%!important;gap:16px!important;text-align:center!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;width:100%!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity .hero-headshot{width:clamp(108px,19vw,180px)!important;height:clamp(128px,23vw,216px)!important;object-fit:cover!important;object-position:center top!important;margin:0 auto!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1{font-size:clamp(34px,5vw,68px)!important;line-height:1.05!important;text-align:center!important;overflow-wrap:anywhere!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs,:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top,:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-hero-action-group{justify-content:center!important;}
-}
+/* Home identity v2: separate from superseded hero geometry. */
+#home .home-profile-v2{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"eyebrow" "heading" "roles" "actions" "social";gap:18px;width:100%;min-width:0;align-content:center;justify-self:center;text-align:center;color:#2b2230}
+#home .home-profile-eyebrow{grid-area:eyebrow;display:flex;align-items:center;justify-content:center;gap:8px;min-width:0}
+#home .home-profile-kicker{font:700 11px/1.5 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#74536f}
+#home .home-profile-heading{grid-area:heading;display:flex;flex-direction:column;align-items:center;gap:18px;min-width:0}
+#home .home-profile-photo{display:block;width:clamp(135px,26vw,205px);height:clamp(160px,30vw,245px);max-width:100%;object-fit:cover;object-position:center top;border-radius:24px;box-shadow:0 12px 30px #43283730}
+#home .home-profile-name{margin:0;min-width:0;font:750 clamp(38px,6vw,68px)/1.02 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.055em;color:#2b2230;overflow-wrap:normal}
+#home .home-profile-greeting{display:block;font-size:.5em;line-height:1.2;letter-spacing:-.03em}
+#home .home-profile-name-text{display:block;color:#8250ad;background:linear-gradient(105deg,#7547ad,#af69de 45%,#6f46ad);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#home .home-profile-v2>.hero-roles{grid-area:roles;min-width:0;width:100%;margin:0}
+#home .home-profile-v2 .hero-role-tabs{justify-content:center!important;flex-wrap:wrap!important;overflow:visible!important;mask-image:none!important}
+#home .home-profile-v2 .hero-role-copy{height:auto!important;min-height:0!important;overflow:visible!important}
+#home .home-profile-v2 .hero-role-panel[hidden]{display:none!important}
+#home .home-profile-subtitle{color:#2b2230;font-size:clamp(19px,2vw,28px);line-height:1.25;font-weight:600;margin:0 0 10px}
+#home .home-profile-v2 .hero-role-panel>p{color:#514353!important;-webkit-text-fill-color:#514353!important;font-size:clamp(15px,1.2vw,18px);line-height:1.55;margin:0;text-transform:none!important;overflow-wrap:break-word;text-wrap:pretty}
+#home .home-profile-actions{grid-area:actions;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;min-width:0}
+#home .home-profile-work{display:flex;align-items:center}
+#home .home-profile-cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:999px;background:#7a4e6d;color:#faf5ec;font-weight:700;font-size:15px;text-decoration:none}
+#home .home-profile-actions .mk-home-welcome{display:flex!important;flex-wrap:wrap;flex-direction:row!important;align-items:center!important;justify-content:center;width:auto!important;gap:8px!important;padding:0!important;border:0!important;background:transparent!important}
+#home .home-profile-socials{grid-area:social;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;min-width:0}
+#home .home-profile-social-link{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:10px 8px;border:1px solid #c7a4ae;border-radius:999px;background:#faf5ec;color:#58364f;font-size:clamp(12px,1.2vw,18px);font-weight:650;text-decoration:none}
+#home .home-profile-social-link svg{width:clamp(17px,1.5vw,24px);height:clamp(17px,1.5vw,24px);flex:none}
+#home .home-profile-social-word{display:inline}
 @media(min-width:768px) and (max-width:1199px){
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero){grid-template-columns:minmax(0,1fr)!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) > .mk-unified-identity{grid-column:1!important;grid-row:1!important;max-width:720px!important;justify-self:center!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-home-right{grid-column:1!important;grid-row:2!important;height:auto!important;max-width:720px!important;justify-self:center!important;}
+ #home.hero.mk-unified-hero,body.tv-mode .tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero{grid-template-columns:minmax(0,1fr)!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ #home .home-profile-v2{grid-column:1;grid-row:1;max-width:760px}
+ #home.hero.mk-unified-hero .mk-home-right,body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right{grid-column:1!important;grid-row:2!important;height:auto!important}
 }
 @media(min-width:1200px){
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero){height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel > p{text-transform:none!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs{justify-content:flex-start!important;overflow:visible!important;mask-image:none!important;}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top .mk-social-word{display:inline!important;}
+ #home.hero.mk-unified-hero,body.tv-mode .tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero{grid-template-columns:minmax(0,58fr) minmax(0,42fr)!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important}
+ #home .home-profile-v2{grid-column:1;grid-row:1;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);grid-template-areas:"eyebrow eyebrow" "portrait name" "portrait roles" "actions actions" "social social";gap:16px clamp(16px,1.6vw,30px);align-items:start;text-align:left}
+ #home .home-profile-eyebrow{justify-content:flex-start}
+ #home .home-profile-heading{display:contents}
+ #home .home-profile-photo{grid-area:portrait;width:100%;height:clamp(260px,40vh,460px);align-self:stretch;border-radius:clamp(24px,2.2vw,40px)}
+ #home .home-profile-name{grid-area:name;font-size:clamp(46px,4.5vw,88px);line-height:1.02}
+ #home .home-profile-v2 .hero-role-tabs{justify-content:flex-start!important}
+ #home .home-profile-v2 .hero-role-panel>p{text-align:left!important}
+ #home .home-profile-actions{justify-content:flex-start}
+ #home .home-profile-social-link{min-height:56px}
 }
-
-/* Approved mockup 1: tall portrait alongside the name and role copy.
-   Keep the existing DOM, controls, assets and mobile layout intact. */
-@media(min-width:1200px){
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity{
-  display:grid!important;grid-template-columns:minmax(0, .35fr) minmax(0,.65fr)!important;
-  grid-template-areas:"eyebrow eyebrow" "portrait name" "portrait roles" "actions actions" "social social"!important;
-  grid-template-rows:auto auto minmax(0,auto) auto auto!important;height:auto!important;justify-content:stretch!important;gap:clamp(12px,1.8vh,20px) clamp(18px,1.8vw,34px)!important;
-  align-items:start!important;align-content:start!important;min-width:0!important;width:100%!important;max-width:none!important;
- }
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.eyebrowline{grid-area:eyebrow;margin:0!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity{display:contents!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity .hero-headshot{
-  grid-area:portrait;align-self:stretch!important;width:100%!important;max-width:none!important;
-  height:clamp(300px,43vh,470px)!important;min-height:0!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center top!important;
-  border-radius:clamp(24px,2.4vw,44px)!important;margin:0!important;box-shadow:0 14px 36px rgba(67,40,55,.19)!important;
- }
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1{
-  grid-area:name;align-self:start!important;font-size:clamp(48px,min(5.5vw,9vh),106px)!important;line-height:.98!important;
-  letter-spacing:-.055em!important;min-width:0!important;max-width:100%!important;margin:0!important;white-space:normal!important;overflow-wrap:anywhere!important;
- }
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1 .mk-title-solid{font-size:.48em!important;line-height:1.1!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1 .mk-title-glow{display:block!important;white-space:normal!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.hero-roles{grid-area:roles;min-width:0!important;width:100%!important;margin:0!important;align-self:start}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0 0 12px!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs button{font-size:clamp(12px,.93vw,17px)!important;padding:10px 13px!important;white-space:nowrap}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel .subtitle{font-size:clamp(20px,1.7vw,33px)!important;line-height:1.16!important;margin-bottom:8px!important;max-width:none!important;text-align:left!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel>p{font-size:clamp(13px,1.05vw,19px)!important;line-height:1.5!important;max-width:none!important;margin:0!important;text-align:left!important;padding:0 0 0 12px!important;border-left:2px solid #ae87d8}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.mk-hero-action-group{grid-area:actions;display:flex!important;flex-wrap:wrap!important;gap:12px 22px!important;align-items:center!important;margin:0!important;width:100%!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-hero-action-group .actions{margin:0!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-hero-action-group .actions .btn.primary{font-size:clamp(15px,1.12vw,20px)!important;padding:14px 24px!important;min-height:48px!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.mk-socials-top{grid-area:social;display:flex!important;flex-wrap:nowrap!important;width:100%!important;max-width:none!important;gap:clamp(10px,1.1vw,20px)!important;margin:0!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top .mk-social-link{flex:1 1 0!important;width:auto!important;height:auto!important;border-radius:999px!important;min-width:0!important;min-height:clamp(48px,6.4vh,66px)!important;font-size:clamp(15px,1.2vw,22px)!important;padding:12px 16px!important;gap:12px!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top .mk-social-link svg{width:clamp(20px,1.6vw,28px)!important;height:clamp(20px,1.6vw,28px)!important}
-}
-@media(min-width:1200px) and (max-height:790px){
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity .hero-headshot{height:clamp(270px,40vh,340px)!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1{font-size:clamp(44px,min(4.8vw,8vh),85px)!important}
- :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity{row-gap:10px!important}
-}
-
-
+@media(max-width:767px){#home .home-profile-v2{max-width:480px;padding:8px 0}#home .home-profile-name{font-size:clamp(36px,9vw,52px)}#home .home-profile-socials{gap:6px}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#home :is(.home-profile-cta,.home-profile-social-link){transition:transform .22s ease,box-shadow .22s ease}#home :is(.home-profile-cta,.home-profile-social-link):hover{transform:translateY(-4px);box-shadow:0 8px 20px #7a4e6d35}}
 /* Move education into Craft, let the NYC map occupy the entire next row. */
 #portfolio-intro-grid .mk-bento-layout {
   grid-template-columns:repeat(12,minmax(0,1fr))!important;
