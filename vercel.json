@@ -17,5 +17,7 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "python3 scripts/build-styles.py",
+  "outputDirectory": "."
 }
