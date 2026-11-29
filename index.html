@@ -1958,7 +1958,7 @@ main{
  #achievements .dev-logo-frame{height:105px!important;flex-basis:105px!important}
  #achievements .dev-track>.dev-program h3{font-size:13px!important}
 }
-</style><link rel="stylesheet" href="globe.css?v=44f5bb39095213d4"/><link rel="stylesheet" href="ux.css"/><link rel="stylesheet" href="polish.css"/><link rel="stylesheet" href="homepage-fixes.css"/><link rel="stylesheet" href="globe-teaser.css"/><link rel="stylesheet" href="hero-legibility.css"/><link rel="stylesheet" href="hobbies-caption.css"/>
+</style><link rel="stylesheet" href="globe.css?v=44f5bb39095213d4"/><link rel="stylesheet" href="ux.css?v=20261129-cleanup1"/><link rel="stylesheet" href="polish.css?v=20261129-cleanup1"/><link rel="stylesheet" href="homepage-fixes.css?v=20261129-cleanup1"/><link rel="stylesheet" href="globe-teaser.css?v=20261129-cleanup1"/><link rel="stylesheet" href="hero-legibility.css?v=20261129-cleanup1"/><link rel="stylesheet" href="hobbies-caption.css?v=20261129-cleanup1"/>
 <style>
 /* Compact Experience quadrant layout - Education intentionally untouched. */
 @media (min-width: 760px) {
@@ -2060,8 +2060,8 @@ main{
 #listening-reading .mk-literature-hero .highlight{color:#a368c8!important;}
 #listening-reading .mk-literature-hero p{max-width:740px;margin-left:auto;margin-right:auto;color:#675974!important;text-align:center;}
 </style><link rel="stylesheet" href="hover-personalities.css?v=d3656616b9c51c65"/><link rel="stylesheet" href="listening-reading.css?v=7f01a3fa2f70c662"/>
-<link rel="stylesheet" href="centered-ui-mindset.css"/>
-<link rel="stylesheet" href="networking-presentation.css"/><style>
+<link rel="stylesheet" href="centered-ui-mindset.css?v=20261129-cleanup1"/>
+<link rel="stylesheet" href="networking-presentation.css?v=20261129-cleanup1"/><style>
 /* Extra breathing room between the midnight hero and the editorial about section. */
 .mk-purple-section-transition{
   display:block;
@@ -2072,7 +2072,7 @@ main{
 @media(max-width:700px){
   .mk-purple-section-transition{height:clamp(56px, 12vw, 90px)}
 }
-</style><link rel="stylesheet" href="connect-chatbot.css"/><style>
+</style><link rel="stylesheet" href="connect-chatbot.css?v=20261129-cleanup1"/><style>
 /* NYC radar: wider scan and larger, faster pulsing rings. */
 #portfolio-intro-grid .mk-nyc-radar-sweep{
   width:26%!important;
@@ -2230,40 +2230,6 @@ main{
 </style><style id="welcome-purple-gap">/* Preserve one inch of purple breathing room below the welcome/feedback bar. */
 #site-preview-notice{margin-bottom:96px!important}
 @media(max-width:600px){#site-preview-notice{margin-bottom:64px!important}}
-</style><style id="hero-scale-2026">
-/* Enlarged midnight hero: more breathing room for identity and financial globe. */
-@media (min-width: 1101px) {
-  main > #home.container.hero {
-    width:min(1440px,calc(100% - 64px))!important;
-    max-width:none!important;
-    min-height:830px!important;
-    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
-    gap:38px!important;
-    padding:96px clamp(34px,3.4vw,62px) 104px!important;
-  }
-  #home .globe-wrap {height:660px!important;min-width:0}
-  #home .demo-hero-identity {gap:28px}
-  #home .demo-hero-identity .hero-headshot {
-    width:190px!important;height:220px!important;
-    border-radius:22px;object-fit:cover;object-position:center top;
-  }
-  #home .demo-hero-identity h1 {font-size:clamp(45px,4.1vw,78px)}
-}
-@media (min-width:701px) and (max-width:1100px){
-  main > #home.container.hero{width:calc(100% - 48px)!important;min-height:740px!important;padding:76px 30px 84px!important;gap:22px!important}
-  #home .demo-hero-identity .hero-headshot{width:158px!important;height:180px!important;object-fit:cover;object-position:center top}
-  #home .globe-wrap{height:540px!important}
-}
-@media (max-width:700px){
-  main > #home.container.hero{width:calc(100% - 28px)!important;padding:52px 22px 60px!important;min-height:0!important}
-  #home .demo-hero-identity .hero-headshot{width:118px!important;height:144px!important;object-fit:cover;object-position:center top}
-  #home .demo-hero-identity{gap:15px}
-  #home .globe-wrap{height:400px!important}
-}
-@media (max-width:390px){
-  #home .demo-hero-identity .hero-headshot{width:100px!important;height:126px!important}
-  #home .demo-hero-identity h1{font-size:clamp(29px,7.2vw,38px)!important}
-}
 </style><style id="apple-market-hover-glow">
 /* Scoped Apple-inspired glass ticker; dramatic violet illumination only on interaction. */
 #markets.preview-markets{
@@ -2554,138 +2520,11 @@ main{
  .apple-nav-indicator{height:43.2px!important}
 }
 </style>
-<style id="mk-home-bento-desktop-redesign">
-/* Move education into Craft, let the NYC map occupy the entire next row. */
-#portfolio-intro-grid .mk-bento-layout {
-  grid-template-columns:repeat(12,minmax(0,1fr))!important;
-  grid-template-rows:175px minmax(530px,auto) minmax(460px,auto)!important;
-  align-items:stretch!important;
-}
-#portfolio-intro-grid .mk-bento-layout > .mk-bento-mindset {
-  grid-column:span 4!important;grid-row:2!important;
-  height:100%!important;min-height:0!important;
-}
-#portfolio-intro-grid .mk-bento-layout > .mk-bento-memories {
-  grid-column:span 4!important;grid-row:2!important;
-  height:100%!important;min-height:0!important;
-}
-#portfolio-intro-grid .mk-bento-layout > .mk-bento-craft {
-  grid-column:span 4!important;grid-row:2!important;
-  height:100%!important;min-height:0!important;
-  display:flex!important;flex-direction:column!important;
-  padding:23px!important;text-align:center!important;
-}
-#portfolio-intro-grid .mk-bento-craft .mk-craft-education {
-  display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;
-  gap:9px!important;width:100%!important;min-width:0!important;
-  border-top:1px solid rgba(117,89,141,.22)!important;
-  padding:17px 7px 15px!important;
-  margin:13px 0 11px!important;
-}
-#portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-eyebrow {
-  position:static!important;font:700 9px/1.5 'Space Grotesk',sans-serif!important;
-  color:#796d86!important;letter-spacing:.13em!important;
-}
-#portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-education-logo {
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  position:static!important;inset:auto!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  background:transparent!important;box-shadow:none!important;
-}
-#portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-education-logo img {
-  width:80px!important;height:80px!important;max-width:80px!important;
-  max-height:80px!important;object-fit:contain!important;display:block!important;
-  filter:none!important;
-}
-#portfolio-intro-grid .mk-bento-craft .mk-craft-education h3 {
-  position:static!important;font:800 clamp(20px,1.65vw,24px)/1.14 'Space Grotesk',sans-serif!important;
-  color:#30263e!important;letter-spacing:-.045em!important;
-  max-width:290px!important;text-align:center!important;
-  margin:0!important;padding:0!important;text-wrap:balance!important;
-}
-#portfolio-intro-grid .mk-bento-craft .mk-craft-education h3 span {
-  color:#9d69c6!important;
-}
-#portfolio-intro-grid .mk-bento-craft > .mk-bento-tech {
-  order:10!important;flex-shrink:0!important;
-  margin:auto -23px -23px!important;
-  border-radius:0 0 19px 19px!important;
-  min-height:35px!important;align-items:center!important;
-}
-#portfolio-intro-grid .mk-bento-craft > a {
-  margin-top:12px!important;margin-bottom:19px!important;
-  align-self:center!important;
-}
-#portfolio-intro-grid .mk-bento-layout > .mk-nyc-map-card {
-  grid-column:1 / -1!important;grid-row:3!important;
-  min-height:480px!important;height:480px!important;
-  align-self:stretch!important;border-radius:20px!important;
-  border:1px solid #ded6e7!important;
-  box-shadow:0 1px 1px rgba(49,34,71,.06),0 12px 24px rgba(40,30,60,.06)!important;
-}
-#portfolio-intro-grid .mk-nyc-map-canvas.mk-nyc-aerial-image {
-  background-position:50% 51%!important;background-size:cover!important;
-}
-#portfolio-intro-grid .mk-nyc-map-heading {
-  top:20px!important;left:20px!important;padding:15px 18px!important;
-}
-#portfolio-intro-grid .mk-nyc-map-footer {
-  left:20px!important;right:20px!important;bottom:20px!important;
-}
-#portfolio-intro-grid .mk-nyc-map-footer span {
-  font-size:10px!important;padding:9px 13px!important;
-}
-body .apple-topbar {
+<style id="home-legacy-nav-position">body .apple-topbar {
   top:max(12px,env(safe-area-inset-top))!important;
   padding-top:2px!important;
   z-index:1000!important;
-}
-@media (min-width:751px) and (max-width:1023px) {
- #portfolio-intro-grid .mk-bento-layout {
-   grid-template-rows:auto!important;
-   grid-template-columns:repeat(12,minmax(0,1fr))!important;
- }
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-mindset {
-   grid-column:span 6!important;grid-row:2!important;min-height:500px!important;
- }
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-memories {
-   grid-column:span 6!important;grid-row:2!important;min-height:500px!important;
- }
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-craft {
-   grid-column:1/-1!important;grid-row:3!important;
-   min-height:420px!important;height:auto!important;
- }
- #portfolio-intro-grid .mk-bento-layout > .mk-nyc-map-card {
-   grid-column:1/-1!important;grid-row:4!important;
-   min-height:420px!important;height:420px!important;
- }
- #portfolio-intro-grid .mk-bento-craft .mk-craft-education{margin:14px auto!important;max-width:450px!important}
-}
-@media (max-width:750px) {
- #portfolio-intro-grid .mk-bento-layout {
-   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-   grid-template-rows:auto!important;gap:12px!important;
- }
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-name {grid-column:1!important;grid-row:1!important;}
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-facts {grid-column:1!important;grid-row:2!important;}
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-mindset {grid-column:1!important;grid-row:3!important;height:auto!important;}
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-memories {grid-column:1!important;grid-row:4!important;min-height:330px!important;height:330px!important;}
- #portfolio-intro-grid .mk-bento-layout > .mk-bento-craft {grid-column:1!important;grid-row:5!important;min-height:0!important;height:auto!important;}
- #portfolio-intro-grid .mk-bento-layout > .mk-nyc-map-card {
-   grid-column:1!important;grid-row:6!important;
-   min-height:310px!important;height:310px!important;
- }
- #portfolio-intro-grid .mk-bento-craft .mk-craft-education h3 {font-size:22px!important;}
- #portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-education-logo img {width:76px!important;height:76px!important;}
- #portfolio-intro-grid .mk-nyc-map-heading {top:10px!important;left:10px!important;padding:9px 11px!important;}
- #portfolio-intro-grid .mk-nyc-map-footer {bottom:10px!important;left:10px!important;right:10px!important;gap:6px!important;}
- #portfolio-intro-grid .mk-nyc-map-footer span {font-size:8px!important;padding:7px 8px!important;}
-}
-@media(prefers-reduced-motion:reduce){
- #portfolio-intro-grid .mk-nyc-radar-sweep,#portfolio-intro-grid .mk-nyc-radar-rings {animation:none!important;}
-}
-</style>
+}</style>
 
 <style id="mk-financial-disclosure-white-glow">
 /* Financial Disclosure Data Pipeline: bright white halo matching the large project hover treatment. */
@@ -3850,16 +3689,7 @@ body .apple-topbar {
 }
 </style>
 <style id="business-project-hover">#project-details #business-projects .slide-deck-tile{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;position:relative;overflow:visible;grid-template-columns:minmax(115px,28%) minmax(0,1fr);text-align:center;align-items:center}#project-details #business-projects .slide-cover{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain!important;align-self:center}#project-details #business-projects .slide-deck-tile:hover,#project-details #business-projects .slide-deck-tile:focus-visible{transform:translateY(-7px);border-color:#66a9ff!important;box-shadow:0 0 0 2px #368bff,0 0 25px rgba(45,130,255,.64),0 16px 30px rgba(0,0,0,.35)!important;z-index:2}#project-details #business-projects .slide-deck-tile:nth-child(2):hover,#project-details #business-projects .slide-deck-tile:nth-child(2):focus-visible{border-color:#ff986d!important;box-shadow:0 0 0 2px #ff7445,0 0 25px rgba(255,107,61,.55),0 16px 30px rgba(0,0,0,.35)!important}@media(max-width:600px){#project-details #business-projects .slide-deck-tile{grid-template-columns:100px minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){#project-details #business-projects .slide-deck-tile{transition:none!important}#project-details #business-projects .slide-deck-tile:hover,#project-details #business-projects .slide-deck-tile:focus-visible{transform:none!important}}</style><link rel="stylesheet" href="home-only-palette.css?v=7"/>
-<style id="fp-static-render-critical">/* Three upright MacBook-style displays, layered like the reference. */
-:root body #projects .fp-stage.fp-static-stack{position:relative!important;width:100%!important;aspect-ratio:16/10!important;height:auto!important;overflow:hidden!important;border-radius:14px!important;background:linear-gradient(135deg,#EBD3BE,#C7A4AE)!important;padding:0!important;isolation:isolate}
-:root body #projects .fp-static-stack .fp-win{display:flex!important;flex-direction:column!important;position:absolute!important;overflow:hidden!important;padding:0!important;border:5px solid #2A1B2C!important;border-bottom-width:8px!important;border-radius:12px 12px 4px 4px!important;background:#fff!important;box-shadow:0 9px 22px #2A1B2C45!important;box-sizing:border-box!important;transform:none!important}
-:root body #projects .fp-static-stack .fp-win::before{content:""!important;display:block!important;position:static!important;flex:0 0 15px!important;width:100%!important;height:15px!important;background:radial-gradient(circle at 8px 7px,#ff6058 2px,transparent 2.7px),radial-gradient(circle at 17px 7px,#ffbd2e 2px,transparent 2.7px),radial-gradient(circle at 26px 7px,#28c840 2px,transparent 2.7px),#EDEBF0!important;border-bottom:1px solid #D8CCD0!important}
-:root body #projects .fp-static-stack .fp-win img{display:block!important;width:100%!important;height:0!important;min-height:0!important;flex:1 1 0!important;object-fit:cover!important;object-position:top center!important;background:#fff!important}
-:root body #projects .fp-static-stack .fp-win.fp-back-l{inset:31% auto auto -10%!important;width:69%!important;height:64%!important;opacity:1!important;z-index:1!important;filter:brightness(.78)}
-:root body #projects .fp-static-stack .fp-win.fp-back-r{inset:31% -10% auto auto!important;width:69%!important;height:64%!important;opacity:1!important;z-index:1!important;filter:brightness(.78)}
-:root body #projects .fp-static-stack .fp-win.fp-main{inset:5% 13% auto 13%!important;width:74%!important;height:83%!important;z-index:3!important;filter:none}
-:root body #projects .fp-static-stack::after{content:"";position:absolute;left:9%;right:9%;top:88%;height:4%;background:linear-gradient(#D8D3D6,#A59DA3);border-radius:1px 1px 14px 14px;box-shadow:0 3px 5px #2A1B2C35;z-index:4;pointer-events:none}
-</style>
+
 <style id="warm-plum-tv-chrome" data-version="2">
 /* Warm plum glass: navigation and TV chrome only. */
 .apple-topbar{background:linear-gradient(180deg,#3A2640,#2A1B2C)!important}
@@ -7721,189 +7551,13 @@ body.tv-mode #main-content.tv-stage .tv-page.is-active #contact.section #mk-port
 })();
 </script>
 
-<style id="mk-centered-hero-copy-2026">
-/* Keep the longer Strategy, Data & Markets, and vision copy centered without overflowing. */
-#home #hero-role-strategy>p,
-#home #hero-role-quant>p{
-  box-sizing:border-box;
-  width:100%;
-  max-width:min(100%,580px);
-  margin:clamp(10px,1.5vh,18px) auto 0!important;
-  padding-inline:clamp(6px,1vw,16px);
-  text-align:center!important;
-  text-wrap:pretty;
-  overflow-wrap:break-word;
-  font-size:clamp(12px,1vw,15px);
-  line-height:1.6;
-}
-#home .mk-unified-vision{
-  box-sizing:border-box;
-  max-width:100%;
-  margin-inline:auto;
-  text-align:center;
-}
-#home .mk-unified-vision .mk-vision-kicker{
-  display:block;
-  text-align:center;
-}
-#home .mk-unified-vision .mk-vision-market-statement{
-  box-sizing:border-box;
-  width:100%;
-  max-width:min(100%,570px);
-  margin:clamp(8px,1.2vh,14px) auto 0!important;
-  padding-inline:clamp(6px,1vw,14px);
-  text-align:center!important;
-  text-wrap:pretty;
-  overflow-wrap:break-word;
-  font-size:clamp(12px,1.1vw,16px);
-  line-height:1.55;
-}
-@media(max-width:767px){
- #home #hero-role-strategy>p,#home #hero-role-quant>p{font-size:clamp(12px,3.1vw,14px);line-height:1.5}
- #home .mk-unified-vision .mk-vision-market-statement{font-size:clamp(12px,3.1vw,14px);line-height:1.5}
-}
-</style>
-<style id="featured-projects-cream-dots">
-/* Featured Projects only; preserve all other section backgrounds. */
-:root body #projects.fp,
-:root body.tv-mode .tv-hardware #main-content.tv-stage #projects.fp,
-html.mobile-classic:root body.mk-mobile-route-active #main-content #projects.fp{
- background:radial-gradient(circle at 1px 1px,rgba(72,52,61,.20) 1px,transparent 1.5px),linear-gradient(135deg,#EDE3D7 0%,#DCCFC5 52%,#CBB9B6 100%)!important;
- background-size:18px 18px,100% 100%!important;
- background-repeat:repeat,no-repeat!important;
-}
-:root body #projects.fp::before,:root body #projects.fp::after{background:none!important;box-shadow:none!important;}
-:root body #projects.fp .fp-title{color:#352531!important;-webkit-text-fill-color:#352531!important;text-shadow:none!important}
-:root body #projects.fp .fp-sub,:root body #projects.fp .fp-eyebrow{color:#59434D!important;-webkit-text-fill-color:#59434D!important}
-</style>
 
-<style id="home-expanded-profile">
-/* Larger desktop identity and contact controls, scoped to the home hero. */
-@media(min-width:1100px) and (min-height:650px){
- :root body #home.hero.mk-unified-hero .mk-unified-identity{min-width:0!important;width:100%!important;max-width:none!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity{gap:clamp(20px,1.6vw,32px)!important;margin-block:clamp(12px,1.4vh,22px)!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity .hero-headshot{width:clamp(150px,10.6vw,205px)!important;height:clamp(170px,12.2vw,235px)!important;border-radius:24px!important;object-fit:cover!important;object-position:center top!important;flex-shrink:0!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity h1{font-size:clamp(44px,4.05vw,78px)!important;line-height:1.05!important;min-width:0!important;max-width:100%!important;overflow-wrap:normal!important;letter-spacing:-.055em!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity .mk-title-solid{font-size:.60em!important}
- :root body #home.hero.mk-unified-hero .hero-role-tabs{gap:7px!important}
- :root body #home.hero.mk-unified-hero .hero-role-tabs button{font-size:clamp(14px,.97vw,19px)!important;padding:12px 18px!important}
- :root body #home.hero.mk-unified-hero .hero-role-panel .subtitle{font-size:clamp(26px,2.05vw,40px)!important;max-width:100%!important}
- :root body #home.hero.mk-unified-hero .hero-role-panel>p{font-size:clamp(15px,1.06vw,21px)!important;max-width:100%!important}
- :root body #home.hero.mk-unified-hero .mk-socials-top{width:100%!important;max-width:620px!important;gap:12px!important;margin-top:clamp(14px,2vh,24px)!important}
- :root body #home.hero.mk-unified-hero .mk-socials-top .mk-social-link{flex:1 1 0!important;min-width:0!important;min-height:clamp(46px,5.7vh,60px)!important;padding:12px 18px!important;font-size:clamp(14px,1.02vw,19px)!important;gap:10px!important}
- :root body #home.hero.mk-unified-hero .mk-socials-top .mk-social-link svg{width:22px!important;height:22px!important}
- :root body #home.hero.mk-unified-hero .mk-hero-action-group .actions .btn.primary{font-size:clamp(14px,1.04vw,19px)!important;padding:14px 24px!important;min-height:48px!important}
-}
-@media(min-width:1100px) and (max-height:780px){
- :root body #home.hero.mk-unified-hero .demo-hero-identity .hero-headshot{width:clamp(135px,9.5vw,180px)!important;height:clamp(155px,10.7vw,205px)!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity h1{font-size:clamp(40px,3.7vw,70px)!important}
-}
-</style>
-<style id="home-button-hover-lift">
-/* Restore desktop hover feedback on homepage controls only. */
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link){
-  transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease!important;
-  will-change:transform;
- }
- :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link):hover{
-  transform:translateY(-4px)!important;box-shadow:0 9px 20px rgba(74,43,65,.20)!important;
- }
- :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link):active{
-  transform:translateY(0) scale(.98)!important;box-shadow:0 2px 6px rgba(74,43,65,.12)!important;
- }
-}
-</style>
-<style id="featured-projects-full-width">
-/* Full-width desktop project grid; retain responsive stacking on mobile. */
-@media(min-width:1000px){
- :root body #projects.fp,
- :root body.tv-mode .tv-hardware #main-content.tv-stage #projects.fp{
-  width:100%!important;max-width:none!important;box-sizing:border-box!important;
-  margin-inline:0!important;padding-inline:clamp(24px,3.2vw,60px)!important;
- }
- :root body #projects.fp .fp-list,
- :root body.tv-mode .tv-hardware #main-content.tv-stage #projects.fp .fp-list{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  width:100%!important;max-width:none!important;gap:clamp(16px,1.6vw,32px)!important;
-  margin-inline:auto!important;align-items:stretch!important;
- }
- :root body #projects.fp .fp-list>.fp-card{
-  width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
- }
- :root body #projects.fp .fp-list>.fp-card .fp-frame{width:100%!important;max-width:none!important;min-width:0!important}
-}
-</style>
-<style id="fp-simple-showcase">
-/* Approved cream showcase: three actual webpage screenshots, no laptop bezel. */
-:root body #projects.fp .fp-head{max-width:none!important;margin:0 auto clamp(24px,3vw,48px)!important}
-:root body #projects.fp .fp-title .fp-heading-accent{color:#8b4d80!important;-webkit-text-fill-color:#8b4d80!important}
-:root body #projects.fp .fp-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none!important;width:100%!important;gap:clamp(14px,1.5vw,28px)!important;align-items:stretch!important}
-:root body #projects.fp .fp-list>.fp-card{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;max-width:none!important;padding:clamp(16px,2vw,30px)!important;border:1px solid #e4d8ce!important;border-radius:24px!important;background:linear-gradient(145deg,#fffaf4,#f7eee5)!important;box-shadow:0 9px 22px rgba(67,40,55,.08)!important;overflow:visible!important;isolation:isolate}
-:root body #projects.fp .fp-card .fp-label{margin:0 0 12px!important;color:#74465f!important}
-:root body #projects.fp .fp-card .fp-row{margin:0 0 12px!important;gap:8px!important;min-height:2.7em}
-:root body #projects.fp .fp-card .fp-name{font-size:clamp(22px,2vw,36px)!important;line-height:1.12!important;color:#352531!important;-webkit-text-fill-color:#352531!important}
-:root body #projects.fp .fp-card .fp-star{position:relative!important;z-index:5!important;flex-shrink:0}
-:root body #projects.fp .fp-card .fp-desc{position:relative!important;inset:auto!important;max-width:none!important;width:auto!important;margin:0 0 16px!important;padding-left:12px!important;border-left:3px solid #a46a9c!important;font-size:clamp(13px,1.05vw,18px)!important;line-height:1.5!important;min-height:4.5em;text-align:left!important;text-transform:none!important;color:#51424d!important;-webkit-text-fill-color:#51424d!important;font-weight:500!important}
-:root body #projects.fp .fp-list>.fp-card .fp-frame{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.85!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
-:root body #projects.fp .fp-card .fp-frame .fp-stage.fp-static-stack{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;background:none!important;overflow:visible!important;border-radius:0!important}
-:root body #projects.fp .fp-card .fp-static-stack .fp-win{display:flex!important;flex-direction:column!important;position:absolute!important;overflow:hidden!important;border:1px solid #40343e!important;border-radius:10px!important;background:#fff!important;box-shadow:0 7px 16px rgba(42,27,44,.20)!important;filter:none!important;opacity:1!important;box-sizing:border-box!important}
-:root body #projects.fp .fp-card .fp-static-stack .fp-win::before{content:""!important;display:block!important;flex:0 0 19px!important;height:19px!important;background:radial-gradient(circle at 10px 9px,#ff6058 2.6px,transparent 3px),radial-gradient(circle at 20px 9px,#ffbd2e 2.6px,transparent 3px),radial-gradient(circle at 30px 9px,#28c840 2.6px,transparent 3px),#29262b!important;border:0!important}
-:root body #projects.fp .fp-card .fp-static-stack .fp-win img{display:block!important;width:100%!important;height:0!important;min-height:0!important;flex:1 1 0!important;object-fit:cover!important;object-position:top center!important}
-:root body #projects.fp .fp-card .fp-static-stack .fp-win.fp-main{inset:7% auto auto 21%!important;width:58%!important;height:86%!important;z-index:3!important;transform:none!important}
-:root body #projects.fp .fp-card .fp-static-stack .fp-win.fp-back-l{inset:18% auto auto 1%!important;width:48%!important;height:69%!important;z-index:1!important;transform:rotate(-4deg)!important}
-:root body #projects.fp .fp-card .fp-static-stack .fp-win.fp-back-r{inset:18% 1% auto auto!important;width:48%!important;height:69%!important;z-index:1!important;transform:rotate(4deg)!important}
-:root body #projects.fp .fp-card .fp-static-stack::after{display:none!important;content:none!important}
-:root body #projects.fp .fp-card .fp-tags{margin:14px 0 18px!important;gap:6px!important}
-:root body #projects.fp .fp-card .fp-tags li{font-size:clamp(10px,.75vw,13px)!important;padding:7px 10px!important}
-:root body #projects.fp .fp-card .fp-card-action{align-self:flex-start;margin-top:auto;padding:12px 22px;border-radius:999px;background:#663b59;color:#fff;font-size:14px;font-weight:650;pointer-events:none}
-:root body #projects.fp .fp-card .fp-card-link{z-index:4!important;border-radius:24px!important}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- :root body #projects.fp .fp-list>.fp-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .45s ease!important}
- :root body #projects.fp .fp-list>.fp-card:is(:hover,:focus-within){transform:translateY(-9px)!important;z-index:6!important;border-color:#a65aa0!important;box-shadow:0 0 0 1px #a65aa066,0 18px 38px rgba(139,65,125,.25),0 0 28px rgba(166,90,160,.18)!important}
-}
-@media(max-width:999px){:root body #projects.fp .fp-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:650px){:root body #projects.fp .fp-list{grid-template-columns:minmax(0,1fr)!important}:root body #projects.fp .fp-card .fp-desc{min-height:0}}
-</style>
-<style id="home-approved-portrait-layout">
-/* Approved mockup 1: tall portrait alongside the name and role copy.
-   Keep the existing DOM, controls, assets and mobile layout intact. */
-@media(min-width:1200px) and (min-height:680px){
- :root body #home.hero.mk-unified-hero .mk-unified-identity{
-  display:grid!important;grid-template-columns:minmax(0, .35fr) minmax(0,.65fr)!important;
-  grid-template-areas:"eyebrow eyebrow" "portrait name" "portrait roles" "actions actions" "social social"!important;
-  grid-template-rows:auto auto minmax(0,auto) auto auto!important;gap:clamp(12px,1.8vh,20px) clamp(18px,1.8vw,34px)!important;
-  align-items:start!important;align-content:center!important;min-width:0!important;width:100%!important;max-width:none!important;
- }
- :root body #home.hero.mk-unified-hero .mk-unified-identity>.eyebrowline{grid-area:eyebrow;margin:0!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity{display:contents!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity .hero-headshot{
-  grid-area:portrait;align-self:stretch!important;width:100%!important;max-width:none!important;
-  height:clamp(300px,43vh,470px)!important;min-height:0!important;object-fit:cover!important;object-position:center top!important;
-  border-radius:clamp(24px,2.4vw,44px)!important;margin:0!important;box-shadow:0 14px 36px rgba(67,40,55,.19)!important;
- }
- :root body #home.hero.mk-unified-hero .demo-hero-identity h1{
-  grid-area:name;align-self:start!important;font-size:clamp(48px,min(5.5vw,9vh),106px)!important;line-height:.98!important;
-  letter-spacing:-.055em!important;min-width:0!important;max-width:100%!important;margin:0!important;white-space:normal!important;overflow-wrap:normal!important;
- }
- :root body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-solid{font-size:.48em!important;line-height:1.1!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-glow{display:block!important;white-space:normal!important}
- :root body #home.hero.mk-unified-hero .mk-unified-identity>.hero-roles{grid-area:roles;min-width:0!important;width:100%!important;margin:0!important;align-self:start}
- :root body #home.hero.mk-unified-hero .hero-role-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0 0 12px!important}
- :root body #home.hero.mk-unified-hero .hero-role-tabs button{font-size:clamp(12px,.93vw,17px)!important;padding:10px 13px!important;white-space:nowrap}
- :root body #home.hero.mk-unified-hero .hero-role-panel .subtitle{font-size:clamp(20px,1.7vw,33px)!important;line-height:1.16!important;margin-bottom:8px!important;max-width:none!important;text-align:left!important}
- :root body #home.hero.mk-unified-hero .hero-role-panel>p{font-size:clamp(13px,1.05vw,19px)!important;line-height:1.5!important;max-width:none!important;margin:0!important;text-align:left!important;padding:0 0 0 12px!important;border-left:2px solid #ae87d8}
- :root body #home.hero.mk-unified-hero .mk-unified-identity>.mk-hero-action-group{grid-area:actions;display:flex!important;flex-wrap:wrap!important;gap:12px 22px!important;align-items:center!important;margin:0!important;width:100%!important}
- :root body #home.hero.mk-unified-hero .mk-hero-action-group .actions{margin:0!important}
- :root body #home.hero.mk-unified-hero .mk-hero-action-group .actions .btn.primary{font-size:clamp(15px,1.12vw,20px)!important;padding:14px 24px!important;min-height:48px!important}
- :root body #home.hero.mk-unified-hero .mk-unified-identity>.mk-socials-top{grid-area:social;display:flex!important;flex-wrap:nowrap!important;width:100%!important;max-width:none!important;gap:clamp(10px,1.1vw,20px)!important;margin:0!important}
- :root body #home.hero.mk-unified-hero .mk-socials-top .mk-social-link{flex:1 1 0!important;min-width:0!important;min-height:clamp(48px,6.4vh,66px)!important;font-size:clamp(15px,1.2vw,22px)!important;padding:12px 16px!important;gap:12px!important}
- :root body #home.hero.mk-unified-hero .mk-socials-top .mk-social-link svg{width:clamp(20px,1.6vw,28px)!important;height:clamp(20px,1.6vw,28px)!important}
-}
-@media(min-width:1200px) and (min-height:680px) and (max-height:790px){
- :root body #home.hero.mk-unified-hero .demo-hero-identity .hero-headshot{height:clamp(270px,40vh,340px)!important}
- :root body #home.hero.mk-unified-hero .demo-hero-identity h1{font-size:clamp(44px,min(4.8vw,8vh),85px)!important}
- :root body #home.hero.mk-unified-hero .mk-unified-identity{row-gap:10px!important}
-}
-</style>
+
+
+
+
+
+
+
+<link rel="stylesheet" href="homepage-consolidated.css?v=20261129-cleanup1"/>
 </body></html>

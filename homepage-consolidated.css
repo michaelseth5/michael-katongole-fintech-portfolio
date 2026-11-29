@@ -1,0 +1,256 @@
+/* Consolidated homepage and Featured Projects styles. No changes to other routes. */
+
+/* Shared hero geometry, mobile/tablet first. Existing colors and interactions remain. */
+:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel > p{ text-align:center!important;max-width:100%;overflow-wrap:break-word;text-wrap:pretty; }
+:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel .subtitle{ text-align:center!important; }
+:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-copy{height:auto!important;min-height:0!important;overflow:visible!important;}
+:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel[hidden]{display:none!important;}
+@media(max-width:1199px){
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) > .mk-unified-identity{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;height:auto!important;max-width:100%!important;gap:16px!important;text-align:center!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;width:100%!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity .hero-headshot{width:clamp(108px,19vw,180px)!important;height:clamp(128px,23vw,216px)!important;object-fit:cover!important;object-position:center top!important;margin:0 auto!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1{font-size:clamp(34px,5vw,68px)!important;line-height:1.05!important;text-align:center!important;overflow-wrap:anywhere!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs,:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top,:root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-hero-action-group{justify-content:center!important;}
+}
+@media(min-width:768px) and (max-width:1199px){
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero){grid-template-columns:minmax(0,1fr)!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) > .mk-unified-identity{grid-column:1!important;grid-row:1!important;max-width:720px!important;justify-self:center!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-home-right{grid-column:1!important;grid-row:2!important;height:auto!important;max-width:720px!important;justify-self:center!important;}
+}
+@media(min-width:1200px){
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero){height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel > p{text-transform:none!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs{justify-content:flex-start!important;overflow:visible!important;mask-image:none!important;}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top .mk-social-word{display:inline!important;}
+}
+
+/* Approved mockup 1: tall portrait alongside the name and role copy.
+   Keep the existing DOM, controls, assets and mobile layout intact. */
+@media(min-width:1200px){
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity{
+  display:grid!important;grid-template-columns:minmax(0, .35fr) minmax(0,.65fr)!important;
+  grid-template-areas:"eyebrow eyebrow" "portrait name" "portrait roles" "actions actions" "social social"!important;
+  grid-template-rows:auto auto minmax(0,auto) auto auto!important;height:auto!important;justify-content:stretch!important;gap:clamp(12px,1.8vh,20px) clamp(18px,1.8vw,34px)!important;
+  align-items:start!important;align-content:start!important;min-width:0!important;width:100%!important;max-width:none!important;
+ }
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.eyebrowline{grid-area:eyebrow;margin:0!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity{display:contents!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity .hero-headshot{
+  grid-area:portrait;align-self:stretch!important;width:100%!important;max-width:none!important;
+  height:clamp(300px,43vh,470px)!important;min-height:0!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center top!important;
+  border-radius:clamp(24px,2.4vw,44px)!important;margin:0!important;box-shadow:0 14px 36px rgba(67,40,55,.19)!important;
+ }
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1{
+  grid-area:name;align-self:start!important;font-size:clamp(48px,min(5.5vw,9vh),106px)!important;line-height:.98!important;
+  letter-spacing:-.055em!important;min-width:0!important;max-width:100%!important;margin:0!important;white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1 .mk-title-solid{font-size:.48em!important;line-height:1.1!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1 .mk-title-glow{display:block!important;white-space:normal!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.hero-roles{grid-area:roles;min-width:0!important;width:100%!important;margin:0!important;align-self:start}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0 0 12px!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-tabs button{font-size:clamp(12px,.93vw,17px)!important;padding:10px 13px!important;white-space:nowrap}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel .subtitle{font-size:clamp(20px,1.7vw,33px)!important;line-height:1.16!important;margin-bottom:8px!important;max-width:none!important;text-align:left!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .hero-role-panel>p{font-size:clamp(13px,1.05vw,19px)!important;line-height:1.5!important;max-width:none!important;margin:0!important;text-align:left!important;padding:0 0 0 12px!important;border-left:2px solid #ae87d8}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.mk-hero-action-group{grid-area:actions;display:flex!important;flex-wrap:wrap!important;gap:12px 22px!important;align-items:center!important;margin:0!important;width:100%!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-hero-action-group .actions{margin:0!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-hero-action-group .actions .btn.primary{font-size:clamp(15px,1.12vw,20px)!important;padding:14px 24px!important;min-height:48px!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity>.mk-socials-top{grid-area:social;display:flex!important;flex-wrap:nowrap!important;width:100%!important;max-width:none!important;gap:clamp(10px,1.1vw,20px)!important;margin:0!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top .mk-social-link{flex:1 1 0!important;width:auto!important;height:auto!important;border-radius:999px!important;min-width:0!important;min-height:clamp(48px,6.4vh,66px)!important;font-size:clamp(15px,1.2vw,22px)!important;padding:12px 16px!important;gap:12px!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-socials-top .mk-social-link svg{width:clamp(20px,1.6vw,28px)!important;height:clamp(20px,1.6vw,28px)!important}
+}
+@media(min-width:1200px) and (max-height:790px){
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity .hero-headshot{height:clamp(270px,40vh,340px)!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .demo-hero-identity h1{font-size:clamp(44px,min(4.8vw,8vh),85px)!important}
+ :root body :is(#home.hero.mk-unified-hero,.tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero) .mk-unified-identity{row-gap:10px!important}
+}
+
+
+/* Move education into Craft, let the NYC map occupy the entire next row. */
+#portfolio-intro-grid .mk-bento-layout {
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-template-rows:175px minmax(530px,auto) minmax(460px,auto)!important;
+  align-items:stretch!important;
+}
+#portfolio-intro-grid .mk-bento-layout > .mk-bento-mindset {
+  grid-column:span 4!important;grid-row:2!important;
+  height:100%!important;min-height:0!important;
+}
+#portfolio-intro-grid .mk-bento-layout > .mk-bento-memories {
+  grid-column:span 4!important;grid-row:2!important;
+  height:100%!important;min-height:0!important;
+}
+#portfolio-intro-grid .mk-bento-layout > .mk-bento-craft {
+  grid-column:span 4!important;grid-row:2!important;
+  height:100%!important;min-height:0!important;
+  display:flex!important;flex-direction:column!important;
+  padding:23px!important;text-align:center!important;
+}
+#portfolio-intro-grid .mk-bento-craft .mk-craft-education {
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:9px!important;width:100%!important;min-width:0!important;
+  border-top:1px solid rgba(117,89,141,.22)!important;
+  padding:17px 7px 15px!important;
+  margin:13px 0 11px!important;
+}
+#portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-eyebrow {
+  position:static!important;font:700 9px/1.5 'Space Grotesk',sans-serif!important;
+  color:#796d86!important;letter-spacing:.13em!important;
+}
+#portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-education-logo {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:static!important;inset:auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+#portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-education-logo img {
+  width:80px!important;height:80px!important;max-width:80px!important;
+  max-height:80px!important;object-fit:contain!important;display:block!important;
+  filter:none!important;
+}
+#portfolio-intro-grid .mk-bento-craft .mk-craft-education h3 {
+  position:static!important;font:800 clamp(20px,1.65vw,24px)/1.14 'Space Grotesk',sans-serif!important;
+  color:#30263e!important;letter-spacing:-.045em!important;
+  max-width:290px!important;text-align:center!important;
+  margin:0!important;padding:0!important;text-wrap:balance!important;
+}
+#portfolio-intro-grid .mk-bento-craft .mk-craft-education h3 span {
+  color:#9d69c6!important;
+}
+#portfolio-intro-grid .mk-bento-craft > .mk-bento-tech {
+  order:10!important;flex-shrink:0!important;
+  margin:auto -23px -23px!important;
+  border-radius:0 0 19px 19px!important;
+  min-height:35px!important;align-items:center!important;
+}
+#portfolio-intro-grid .mk-bento-craft > a {
+  margin-top:12px!important;margin-bottom:19px!important;
+  align-self:center!important;
+}
+#portfolio-intro-grid .mk-bento-layout > .mk-nyc-map-card {
+  grid-column:1 / -1!important;grid-row:3!important;
+  min-height:480px!important;height:480px!important;
+  align-self:stretch!important;border-radius:20px!important;
+  border:1px solid #ded6e7!important;
+  box-shadow:0 1px 1px rgba(49,34,71,.06),0 12px 24px rgba(40,30,60,.06)!important;
+}
+#portfolio-intro-grid .mk-nyc-map-canvas.mk-nyc-aerial-image {
+  background-position:50% 51%!important;background-size:cover!important;
+}
+#portfolio-intro-grid .mk-nyc-map-heading {
+  top:20px!important;left:20px!important;padding:15px 18px!important;
+}
+#portfolio-intro-grid .mk-nyc-map-footer {
+  left:20px!important;right:20px!important;bottom:20px!important;
+}
+#portfolio-intro-grid .mk-nyc-map-footer span {
+  font-size:10px!important;padding:9px 13px!important;
+}
+
+@media (min-width:751px) and (max-width:1023px) {
+ #portfolio-intro-grid .mk-bento-layout {
+   grid-template-rows:auto!important;
+   grid-template-columns:repeat(12,minmax(0,1fr))!important;
+ }
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-mindset {
+   grid-column:span 6!important;grid-row:2!important;min-height:500px!important;
+ }
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-memories {
+   grid-column:span 6!important;grid-row:2!important;min-height:500px!important;
+ }
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-craft {
+   grid-column:1/-1!important;grid-row:3!important;
+   min-height:420px!important;height:auto!important;
+ }
+ #portfolio-intro-grid .mk-bento-layout > .mk-nyc-map-card {
+   grid-column:1/-1!important;grid-row:4!important;
+   min-height:420px!important;height:420px!important;
+ }
+ #portfolio-intro-grid .mk-bento-craft .mk-craft-education{margin:14px auto!important;max-width:450px!important}
+}
+@media (max-width:750px) {
+ #portfolio-intro-grid .mk-bento-layout {
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:auto!important;gap:12px!important;
+ }
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-name {grid-column:1!important;grid-row:1!important;}
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-facts {grid-column:1!important;grid-row:2!important;}
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-mindset {grid-column:1!important;grid-row:3!important;height:auto!important;}
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-memories {grid-column:1!important;grid-row:4!important;min-height:330px!important;height:330px!important;}
+ #portfolio-intro-grid .mk-bento-layout > .mk-bento-craft {grid-column:1!important;grid-row:5!important;min-height:0!important;height:auto!important;}
+ #portfolio-intro-grid .mk-bento-layout > .mk-nyc-map-card {
+   grid-column:1!important;grid-row:6!important;
+   min-height:310px!important;height:310px!important;
+ }
+ #portfolio-intro-grid .mk-bento-craft .mk-craft-education h3 {font-size:22px!important;}
+ #portfolio-intro-grid .mk-bento-craft .mk-craft-education .mk-bento-education-logo img {width:76px!important;height:76px!important;}
+ #portfolio-intro-grid .mk-nyc-map-heading {top:10px!important;left:10px!important;padding:9px 11px!important;}
+ #portfolio-intro-grid .mk-nyc-map-footer {bottom:10px!important;left:10px!important;right:10px!important;gap:6px!important;}
+ #portfolio-intro-grid .mk-nyc-map-footer span {font-size:8px!important;padding:7px 8px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ #portfolio-intro-grid .mk-nyc-radar-sweep,#portfolio-intro-grid .mk-nyc-radar-rings {animation:none!important;}
+}
+
+
+/* Restore desktop hover feedback on homepage controls only. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link){
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease!important;
+  will-change:transform;
+ }
+ :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link):hover{
+  transform:translateY(-4px)!important;box-shadow:0 9px 20px rgba(74,43,65,.20)!important;
+ }
+ :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link):active{
+  transform:translateY(0) scale(.98)!important;box-shadow:0 2px 6px rgba(74,43,65,.12)!important;
+ }
+}
+
+
+/* Featured Projects only; preserve all other section backgrounds. */
+:root body #projects.fp,
+:root body.tv-mode .tv-hardware #main-content.tv-stage #projects.fp,
+html.mobile-classic:root body.mk-mobile-route-active #main-content #projects.fp{
+ background:radial-gradient(circle at 1px 1px,rgba(72,52,61,.20) 1px,transparent 1.5px),linear-gradient(135deg,#EDE3D7 0%,#DCCFC5 52%,#CBB9B6 100%)!important;
+ background-size:18px 18px,100% 100%!important;
+ background-repeat:repeat,no-repeat!important;
+}
+:root body #projects.fp::before,:root body #projects.fp::after{background:none!important;box-shadow:none!important;}
+:root body #projects.fp .fp-title{color:#352531!important;-webkit-text-fill-color:#352531!important;text-shadow:none!important}
+:root body #projects.fp .fp-sub,:root body #projects.fp .fp-eyebrow{color:#59434D!important;-webkit-text-fill-color:#59434D!important}
+
+
+/* Approved cream showcase: three actual webpage screenshots, no laptop bezel. */
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-head{max-width:none!important;margin:0 auto clamp(24px,3vw,48px)!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-title .fp-heading-accent{color:#8b4d80!important;-webkit-text-fill-color:#8b4d80!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:none!important;width:100%!important;gap:clamp(14px,1.5vw,28px)!important;align-items:stretch!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-list>.fp-card{display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;max-width:none!important;padding:clamp(16px,2vw,30px)!important;border:1px solid #e4d8ce!important;border-radius:24px!important;background:linear-gradient(145deg,#fffaf4,#f7eee5)!important;box-shadow:0 9px 22px rgba(67,40,55,.08)!important;overflow:visible!important;isolation:isolate}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-label{margin:0 0 12px!important;color:#74465f!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-row{margin:0 0 12px!important;gap:8px!important;min-height:2.7em}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-name{font-size:clamp(22px,2vw,36px)!important;line-height:1.12!important;color:#352531!important;-webkit-text-fill-color:#352531!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-star{position:relative!important;z-index:5!important;flex-shrink:0}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-desc{position:relative!important;inset:auto!important;max-width:none!important;width:auto!important;margin:0 0 16px!important;padding-left:12px!important;border-left:3px solid #a46a9c!important;font-size:clamp(13px,1.05vw,18px)!important;line-height:1.5!important;min-height:0;text-align:left!important;text-transform:none!important;color:#51424d!important;-webkit-text-fill-color:#51424d!important;font-weight:500!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-list>.fp-card .fp-frame{position:relative!important;display:block!important;width:100%!important;height:auto!important;aspect-ratio:1.85!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-frame .fp-stage.fp-static-stack{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;padding:0!important;background:none!important;overflow:visible!important;border-radius:0!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack .fp-win{display:flex!important;flex-direction:column!important;position:absolute!important;overflow:hidden!important;border:1px solid #40343e!important;padding:0!important;border-radius:10px!important;background:#fff!important;box-shadow:0 7px 16px rgba(42,27,44,.20)!important;filter:none!important;opacity:1!important;box-sizing:border-box!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack .fp-win::before{content:""!important;display:block!important;position:static!important;flex:0 0 19px!important;height:19px!important;background:radial-gradient(circle at 10px 9px,#ff6058 2.6px,transparent 3px),radial-gradient(circle at 20px 9px,#ffbd2e 2.6px,transparent 3px),radial-gradient(circle at 30px 9px,#28c840 2.6px,transparent 3px),#29262b!important;border:0!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack .fp-win img{display:block!important;width:100%!important;height:0!important;min-height:0!important;flex:1 1 0!important;object-fit:cover!important;object-position:top center!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack .fp-win.fp-main{inset:7% auto auto 21%!important;width:58%!important;height:86%!important;z-index:3!important;transform:none!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack .fp-win.fp-back-l{inset:18% auto auto 1%!important;width:48%!important;height:69%!important;z-index:1!important;transform:rotate(-4deg)!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack .fp-win.fp-back-r{inset:18% 1% auto auto!important;width:48%!important;height:69%!important;z-index:1!important;transform:rotate(4deg)!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-static-stack::after{display:none!important;content:none!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-tags{margin:14px 0 18px!important;gap:6px!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-tags li{font-size:clamp(10px,.75vw,13px)!important;padding:7px 10px!important}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-card-action{align-self:flex-start;margin-top:auto;padding:12px 22px;border-radius:999px;background:#663b59;color:#fff;font-size:14px;font-weight:650;pointer-events:none}
+:root body :is(#projects.fp,#main-content #projects.fp) .fp-card .fp-card-link{z-index:4!important;border-radius:24px!important}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :root body :is(#projects.fp,#main-content #projects.fp) .fp-list>.fp-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,opacity .45s ease!important}
+ :root body :is(#projects.fp,#main-content #projects.fp) .fp-list>.fp-card:is(:hover,:focus-within){transform:translateY(-9px)!important;z-index:6!important;border-color:#a65aa0!important;box-shadow:0 0 0 1px #a65aa066,0 18px 38px rgba(139,65,125,.25),0 0 28px rgba(166,90,160,.18)!important}
+}
+
+
+
+:root body :is(#projects.fp,#main-content #projects.fp){width:100%!important;max-width:none!important;left:auto!important;transform:none!important;box-sizing:border-box!important;margin-inline:0!important;padding-inline:clamp(16px,3.2vw,60px)!important;}
+@media(min-width:651px){:root body :is(#projects.fp,#main-content #projects.fp) .fp-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;}:root body :is(#projects.fp,#main-content #projects.fp) .fp-desc{min-height:4.5em;}}
+@media(min-width:1000px){:root body :is(#projects.fp,#main-content #projects.fp) .fp-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;}}
