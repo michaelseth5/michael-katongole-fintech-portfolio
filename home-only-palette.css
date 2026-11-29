@@ -1143,3 +1143,11 @@ html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-gl
 :root body #portfolio-intro-grid :is(.mk-bento-tile,.mk-ed-card) :is(h2,h3,p,.mk-bento-eyebrow,.mk-bento-facts-label,.mk-bento-name-tag,.mk-bento-fact){color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
 :root body #projects .fp-card :is(.fp-name,.fp-desc,.fp-tags li){color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
 :root body #projects .fp-star{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
+
+/* Keep every trade statistic inside the country card, including on short screens. */
+:root body #home.hero.mk-unified-hero .mk-home-right > .gf-panel, :root body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .gf-panel {position:static!important;display:block!important;flex:0 0 auto!important;flex-shrink:0!important;height:auto!important;min-height:max-content!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important;padding:18px!important;align-self:center!important;margin:0 auto!important}
+:root body #home.hero.mk-unified-hero .mk-home-right {height:auto!important;min-height:0!important;max-height:none!important;justify-content:center!important;gap:10px!important}
+:root body #home .gf-panel .gf-teaser-pair{padding:10px 0!important}
+:root body #home .gf-panel .gf-teaser-balance{padding:8px 0!important}
+:root body #home .gf-panel .gf-teaser-source{margin:8px 0 0!important}
+@media(max-width:767px){html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right > .gf-panel{display:none!important}}
