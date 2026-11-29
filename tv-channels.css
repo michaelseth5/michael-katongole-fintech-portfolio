@@ -118,7 +118,7 @@ body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .demo-hero-identi
    Leave all other channels and the classic mobile layout unchanged. */
 @media (min-width:768px) {
   body.tv-mode #main-content.tv-stage .tv-page-home {
-    background:linear-gradient(180deg,#FAF5EC 0%,#F1E8D8 64%,#FAF5EC 100%)!important;
+    background:radial-gradient(circle,rgba(122,78,109,.21) 1px,transparent 1.5px) 0 0/24px 24px,linear-gradient(180deg,#FAF5EC 0%,#F1E8D8 64%,#FAF5EC 100%)!important;
   }
 }
 
