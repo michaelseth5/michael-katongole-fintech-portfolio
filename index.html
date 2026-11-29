@@ -7845,4 +7845,24 @@ html.mobile-classic:root body.mk-mobile-route-active #main-content #projects.fp{
  }
 }
 </style>
+<style id="featured-projects-full-width">
+/* Full-width desktop project grid; retain responsive stacking on mobile. */
+@media(min-width:1000px){
+ :root body #projects.fp,
+ :root body.tv-mode .tv-hardware #main-content.tv-stage #projects.fp{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+  margin-inline:0!important;padding-inline:clamp(24px,3.2vw,60px)!important;
+ }
+ :root body #projects.fp .fp-list,
+ :root body.tv-mode .tv-hardware #main-content.tv-stage #projects.fp .fp-list{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;max-width:none!important;gap:clamp(16px,1.6vw,32px)!important;
+  margin-inline:auto!important;align-items:stretch!important;
+ }
+ :root body #projects.fp .fp-list>.fp-card{
+  width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+ }
+ :root body #projects.fp .fp-list>.fp-card .fp-frame{width:100%!important;max-width:none!important;min-width:0!important}
+}
+</style>
 </body></html>
