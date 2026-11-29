@@ -52,20 +52,19 @@
 @media(min-width:701px) and (max-width:900px){#listening-reading .lr-podcasts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#listening-reading .lr-podcasts{grid-template-columns:1fr}}
 
-/* Three-book shelf, including the Good Will Hunting screenplay. */
+/* Centered, categorized book collection. */
 #listening-reading .lr-card--goodwill{--lr-accent:154,104,69}
-@media(min-width:1101px){
- #listening-reading .lr-books{grid-template-columns:repeat(3,minmax(0,1fr))}
- #listening-reading .lr-books .lr-card>a{gap:14px;padding:16px}
- #listening-reading .lr-books .lr-art{width:105px;min-width:105px}
- #listening-reading .lr-books .lr-description{line-height:1.5}
-}
-@media(min-width:701px) and (max-width:1100px){
- #listening-reading .lr-books{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:700px){
- #listening-reading .lr-books{grid-template-columns:1fr}
-}
+#listening-reading .lr-books-heading{flex-direction:column;align-items:center;text-align:center;gap:12px}
+#listening-reading .lr-books-heading p{max-width:640px;margin:0 auto}
+#listening-reading .lr-book-category{margin:30px auto 0;width:100%;max-width:1100px}
+#listening-reading .lr-category-title{text-align:center;font-size:clamp(21px,2.2vw,29px);font-weight:700;letter-spacing:-.025em;color:#392945;margin:0 0 18px}
+#listening-reading .lr-books{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;align-items:stretch}
+#listening-reading .lr-books .lr-card>a{align-items:center;justify-content:center}
+#listening-reading .lr-books .lr-copy{align-self:center;align-items:center;text-align:center;flex:1}
+#listening-reading .lr-books .lr-card p.lr-description{text-align:center}
+#listening-reading .lr-books .lr-link{margin-top:0}
+@media(max-width:700px){#listening-reading .lr-books{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){#listening-reading .lr-books .lr-card>a{gap:12px;padding:13px}}
 
 /* Center the two finance/business podcasts on row two of the four-column desktop playlist. */
 @media(min-width:901px){
