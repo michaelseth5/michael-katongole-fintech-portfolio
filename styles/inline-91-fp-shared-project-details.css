@@ -4,9 +4,9 @@
 #project-details .project-block{min-width:0;align-items:start}
 #project-details .project-block>div{min-width:0}
 #project-details .fp-frame{position:relative;display:flex;flex-direction:column;min-width:0;width:100%;height:290px;padding:23px 20px 0;border-radius:19px;border:6px solid var(--fp-bezel);box-shadow:0 15px 30px rgba(0,0,0,.28);overflow:hidden;isolation:isolate}
-#project-details .fp-g1{background:linear-gradient(135deg,#F1E8D8,#D6B6BD)}
-#project-details .fp-g2{background:linear-gradient(135deg,#FAF5EC,#EBD3BE)}
-#project-details .fp-g3{background:linear-gradient(135deg,#EBD3BE,#D6B6BD)}
+#project-details .fp-g1{background:#FFFFFF!important}
+#project-details .fp-g2{background:#FFFFFF!important}
+#project-details .fp-g3{background:#FFFFFF!important}
 #project-details .fp-frame .fp-desc{text-transform:capitalize;position:relative;z-index:3;margin:0;color:#2B2230!important;font-size:clamp(12px,1.15vw,16px);line-height:1.4;font-weight:650;max-width:30ch}
 #project-details .fp-stage{position:relative;flex:1;min-height:0;margin-top:13px}
 #project-details .fp-win{position:absolute;overflow:hidden;background:#fff;border-radius:9px 9px 0 0;box-shadow:0 12px 24px rgba(4,1,20,.42)}
