@@ -873,8 +873,8 @@ html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-gl
 #projects.fp .fp-title{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 18px rgba(162,113,223,.12)}
 #projects.fp .fp-sub{color:#5E5262!important;opacity:1!important;-webkit-text-fill-color:#5E5262!important}
 #projects.fp .fp-label,#projects.fp .fp-label b,#projects.fp .fp-label span{color:#7A4E6D!important;opacity:1!important;-webkit-text-fill-color:#7A4E6D!important}
-#projects.fp .fp-name{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
-#projects.fp .fp-desc{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
+#projects.fp .fp-name{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#2B2230!important}
+#projects.fp .fp-desc{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#2B2230!important}
 #projects.fp .fp-tags li{color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
 #projects.fp .fp-more{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
 #projects.fp{background:var(--portfolio-projects-gradient)!important;background-image:var(--portfolio-projects-gradient)!important}
@@ -1123,3 +1123,23 @@ html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-gl
 :root body #home .btn.primary{background:#7A4E6D!important;color:#FAF5EC!important}
 :root body #portfolio-intro-grid :is(.mk-bento-tile,.mk-ed-card){color:#2B2230!important}
 :root body #home,:root body #portfolio-intro-grid,:root body #projects,:root body #site-preview-notice{--bg:#FAF5EC;--panel:#F1E8D8;--panel2:#EBD3BE;--txt:#2B2230;--muted:#5E5262;--accent:#7A4E6D;--line:#E3D6C0;color:#2B2230}
+
+/* Home-only legibility and aligned trade data. */
+:root body #home .mk-home-right > .gf-panel,body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .gf-panel{position:static!important;inset:auto!important;order:2!important;width:min(100%,440px)!important;max-width:440px!important;max-height:none!important;margin:0 auto!important;padding:14px 18px!important;background:#F1E8D8!important;border:1px solid #E3D6C0!important;box-sizing:border-box!important;text-align:left!important;color:#2B2230!important;overflow:visible!important}
+:root body #home .mk-home-globe-caption{width:min(100%,440px)!important;margin:0 auto!important;align-items:center!important;text-align:center!important}
+:root body #home .mk-home-globe-caption-line{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:8px 12px!important}
+:root body #home .mk-home-caption-title{color:#2B2230!important;-webkit-text-fill-color:#2B2230!important;font-weight:700!important}
+:root body #home .mk-home-caption-hint{color:#5E5262!important;-webkit-text-fill-color:#5E5262!important}
+:root body #home .gf-panel :is(h3,strong,b,p,span,small,div){color:#2B2230!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important}
+:root body #home .gf-panel :is(.gf-meta,.gf-source,.gf-source-muted,.gf-teaser-source,.gf-teaser-label,.gf-teaser-period,small){color:#5E5262!important}
+:root body #home .gf-panel :is(.gf-positive,.gf-export,.gf-teaser-export strong,.gf-teaser-export b){color:#087744!important}
+:root body #home .gf-panel :is(.gf-negative,.gf-import,.gf-teaser-import strong,.gf-teaser-import b){color:#B4233B!important}
+:root body #home .gf-panel .gf-teaser-head{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important}
+:root body #home .gf-panel .gf-teaser-pair{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start!important;text-align:left!important}
+:root body #home .gf-panel .gf-teaser-balance{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:10px!important}
+:root body #home .gf-panel :is(.gf-teaser-gdp,.gf-teaser-pair,.gf-teaser-balance){font-variant-numeric:tabular-nums!important;border-color:#E3D6C0!important}
+:root body #home .hero-role-panel :is(.subtitle,strong,p),:root body #home .mk-unified-vision p,:root body #home .mk-social-link,:root body #home .eyebrow{color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
+:root body #home .mk-social-link{background:#FAF5EC!important;border-color:#E3D6C0!important}
+:root body #portfolio-intro-grid :is(.mk-bento-tile,.mk-ed-card) :is(h2,h3,p,.mk-bento-eyebrow,.mk-bento-facts-label,.mk-bento-name-tag,.mk-bento-fact){color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
+:root body #projects .fp-card :is(.fp-name,.fp-desc,.fp-tags li){color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
+:root body #projects .fp-star{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
