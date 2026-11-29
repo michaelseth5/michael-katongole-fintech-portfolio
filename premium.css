@@ -30,15 +30,7 @@
 :root body.tv-mode #apple-nav-indicator {background:#7A4E6D!important;box-shadow:none!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage {position:absolute!important;inset:78px 12px 54px!important;border-radius:22px!important;border:1px solid #ffffff14!important;background:#FAF5EC!important;box-shadow:none!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page {background:#FAF5EC!important;scroll-behavior:smooth;scroll-padding-top:24px}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #projects){background:linear-gradient(125deg,#F9F4FC 0%,#E5D5F2 48%,#CDB8E7 100%)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #project-details){background:linear-gradient(125deg,#FAF5EC 0%,#F1E8D8 45%,#D6B6BD 100%)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #experience){background:linear-gradient(155deg,#FFF8EE 0%,#F1DCC5 48%,#DDB99F 100%)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #skills){background:linear-gradient(155deg,#21162B 0%,#3C2851 52%,#59416C 100%)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #networking){background:radial-gradient(ellipse at 85% 15%,#C9B9E6 0%,transparent 72%),linear-gradient(140deg,#F5F2FC,#DCE3F4)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #listening-reading){background:linear-gradient(155deg,#FBF6E9 0%,#E9DDC1 52%,#D7C5A2 100%)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #hobbies){background:radial-gradient(ellipse at 15% 15%,#EDBFC0 0%,transparent 72%),linear-gradient(155deg,#FFF4EA,#F1D4C4)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #contact){background:radial-gradient(ellipse at 88% 8%,#EBC9DC 0%,transparent 70%),linear-gradient(145deg,#FFF9FA 0%,#F6E4EA 55%,#E6D6F1 100%)!important}
-:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page > section:not(#home):not(#portfolio-intro-grid) {padding:clamp(36px,4vw,64px)!important}
+:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #projects){background:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important}
 :root body.tv-mode .tv-bezel-bottom {position:absolute!important;inset:auto 24px 4px!important;height:44px!important;padding:0!important;background:transparent!important;border:0!important}
 :root body.tv-mode .tv-sony-wordmark {width:64px!important;height:auto!important;opacity:.55!important}
 :root body.tv-mode .tv-effects-control {position:fixed!important;top:24px!important;left:30px!important;bottom:auto!important;right:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;width:180px!important;min-height:48px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;z-index:90!important;transform:none!important}
@@ -151,28 +143,36 @@
 :root body #portfolio-intro-grid :is(.mk-bento-eyebrow,.mk-bento-facts-label,.mk-bento-name-tag){color:#5E5262!important}
 :root body #portfolio-intro-grid .mk-bento-name-main{color:#2B2230!important}
 :root body #portfolio-intro-grid .mk-bento-tile :is(p,strong,b){color:#2B2230!important}
-:root body #projects {padding:56px 0!important;background:linear-gradient(125deg,#F9F4FC 0%,#E5D5F2 48%,#CDB8E7 100%)!important;border:0!important;box-shadow:none!important}
-:root body #projects .fp-head {text-align:left!important;max-width:none!important;margin-bottom:26px!important}
-:root body #projects .fp-list {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
-:root body #projects .fp-card {position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;padding:22px!important;background:#FFFFFF!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 16px 40px #0002!important;transform:none!important;opacity:1!important}
-:root body #projects .fp-card:hover {border-color:#c6b0eb66!important;box-shadow:0 20px 44px #0003!important;translate:0 -4px}
-:root body #projects .fp-label {font-size:11px!important;letter-spacing:.07em!important;margin:0 0 12px!important}
-:root body #projects .fp-row {gap:10px!important;align-items:start!important}
-:root body #projects .fp-name {font-size:clamp(21px,1.8vw,30px)!important;line-height:1.15!important;letter-spacing:-.04em!important;color:var(--txt)!important}
-:root body #projects .fp-star {position:relative!important;z-index:3!important;flex-shrink:0!important;border:1px solid var(--line)!important;border-radius:999px!important;background:#ffffff08!important;color:#2B2230!important;padding:9px 12px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important;gap:5px!important}
+:root body #projects {padding:56px clamp(12px,3vw,32px)!important;background:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important;border:0!important;box-shadow:none!important;width:100%!important;max-width:100%!important;left:auto!important;transform:none!important;box-sizing:border-box!important;margin:0 auto!important;overflow:visible!important}
+:root body #projects .fp-head {text-align:center!important;width:100%!important;max-width:1120px!important;margin:0 auto 32px!important;min-width:0!important}
+:root body #projects #fp-title.fp-title{color:transparent!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(105deg,#653D58,#80516F)!important;background-clip:text!important;-webkit-background-clip:text!important;text-shadow:none!important;opacity:1!important;margin:0!important;font-size:clamp(34px,4.5vw,58px)!important}
+:root body #projects .fp-eyebrow{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important;opacity:1!important}
+:root body #projects .fp-sub{color:#5E5262!important;-webkit-text-fill-color:#5E5262!important;opacity:1!important}
+:root body #projects .fp-name,:root body #projects .fp-tags li{ -webkit-text-fill-color:#2B2230!important}
+:root body #projects .fp-desc{-webkit-text-fill-color:#5E5262!important}
+:root body #projects .fp-more,:root body #projects .fp-label,:root body #projects .fp-label :is(b,span){-webkit-text-fill-color:#7A4E6D!important}
+@media (min-width:768px) and (max-width:1100px){:root body #projects .fp-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){:root body #projects .fp-card{transition:none!important}:root body #projects .fp-card:hover{translate:none!important}}
+:root body #projects .fp-list {display:grid!important;width:100%!important;max-width:1120px!important;margin:0 auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important;align-items:stretch!important}
+:root body #projects .fp-card {position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;width:100%!important;padding:20px!important;background:linear-gradient(145deg,#FFFFFF,#F1E8D8)!important;border:1px solid #E3D6C0!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(122,78,109,.09)!important;transform:none!important;opacity:1!important;transition:translate .25s ease,box-shadow .25s ease!important}
+:root body #projects .fp-card:hover {border-color:#C98F6B!important;box-shadow:0 14px 32px rgba(122,78,109,.15)!important;translate:0 -4px}
+:root body #projects .fp-label {font-size:10px!important;letter-spacing:.06em!important;margin:0 0 12px!important;color:#7A4E6D!important;min-height:2.4em!important;gap:6px!important;padding-right:0!important}
+:root body #projects .fp-row {display:grid!important;grid-template-columns:minmax(0,1fr) 66px!important;gap:8px!important;align-items:start!important;margin:0 0 8px!important;min-height:58px!important}
+:root body #projects .fp-name {font-size:clamp(18px,1.6vw,25px)!important;line-height:1.15!important;letter-spacing:-.03em!important;color:#2B2230!important;min-width:0!important;overflow-wrap:anywhere!important;margin:0!important}
+:root body #projects .fp-star {position:relative!important;z-index:4!important;min-width:0!important;width:66px!important;max-width:100%!important;border:1px solid #E3D6C0!important;border-radius:999px!important;background:#FAF5EC!important;color:#7A4E6D!important;padding:7px 5px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;white-space:nowrap!important}
 :root body #projects .fp-star svg {width:14px!important;height:14px!important;fill:currentColor}
-:root body #projects .fp-frame {height:280px!important;min-height:0!important;margin:18px 0!important;padding:20px 14px 0!important;border-radius:18px!important;overflow:hidden!important;background:#FFFFFF!important;box-shadow:inset 0 1px 0 #ffffff15!important;border:1px solid #ffffff14!important}
-:root body #projects .fp-desc {position:relative!important;z-index:1!important;color:#2B2230!important;font-size:13px!important;line-height:1.5!important;margin:0!important;max-width:none!important}
-:root body #projects .fp-stage {position:relative!important;height:195px!important;margin-top:24px!important;transform:none!important;perspective:900px}
+:root body #projects .fp-frame {display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;margin:0 0 12px!important;padding:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;border:0!important;transform:none!important;flex:1!important}
+:root body #projects .fp-desc {position:relative!important;z-index:1!important;color:#5E5262!important;font-size:13px!important;line-height:1.5!important;margin:0 0 14px!important;max-width:none!important;min-height:4.5em!important;text-transform:none!important;text-wrap:pretty!important}
+:root body #projects .fp-stage {position:relative!important;aspect-ratio:16/10!important;width:100%!important;height:auto!important;flex:none!important;margin:auto 0 0!important;transform:none!important;perspective:900px;overflow:hidden!important;border-radius:14px!important;background:#EBD3BE!important;border:1px solid #E3D6C0!important}
 :root body #projects .fp-win {border:1px solid #ffffff36!important;border-radius:12px!important;box-shadow:0 18px 30px #0004!important;background:#F1E8D8!important;padding-top:15px!important;overflow:hidden!important}
 :root body #projects .fp-win:before {background:radial-gradient(circle,#e0cfee 2px,transparent 3px) 8px 50%/8px 8px repeat-x!important;width:24px!important;height:14px!important;top:0!important;left:6px!important}
 :root body #projects .fp-win img {display:block!important;object-fit:cover!important;object-position:top!important;width:100%!important;height:100%!important}
-:root body #projects .fp-win.fp-main {position:absolute!important;inset:10px 2% -25px!important;width:96%!important;height:auto!important;transform:rotateX(5deg)!important;z-index:2!important}
+:root body #projects .fp-win.fp-main {position:absolute!important;inset:6% 6% 4%!important;width:88%!important;height:auto!important;transform:none!important;z-index:2!important}
 :root body #projects .fp-back-l {position:absolute!important;left:-6%!important;right:auto!important;top:0!important;width:75%!important;height:160px!important;transform:rotate(-8deg)!important;opacity:.7!important}
 :root body #projects .fp-back-r {position:absolute!important;right:-6%!important;left:auto!important;top:0!important;width:75%!important;height:160px!important;transform:rotate(8deg)!important;opacity:.7!important}
-:root body #projects .fp-tags {display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important;padding:0!important;list-style:none!important}
-:root body #projects .fp-tags li {color:#2B2230!important;background:#ffffff08!important;border:1px solid #ffffff18!important;border-radius:999px!important;padding:5px 9px!important;font-size:11px!important}
-:root body #projects .fp-more {display:inline-flex!important;align-items:center!important;min-height:44px!important;margin-top:24px!important;color:var(--accent)!important;font-size:14px!important}
+:root body #projects .fp-tags {display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important;padding:0!important;list-style:none!important;align-items:flex-start!important;min-height:54px!important}
+:root body #projects .fp-tags li {color:#2B2230!important;background:#FAF5EC!important;border:1px solid #E3D6C0!important;border-radius:999px!important;padding:5px 8px!important;font-size:10px!important}
+:root body #projects .fp-more {display:flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;max-width:100%!important;min-height:44px!important;margin:24px auto 0!important;color:#7A4E6D!important;font-size:14px!important;box-sizing:border-box!important}
 :root body #project-details {background:linear-gradient(125deg,#FAF5EC 0%,#F1E8D8 45%,#D6B6BD 100%)!important;color:#2B2230!important}
 :root body #project-details .slide-deck-shelf{background:#FFFFFF!important;color:#2B2230!important;border-color:#C7A4AE!important}
 :root body #project-details .slide-deck-grid>a,:root body #project-details .slide-deck-grid>article{background:#FFFFFF!important;color:#2B2230!important;border-color:#E3D6C0!important}
@@ -307,10 +307,10 @@
  :root body :is(.page-title,.sectionhead h2,.fp-title) {font-size:36px!important}
  :root body :is(.page-hero p,.sectionhead p) {font-size:16px!important}
  :root body #portfolio-intro-grid :is(.mk-bento-layout,.mk-intro-grid,.mk-bento-grid) {grid-template-columns:1fr!important}
- :root body #projects .fp-list {grid-template-columns:1fr!important;gap:20px!important}
- :root body #projects .fp-card {padding:20px!important}
- :root body #projects .fp-name {font-size:26px!important}
- :root body #projects .fp-frame {height:270px!important}
+ :root body #projects .fp-list {grid-template-columns:1fr!important;gap:24px!important}
+ :root body #projects .fp-card {padding:18px!important}
+ :root body #projects .fp-name {font-size:22px!important}
+ :root body #projects .fp-frame {height:auto!important}
  :root body #project-details .project-block {grid-template-columns:1fr!important;gap:20px!important;padding:20px!important}
  :root body #project-details .project-block :is(p,li) {font-size:15px!important;line-height:1.6!important}
  :root body #project-details .project-block .fp-frame {width:100%!important;max-width:100%!important}
