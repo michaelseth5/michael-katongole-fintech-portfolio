@@ -1758,12 +1758,14 @@ document.addEventListener('DOMContentLoaded',()=>{
     if (active === requested) return;
     panels[active].setAttribute('aria-hidden','true');
     panels[active].inert = true;
+    panels[active].hidden = true;
     panels[active].removeAttribute('tabindex');
     active = requested;
     tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === active)));
     const panel = panels[active];
     panel.removeAttribute('aria-hidden');
     panel.inert = false;
+    panel.hidden = false;
     panel.tabIndex = 0;
     if (!reducedMotion.matches) {
       animation = panel.animate(
