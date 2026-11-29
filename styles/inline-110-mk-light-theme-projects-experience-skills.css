@@ -13,13 +13,13 @@
  --portfolio-card-radius:20px;
  --portfolio-card-shadow:0 5px 22px rgba(63,45,84,.045);
  --portfolio-card-hover-shadow:0 8px 28px #482d6512;
- --portfolio-surface:linear-gradient(145deg,#FAF5EC,#F1E8D8);
- --portfolio-literature-surface:linear-gradient(145deg,#FAF5EC,#F1E8D8);
+ --portfolio-surface:radial-gradient(ellipse at 15% 15%,#EBD3BE 0%,transparent 65%),linear-gradient(155deg,#FAF5EC,#F1E8D8);
+ --portfolio-literature-surface:linear-gradient(155deg,#FAF5EC 0%,#F1E8D8 52%,#E7DAC7 100%);
  --portfolio-purple-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
  /* Related pastel-purple compositions; all stops reuse Hobbies/Literature colors. */
- --portfolio-projects-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
- --portfolio-experience-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
- --portfolio-skills-gradient:linear-gradient(145deg,#2A1B2C,#3A2640);
+ --portfolio-projects-gradient:linear-gradient(120deg,#FAF5EC 0%,#F1E8D8 48%,#EBD3BE 100%);
+ --portfolio-experience-gradient:linear-gradient(160deg,#F1E8D8 0%,#FAF5EC 48%,#E3D6C0 100%);
+ --portfolio-skills-gradient:linear-gradient(165deg,#2A1B2C 0%,#3A2640 55%,#4A3050 100%);
 }
 /* Repoint the two established reference surfaces at the same tokens; appearance unchanged. */
 #hobbies{background:var(--portfolio-surface)!important;color:var(--portfolio-ink)!important}
@@ -167,8 +167,8 @@
 }
 /* Restore Featured Projects' November 15 dark-purple backdrop without changing project cards. */
 #projects.fp{
-  background-color:#150e25!important;
-  background-image:radial-gradient(ellipse at 50% 0%,rgba(89,49,139,.31),transparent 63%),radial-gradient(rgba(177,151,218,.14) 1px,transparent 1px)!important;
+  background-color:#FAF5EC!important;
+  background-image:linear-gradient(120deg,#FAF5EC 0%,#F1E8D8 48%,#EBD3BE 100%)!important;
   background-size:auto,28px 28px!important;
   color:#f7f2ff!important;
 }
@@ -187,8 +187,8 @@
     #21162f 32%,
     #352a45 69%,
     #4a4154 100%)!important;
-  background-color:#120c20!important;
-  background-image:linear-gradient(to bottom,#120c20 0%,#21162f 32%,#352a45 69%,#4a4154 100%)!important;
+  background-color:#2A1B2C!important;
+  background-image:linear-gradient(165deg,#2A1B2C 0%,#3A2640 55%,#4A3050 100%)!important;
   background-repeat:no-repeat!important;
   background-size:100% 100%!important;
   border-top:1px solid rgba(125,97,156,.12)!important;
@@ -307,9 +307,9 @@
 #contact.section{
   --section-accent:#8a57b5;
   color:#3a294c!important;
-  background:linear-gradient(180deg,#fffaff 0%,#f4eafb 50%,#e9daf5 100%)!important;
-  background-image:linear-gradient(180deg,#fffaff 0%,#f4eafb 50%,#e9daf5 100%)!important;
-  background-color:#f4eafb!important;
+  background:linear-gradient(135deg,#FAF5EC 0%,#EBD3BE 55%,#F1E8D8 100%)!important;
+  background-image:linear-gradient(135deg,#FAF5EC 0%,#EBD3BE 55%,#F1E8D8 100%)!important;
+  background-color:#F1E8D8!important;
   background-repeat:no-repeat!important;
   background-size:100% 100%!important;
   border-top:1px solid rgba(182,148,209,.32)!important;
@@ -1056,7 +1056,7 @@ body .mk-footer-band .mk-socials-footer .mk-social-link:is(:hover,:focus-visible
 
 /* Contact channel: footer removed; the content fills the TV screen instead of leaving a black strip. */
 body.tv-mode #main-content.tv-stage .tv-page:has(> #contact){
-  background:linear-gradient(180deg,#fffaff 0%,#f4eafb 55%,#e9daf5 100%)!important;
+  background:linear-gradient(135deg,#FAF5EC 0%,#EBD3BE 55%,#F1E8D8 100%)!important;
 }
 @media(min-width:1021px) and (min-height:690px){
   body.tv-mode #main-content.tv-stage .tv-page.is-active:has(> #contact){
@@ -1323,7 +1323,7 @@ body.tv-mode #main-content.tv-stage .tv-page:has(> #contact){
     min-height:0!important;
     height:100%!important;
     overflow:hidden!important;
-    background:linear-gradient(180deg,#fffaff 0%,#f4eafb 55%,#e9daf5 100%)!important;
+    background:linear-gradient(135deg,#FAF5EC 0%,#EBD3BE 55%,#F1E8D8 100%)!important;
   }
   body.tv-mode #main-content.tv-stage .tv-page.is-active:has(> #contact) > #contact.section{
     flex:1 1 auto!important;
@@ -1508,7 +1508,7 @@ body.tv-mode #main-content.tv-stage .tv-page:has(> #contact){
    overflow-y:auto!important;
    overflow-x:hidden!important;
    overscroll-behavior-y:contain;
-   background:linear-gradient(180deg,#fffaff,#f4eafb 55%,#e9daf5)!important;
+   background:linear-gradient(135deg,#FAF5EC 0%,#EBD3BE 55%,#F1E8D8 100%)!important;
  }
  body.tv-mode #main-content.tv-stage .tv-page.is-active:has(> #contact) > #contact.section{
    display:block!important;
