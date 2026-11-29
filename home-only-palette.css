@@ -994,7 +994,7 @@ html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-gl
 :root body #portfolio-intro-grid :is(.mk-bento-eyebrow,.mk-bento-facts-label,.mk-bento-name-tag){color:#5E5262!important}
 :root body #portfolio-intro-grid .mk-bento-name-main{color:#2B2230!important}
 :root body #portfolio-intro-grid .mk-bento-tile :is(p,strong,b){color:#2B2230!important}
-:root body #projects{padding:56px clamp(12px,3vw,32px)!important;background:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important;border:0!important;box-shadow:none!important;width:100%!important;max-width:100%!important;left:auto!important;transform:none!important;box-sizing:border-box!important;margin:0 auto!important;overflow:visible!important}
+:root body #projects{padding:56px clamp(12px,3vw,32px)!important;border:0!important;box-shadow:none!important;width:100%!important;max-width:100%!important;left:auto!important;transform:none!important;box-sizing:border-box!important;margin:0 auto!important;overflow:visible!important}
 :root body #projects .fp-head{text-align:center!important;width:100%!important;max-width:1120px!important;margin:0 auto 32px!important;min-width:0!important}
 :root body #projects #fp-title.fp-title{color:transparent!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(105deg,#653D58,#80516F)!important;background-clip:text!important;-webkit-background-clip:text!important;text-shadow:none!important;opacity:1!important;margin:0!important;font-size:clamp(34px,4.5vw,58px)!important}
 :root body #projects .fp-eyebrow{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important;opacity:1!important}
