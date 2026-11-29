@@ -141,12 +141,12 @@
 :root body #portfolio-intro-grid :is(.mk-intro-top,.mk-bento-craft,.mk-bento-mindset,.mk-nyc-map-card) {color:var(--txt)!important}
 :root body #portfolio-intro-grid :is(h2,h3) {color:var(--txt)!important}
 :root body #portfolio-intro-grid :is(p,.mk-bento-fact) {color:var(--muted)!important}
-:root body #portfolio-intro-grid .mk-bento-name{background:linear-gradient(145deg,#E7D6EF,#D8C2E5)!important;border-color:#C9AFD8!important}
-:root body #portfolio-intro-grid .mk-bento-facts{background:linear-gradient(145deg,#EAD9CA,#F1E0D1)!important;border-color:#D9BFA9!important}
-:root body #portfolio-intro-grid .mk-bento-mindset{background:linear-gradient(145deg,#E6D9C3,#EBD1BA)!important;border-color:#D3B49B!important}
-:root body #portfolio-intro-grid .mk-bento-memories{background:linear-gradient(145deg,#E5D9EF,#CFC0E2)!important;border-color:#C1ADD4!important;color:#2B2230!important}
-:root body #portfolio-intro-grid .mk-bento-craft{background:linear-gradient(145deg,#E2E6DF,#CCD8D0)!important;border-color:#B9C9BF!important}
-:root body #portfolio-intro-grid .mk-bento-location{background:linear-gradient(145deg,#E4DFEF,#D1D4E6)!important;border-color:#BDC0D7!important}
+:root body #portfolio-intro-grid .mk-bento-name{background:linear-gradient(145deg,#F1E8D8,#EBD3BE)!important;border-color:#D8BDA7!important}
+:root body #portfolio-intro-grid .mk-bento-facts{background:linear-gradient(145deg,#F1E8D8,#EBD3BE)!important;border-color:#D9BFA9!important}
+:root body #portfolio-intro-grid .mk-bento-mindset{background:linear-gradient(145deg,#F1E8D8,#EBD3BE)!important;border-color:#D3B49B!important}
+:root body #portfolio-intro-grid .mk-bento-memories{background:linear-gradient(145deg,#EBD3BE,#D6B6BD)!important;border-color:#C7A4AE!important;color:#2B2230!important}
+:root body #portfolio-intro-grid .mk-bento-craft{background:linear-gradient(145deg,#F1E8D8,#E3D6C0)!important;border-color:#D3BDA8!important}
+:root body #portfolio-intro-grid .mk-bento-location{background:linear-gradient(145deg,#EAD9CC,#D9BFC2)!important;border-color:#C7A4AE!important}
 :root body #portfolio-intro-grid :is(.mk-bento-eyebrow,.mk-bento-facts-label,.mk-bento-name-tag){color:#5E5262!important}
 :root body #portfolio-intro-grid .mk-bento-name-main{color:#2B2230!important}
 :root body #portfolio-intro-grid .mk-bento-tile :is(p,strong,b){color:#2B2230!important}
@@ -418,8 +418,8 @@
 :root body #beyond-code-editorial {background:transparent!important;border:0!important;box-shadow:none!important}
 :root body #beyond-code-editorial .bc-story {background:linear-gradient(145deg,#FFF9F4,#F1E1E9)!important;color:#2B2230!important;border:1px solid var(--line)!important;border-radius:24px!important;padding:28px!important;margin-bottom:18px!important;box-shadow:0 12px 30px #0002!important}
 :root body #hobbies #beyond-code-editorial .bc-story:nth-child(1){background:linear-gradient(145deg,#FFF9F4,#F2E4D7)!important;border-color:#D9BFA9!important}
-:root body #hobbies #beyond-code-editorial .bc-story:nth-child(2){background:linear-gradient(145deg,#FFF8F8,#E9D9EE)!important;border-color:#D1BADB!important}
-:root body #hobbies #beyond-code-editorial .bc-story:nth-child(3){background:linear-gradient(145deg,#FFF9F4,#F1DEDA)!important;border-color:#DABCB7!important}
+:root body #hobbies #beyond-code-editorial .bc-story:nth-child(2){background:linear-gradient(145deg,#FFF8F8,#EBD3BE)!important;border-color:#D8BDA7!important}
+:root body #hobbies #beyond-code-editorial .bc-story:nth-child(3){background:linear-gradient(145deg,#FFF9F4,#EBD3BE)!important;border-color:#D3BDA8!important}
 :root body #hobbies #beyond-code-editorial .bc-story :is(h2,h3,h4,p){color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
 :root body #beyond-code-editorial .bc-copy {background:transparent!important;color:var(--txt)!important}
 :root body #beyond-code-editorial .bc-copy h3 {color:var(--txt)!important}
