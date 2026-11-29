@@ -904,7 +904,7 @@ html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-gl
 #projects.fp .fp-title{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:linear-gradient(105deg,#653D58,#80516F)!important;background-clip:text!important;-webkit-background-clip:text!important}
 #projects.fp .fp-sub{color:#5E5262!important;-webkit-text-fill-color:#5E5262!important}
 #projects.fp .fp-eyebrow{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
-@layer premium{:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #projects){background:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important}
+@layer premium{
 :root body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;gap:clamp(20px,3vw,56px)!important;width:100%!important;min-height:100%!important;height:auto!important;padding:clamp(24px,3.2vw,60px) clamp(30px,4vw,76px) 56px!important;align-items:center!important;overflow:visible!important;background:#FAF5EC!important}
 :root body #home .mk-unified-gradient{display:none!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage #home > .fade.mk-unified-identity{position:relative!important;inset:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:18px!important;width:100%!important;max-width:none!important;height:auto!important;padding:0!important;transform:none!important;animation:none!important;opacity:1!important}

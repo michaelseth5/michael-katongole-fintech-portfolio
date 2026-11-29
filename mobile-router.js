@@ -19,7 +19,7 @@
     'listening-reading','hobbies','contact'];
   const pages=new Map(ids.map(id=>[id,document.getElementById(id)]).filter(([,el])=>el));
   if(!pages.has('home'))return;
-  const homeParts=['site-preview-notice','portfolio-intro-grid'];
+  const homeParts=['site-preview-notice','portfolio-intro-grid','projects'];
   const quote=document.querySelector('.mk-footer-quotes');
   const menu=document.querySelector('.mk-mobile-menu');
   const menuButton=document.querySelector('.mk-mobile-menu-button');

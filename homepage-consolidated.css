@@ -186,14 +186,16 @@
 
 
 /* Featured showcase: independent markup, no inherited legacy laptop or card geometry. */
-#projects.featured-showcase {
+#projects.featured-showcase,
+body.tv-mode #main-content.tv-stage .tv-page-home > #projects.featured-showcase,
+html.mobile-classic body #main-content > #projects.featured-showcase {
   --fs-ink:#352531;--fs-accent:#8b4d80;
-  position:relative;box-sizing:border-box;width:100%;max-width:none;margin:0;
-  padding:clamp(36px,5vw,76px) clamp(12px,2vw,32px);
+  position:relative;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0;min-height:0!important;height:auto!important;flex:0 0 auto;align-self:stretch;margin:0!important;border:0!important;border-radius:0!important;
+  padding:clamp(36px,5vw,76px) clamp(12px,2vw,32px)!important;
   background:radial-gradient(circle at 1px 1px,rgba(72,52,61,.20) 1px,transparent 1.5px),linear-gradient(135deg,#EDE3D7,#DCCFC5 52%,#CBB9B6);
   background-size:18px 18px,100% 100%;color:var(--fs-ink);overflow:visible;
 }
-#portfolio-intro-grid .container:has(> #projects.featured-showcase){max-width:none;width:100%;box-sizing:border-box}
+
 #projects.featured-showcase *,#projects.featured-showcase *::before{box-sizing:border-box}
 #projects .fs-head{text-align:center;margin:0 auto clamp(28px,4vw,52px)}
 #projects .fs-eyebrow{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#74465f}

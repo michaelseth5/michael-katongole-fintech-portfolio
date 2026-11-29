@@ -32,7 +32,7 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  document.body.prepend(menu);document.body.prepend(nav);
  // Move authored content, not copies: the original links, text and section IDs stay intact.
- const ordered=['home','site-preview-notice','portfolio-intro-grid','experience','project-details','skills','achievements','networking','listening-reading','hobbies','contact'];
+ const ordered=['home','site-preview-notice','portfolio-intro-grid','projects','experience','project-details','skills','achievements','networking','listening-reading','hobbies','contact'];
  const owned=ordered.map(id=>document.getElementById(id)).filter(Boolean);
  owned.forEach(el=>main.append(el));
  // Experience includes the existing milestones in the same simple mobile scroll.

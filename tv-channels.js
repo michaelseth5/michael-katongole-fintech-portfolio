@@ -94,7 +94,8 @@
   const homeExtras = [
     document.getElementById('site-preview-notice'),
     document.querySelector('.mk-purple-section-transition'),
-    document.getElementById('portfolio-intro-grid')
+    document.getElementById('portfolio-intro-grid'),
+    document.getElementById('projects')
   ].filter(Boolean);
   const finalExtras = [
     document.querySelector('.mk-footer-quotes')
