@@ -1,25 +1,25 @@
 
 /* Shared design tokens lifted verbatim from #hobbies and #listening-reading. */
 :root{
- --portfolio-cream:#fff9fa;--portfolio-blush:#f9ebf0;
- --portfolio-lavender:#fbf6fc;--portfolio-lavender-end:#f3eafa;
- --portfolio-ink:#292631;--portfolio-heading:#392945;
- --portfolio-body:#51425c;--portfolio-secondary:#6a556f;
- --portfolio-accent:#70419a;--portfolio-accent-fill:#ab7bdb;
- --portfolio-border:#d9c5e5;--portfolio-card:#fffdfef0;
- --portfolio-literature-ink:#2d2739;--portfolio-literature-body:#63596d;
+ --portfolio-cream:#FAF5EC;--portfolio-blush:#F1E8D8;
+ --portfolio-lavender:#FAF5EC;--portfolio-lavender-end:#F1E8D8;
+ --portfolio-ink:#2B2230;--portfolio-heading:#2B2230;
+ --portfolio-body:#5E5262;--portfolio-secondary:#5E5262;
+ --portfolio-accent:#7A4E6D;--portfolio-accent-fill:#7A4E6D;
+ --portfolio-border:#E3D6C0;--portfolio-card:#F1E8D8;
+ --portfolio-literature-ink:#2B2230;--portfolio-literature-body:#5E5262;
  --portfolio-literature-border:rgba(118,93,149,.17);
  --portfolio-literature-card:rgba(255,255,255,.76);
  --portfolio-card-radius:20px;
  --portfolio-card-shadow:0 5px 22px rgba(63,45,84,.045);
  --portfolio-card-hover-shadow:0 8px 28px #482d6512;
- --portfolio-surface:radial-gradient(ellipse at 94% 8%,rgba(241,205,217,.55),transparent 46%),radial-gradient(ellipse at 2% 91%,rgba(246,220,208,.40),transparent 48%),linear-gradient(140deg,#fff9fa 0%,#f9ebf0 100%);
- --portfolio-literature-surface:radial-gradient(ellipse at 7% 8%,rgba(219,194,234,.36),transparent 44%),linear-gradient(145deg,#fbf6fc 0%,#f3eafa 100%);
- --portfolio-purple-gradient:radial-gradient(ellipse at 88% 12%,rgba(171,123,219,.18),transparent 48%),linear-gradient(135deg,#e4deeb 0%,#f3eafa 48%,#d9c5e5 100%);
+ --portfolio-surface:linear-gradient(145deg,#FAF5EC,#F1E8D8);
+ --portfolio-literature-surface:linear-gradient(145deg,#FAF5EC,#F1E8D8);
+ --portfolio-purple-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
  /* Related pastel-purple compositions; all stops reuse Hobbies/Literature colors. */
- --portfolio-projects-gradient:linear-gradient(90deg,#d9c5e5 0%,#f3eafa 48%,#e4deeb 100%);
- --portfolio-experience-gradient:linear-gradient(145deg,#e4deeb 0%,#fbf6fc 45%,#d9c5e5 100%);
- --portfolio-skills-gradient:radial-gradient(ellipse at 78% 18%,rgba(171,123,219,.18),transparent 50%),linear-gradient(180deg,#f3eafa 0%,#d9c5e5 65%,#e4deeb 100%);
+ --portfolio-projects-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
+ --portfolio-experience-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
+ --portfolio-skills-gradient:linear-gradient(145deg,#2A1B2C,#3A2640);
 }
 /* Repoint the two established reference surfaces at the same tokens; appearance unchanged. */
 #hobbies{background:var(--portfolio-surface)!important;color:var(--portfolio-ink)!important}
