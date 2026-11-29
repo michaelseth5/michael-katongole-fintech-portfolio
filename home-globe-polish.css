@@ -20,8 +20,7 @@
     padding:clamp(22px,3dvh,52px) clamp(20px,3vw,62px) clamp(48px,5dvh,74px)!important;
     overflow:visible!important;
     border-radius:30px!important;
-    background:radial-gradient(ellipse at 73% 44%,rgba(85,48,151,.36),transparent 60%),
-      linear-gradient(122deg,#100b20,#171027 68%,#0c0b1a)!important;
+    background:radial-gradient(ellipse at 73% 44%,rgba(235,211,190,.35),transparent 60%),linear-gradient(122deg,#FAF5EC,#F1E8D8 68%,#FAF5EC)!important;
   }
   body.tv-mode .tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero {
     width:100%!important;
@@ -37,7 +36,7 @@
     position:absolute!important;
     inset:0!important;
     pointer-events:none!important;
-    background:linear-gradient(90deg,rgba(16,11,28,.25),transparent 52%)!important;
+    background:linear-gradient(90deg,rgba(235,211,190,.12),transparent 52%)!important;
     z-index:0!important;
   }
   #home.hero.mk-unified-hero > .fade.mk-unified-identity,
@@ -129,7 +128,7 @@
     line-height:1.48!important;
     max-width:61ch!important;
     margin:0!important;
-    color:#d1c9de!important;
+    color:#5E5262!important;
   }
   /* Vision remains normal flow under the bio. Do not truncate its copy. */
   #home.hero.mk-unified-hero .mk-unified-vision,
@@ -177,7 +176,7 @@
     margin:3px 0 0!important;
     font-size:clamp(12px,.9vw,14px)!important;
     line-height:1.4!important;
-    color:#ad9bc7!important;
+    color:#5E5262!important;
     text-align:left!important;
     display:block;
     -webkit-line-clamp:unset;
@@ -251,7 +250,7 @@
     display:inline-block;
     margin:0!important;
     font-size:11px!important;
-    color:#c8a9f4!important;
+    color:#7A4E6D!important;
     cursor:pointer;
     text-decoration:underline;
     text-underline-offset:3px;
@@ -318,7 +317,7 @@
     width:92%;aspect-ratio:1;
     top:49%;left:50%;
     transform:translate(-50%,-54%);
-    background:radial-gradient(circle,rgba(117,72,218,.25),transparent 68%);
+    background:radial-gradient(circle,rgba(235,211,190,.25),transparent 68%);
     pointer-events:none;
     z-index:0;
   }
@@ -428,7 +427,7 @@
   #home.hero.mk-unified-hero .mk-legend-export {background:#34f5a1;box-shadow:0 0 7px #34f5a1}
   #home.hero.mk-unified-hero .mk-legend-import {background:#ff4d6d;box-shadow:0 0 7px #ff4d6d}
   #home.hero.mk-unified-hero .mk-home-caption-hint {
-    color:#ad9dc5;
+    color:#5E5262;
     font:500 clamp(10px,.8vw,12px)/1.35 'DM Sans',sans-serif;
   }
   #home.hero.mk-unified-hero .mk-home-right > .gf-panel,
@@ -539,13 +538,13 @@
   html.mobile-classic body #home.hero.mk-unified-hero .mk-vision-kicker {display:none!important}
   html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-vision h2 {
     font-size:clamp(14px,4vw,18px)!important;line-height:1.35!important;
-    color:#c7ace8!important;
+    color:#5E5262!important;
     margin:0!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-vision-market-statement {
     font-size:clamp(12px,3.3vw,14px)!important;
     line-height:1.42!important;
-    color:#c7ace8!important;
+    color:#5E5262!important;
     margin:5px 0 0!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-hero-action-group {
@@ -666,7 +665,7 @@
     display:flex!important;flex-wrap:wrap!important;
     justify-content:center!important;align-items:center!important;
     gap:8px!important;
-    color:#d5c3ee!important;
+    color:#5E5262!important;
     font-size:12px!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-legend {
@@ -690,7 +689,7 @@
   html.mobile-classic body #home.hero.mk-unified-hero .mk-legend-export{background:#34f5a1!important}
   html.mobile-classic body #home.hero.mk-unified-hero .mk-legend-import{background:#ff4d6d!important}
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-caption-hint {
-    font-size:11px!important;color:#bda3dc!important;
+    font-size:11px!important;color:#5E5262!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right > .gf-panel {display:none!important}
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-globe {display:none!important}
