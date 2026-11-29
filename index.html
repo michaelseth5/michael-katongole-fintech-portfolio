@@ -7830,4 +7830,19 @@ html.mobile-classic:root body.mk-mobile-route-active #main-content #projects.fp{
  :root body #home.hero.mk-unified-hero .demo-hero-identity h1{font-size:clamp(40px,3.7vw,70px)!important}
 }
 </style>
+<style id="home-button-hover-lift">
+/* Restore desktop hover feedback on homepage controls only. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link){
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,background-color .22s ease,border-color .22s ease!important;
+  will-change:transform;
+ }
+ :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link):hover{
+  transform:translateY(-4px)!important;box-shadow:0 9px 20px rgba(74,43,65,.20)!important;
+ }
+ :root body #home.hero.mk-unified-hero :is(.hero-role-tabs button,.actions .btn,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-socials-top .mk-social-link):active{
+  transform:translateY(0) scale(.98)!important;box-shadow:0 2px 6px rgba(74,43,65,.12)!important;
+ }
+}
+</style>
 </body></html>
