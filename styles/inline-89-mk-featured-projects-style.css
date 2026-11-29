@@ -48,25 +48,21 @@
 /* Homepage featured-project typography: explicit contrast against a dark plum surface. */
 /* Make the purple Featured Projects surface full-bleed even though the section sits inside a narrower editorial container. */
 #projects.fp{
- width:100vw!important;
- max-width:none!important;
- left:50%;
- transform:translateX(-50%);
- margin:0!important;
+ width:100%!important;max-width:100%!important;left:auto;transform:none;margin:0 auto!important;
 }
 
 #projects.fp{
- background-color:#150e25!important;
- background-image:radial-gradient(ellipse at 50% 0%,rgba(89,49,139,.31),transparent 63%),radial-gradient(rgba(177,151,218,.14) 1px,transparent 1px)!important;
+ background-color:#FAF5EC!important;
+ background-image:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important;
  background-size:auto,28px 28px!important;
- color:#f7f2ff!important;
+ color:#2B2230!important;
  isolation:isolate;
 }
-#projects.fp .fp-eyebrow{color:#d6b7ff!important;opacity:1!important;-webkit-text-fill-color:#d6b7ff!important}
-#projects.fp .fp-title{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 18px rgba(162,113,223,.12)}
-#projects.fp .fp-sub{color:#e3d9f1!important;opacity:1!important;-webkit-text-fill-color:#e3d9f1!important}
-#projects.fp .fp-label,#projects.fp .fp-label b,#projects.fp .fp-label span{color:#d7c5eb!important;opacity:1!important;-webkit-text-fill-color:#d7c5eb!important}
-#projects.fp .fp-name{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
-#projects.fp .fp-desc{color:#fff!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
-#projects.fp .fp-tags li{color:#e9e0f5!important;-webkit-text-fill-color:#e9e0f5!important}
-#projects.fp .fp-more{color:#dec1ff!important;-webkit-text-fill-color:#dec1ff!important}
+#projects.fp .fp-eyebrow{color:#7A4E6D!important;opacity:1!important;-webkit-text-fill-color:#7A4E6D!important}
+#projects.fp .fp-title{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 18px rgba(162,113,223,.12)}
+#projects.fp .fp-sub{color:#5E5262!important;opacity:1!important;-webkit-text-fill-color:#5E5262!important}
+#projects.fp .fp-label,#projects.fp .fp-label b,#projects.fp .fp-label span{color:#7A4E6D!important;opacity:1!important;-webkit-text-fill-color:#7A4E6D!important}
+#projects.fp .fp-name{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
+#projects.fp .fp-desc{color:#2B2230!important;opacity:1!important;-webkit-text-fill-color:#fff!important}
+#projects.fp .fp-tags li{color:#2B2230!important;-webkit-text-fill-color:#2B2230!important}
+#projects.fp .fp-more{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
