@@ -31,6 +31,7 @@
 :root body.tv-mode .tv-hardware #main-content.tv-stage {position:absolute!important;inset:78px 12px 54px!important;border-radius:22px!important;border:1px solid #ffffff14!important;background:#FAF5EC!important;box-shadow:none!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page {background:#FAF5EC!important;scroll-behavior:smooth;scroll-padding-top:24px}
 :root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #projects){background:linear-gradient(125deg,#F9F4FC 0%,#E5D5F2 48%,#CDB8E7 100%)!important}
+:root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #project-details){background:linear-gradient(125deg,#FAF5EC 0%,#F1E8D8 45%,#D6B6BD 100%)!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #experience){background:linear-gradient(155deg,#FFF8EE 0%,#F1DCC5 48%,#DDB99F 100%)!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #skills){background:linear-gradient(155deg,#21162B 0%,#3C2851 52%,#59416C 100%)!important}
 :root body.tv-mode .tv-hardware #main-content.tv-stage .tv-page:has(> #networking){background:radial-gradient(ellipse at 85% 15%,#C9B9E6 0%,transparent 72%),linear-gradient(140deg,#F5F2FC,#DCE3F4)!important}
@@ -172,7 +173,13 @@
 :root body #projects .fp-tags {display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:0!important;padding:0!important;list-style:none!important}
 :root body #projects .fp-tags li {color:#2B2230!important;background:#ffffff08!important;border:1px solid #ffffff18!important;border-radius:999px!important;padding:5px 9px!important;font-size:11px!important}
 :root body #projects .fp-more {display:inline-flex!important;align-items:center!important;min-height:44px!important;margin-top:24px!important;color:var(--accent)!important;font-size:14px!important}
-:root body #project-details {background:linear-gradient(125deg,#F9F4FC 0%,#E5D5F2 48%,#CDB8E7 100%)!important;color:#2B2230!important}
+:root body #project-details {background:linear-gradient(125deg,#FAF5EC 0%,#F1E8D8 45%,#D6B6BD 100%)!important;color:#2B2230!important}
+:root body #project-details .slide-deck-shelf{background:linear-gradient(145deg,#EBD3BE,#D6B6BD)!important;color:#2B2230!important;border-color:#C7A4AE!important}
+:root body #project-details .slide-deck-grid>a,:root body #project-details .slide-deck-grid>article{background:#FAF5EC!important;color:#2B2230!important;border-color:#E3D6C0!important}
+:root body #project-details .slide-deck-shelf :is(h2,h3,p,span,strong,small){color:#2B2230!important}
+:root body #project-details .project-block{background:linear-gradient(145deg,#F1E8D8,#EBD3BE)!important;color:#2B2230!important;border-color:#D8BDA7!important}
+:root body #project-details .project-block :is(h2,h3,p,li){color:#2B2230!important}
+:root body #project-details .fp-frame .fp-desc{color:#2B2230!important}
 :root body #project-details .project-block {padding:28px!important;margin-bottom:24px!important;gap:28px!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}
 :root body #project-details .project-block h2 {font-size:clamp(26px,2.6vw,42px)!important;line-height:1.15!important}
 :root body #project-details :is(.fp-walkthrough,.fp-walkthrough-body,.fp-case-body,.case-box) {background:#F1E8D8!important;color:#2B2230!important;border-color:var(--line)!important;border-radius:20px!important}
@@ -273,8 +280,7 @@
  :root body .mk-mobile-menu {background:#21182f!important;color:#f7f4fb!important;top:64px!important;border:1px solid var(--line)!important;border-radius:0 0 24px 24px!important;padding:12px 20px!important;max-height:calc(100dvh - 72px);overflow-y:auto}
  :root body .mk-mobile-menu a {display:flex!important;align-items:center!important;min-height:48px!important;padding:8px 12px!important;color:#eee5fa!important;font-size:16px!important}
  :root body #main-content {background:#160f22!important;padding-top:64px!important}
- :root body #main-content > :is(#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#portfolio-intro-grid) {padding:32px 20px 40px!important;background:transparent!important;color:#2B2230!important;overflow-x:clip!important}:root body #main-content > #experience{background:linear-gradient(155deg,#FFF8EE 0%,#F1DCC5 48%,#DDB99F 100%)!important}:root body #main-content > #project-details{background:linear-gradient(125deg,#F9F4FC 0%,#E5D5F2 48%,#CDB8E7 100%)!important}:root body #main-content > #skills{background:linear-gradient(155deg,#21162B 0%,#3C2851 52%,#59416C 100%)!important}:root body #main-content > #networking{background:radial-gradient(ellipse at 85% 15%,#C9B9E6 0%,transparent 72%),linear-gradient(140deg,#F5F2FC,#DCE3F4)!important}:root body #main-content > #listening-reading{background:linear-gradient(155deg,#FBF6E9 0%,#E9DDC1 52%,#D7C5A2 100%)!important}:root body #main-content > #hobbies{background:radial-gradient(ellipse at 15% 15%,#EDBFC0 0%,transparent 72%),linear-gradient(155deg,#FFF4EA,#F1D4C4)!important}
- :root body .container {width:100%!important;max-width:100%!important;padding-inline:0!important}
+ :root body #main-content > :is(#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#portfolio-intro-grid) {padding:32px 20px 40px!important;background:transparent!important;color:#2B2230!important;overflow-x:clip!important}:root body #main-content > #experience{background:linear-gradient(155deg,#FFF8EE 0%,#F1DCC5 48%,#DDB99F 100%)!important}:root body #main-content > #project-details{background:linear-gradient(125deg,#FAF5EC 0%,#F1E8D8 45%,#D6B6BD 100%)!important;max-width:100%!important;padding-inline:0!important}
  :root body #home.hero.mk-unified-hero {min-height:calc(100svh - 64px)!important;height:auto!important;max-height:none!important;padding:24px 20px!important;display:flex!important;justify-content:center!important;gap:0!important;background:#FAF5EC!important;overflow:visible!important}
  :root body #home > .fade.mk-unified-identity {gap:14px!important;align-items:center!important;width:100%!important;max-width:440px!important;padding:0!important;transform:none!important}
  :root body #home .eyebrowline {display:none!important}
