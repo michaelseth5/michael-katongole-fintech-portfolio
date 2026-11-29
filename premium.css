@@ -463,3 +463,27 @@
 }
 @media(prefers-reduced-motion:reduce){:root body #home .hero-lane-tab-rail::before,:root body #home .hero-lane-tab-rail::after {transition:none!important}}
 }
+
+/* Original three-role hero arrangement, adapted to warm light palette. */
+:root body #home .hero-roles .hero-role-tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;border:0!important;padding:0!important;margin:0 0 12px!important;justify-content:flex-start!important;overflow:visible!important}
+:root body #home .hero-roles .hero-role-tabs button{border:1px solid #C7A4AE!important;border-radius:999px!important;background:transparent!important;color:#2B2230!important;font-size:clamp(13px,1.1vw,17px)!important;font-weight:700!important;padding:10px 17px!important;min-height:44px!important}
+:root body #home .hero-roles .hero-role-tabs button[aria-selected=true]{background:#7A4E6D!important;color:#FAF5EC!important;border-color:#7A4E6D!important}
+:root body #home .hero-roles .hero-role-copy{height:auto!important;min-height:128px!important;overflow:visible!important}
+:root body #home .hero-roles .hero-role-panel{height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important}
+:root body #home .hero-roles .hero-role-panel[hidden]{display:none!important}
+:root body #home .hero-roles .hero-role-panel .subtitle{font-size:clamp(18px,1.6vw,25px)!important;line-height:1.25!important;color:#2B2230!important;margin:0 0 8px!important;font-weight:600!important}
+:root body #home .hero-roles .hero-role-panel .highlight{color:#7A4E6D!important}
+:root body #home .hero-roles .hero-role-panel p{text-transform:capitalize!important}
+:root body #home .mk-unified-vision{display:block!important;margin:22px 0 14px!important;color:#5E5262!important}
+:root body #home .mk-unified-vision .mk-vision-kicker{display:none!important}
+:root body #home .mk-unified-vision .mk-vision-market-statement{font-size:clamp(16px,1.2vw,20px)!important;line-height:1.6!important;color:#5E5262!important;margin:0!important;text-transform:capitalize!important}
+:root body #home .mk-hero-action-group{display:flex!important;align-items:flex-start!important;flex-wrap:wrap!important;gap:10px!important;margin:0!important}
+:root body #home .mk-hero-action-group .actions{flex:0 0 auto!important;margin:0!important}
+:root body #home .mk-hero-action-group .actions .btn{border-radius:999px!important;min-height:48px!important}
+:root body #home .mk-hero-action-group .mk-home-welcome{display:flex!important;flex-direction:column!important;align-items:flex-start!important;width:auto!important;min-height:0!important;max-width:100%!important;padding:0!important;border:0!important;background:transparent!important;gap:4px!important}
+:root body #home .mk-home-welcome .mk-home-welcome-head{display:none!important}
+:root body #home .mk-home-welcome .mk-home-welcome-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+:root body #home .mk-home-welcome .mk-home-welcome-actions button{font-size:15px!important;padding:10px 17px!important;min-height:48px!important}
+:root body #home .mk-home-welcome .mk-home-welcome-replay{background:transparent!important;color:#7A4E6D!important;border:1px solid #7A4E6D!important}
+:root body #home .mk-home-welcome .mk-home-welcome-transcript summary{font-size:14px!important;color:#7A4E6D!important}
+@media(max-width:767px){:root body #home .hero-roles .hero-role-tabs{gap:6px!important}:root body #home .hero-roles .hero-role-tabs button{padding:8px 11px!important;font-size:12px!important}:root body #home .hero-roles .hero-role-copy{min-height:0!important}:root body #home .mk-hero-action-group{justify-content:flex-start!important}}
