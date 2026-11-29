@@ -1,25 +1,25 @@
 
 /* Shared design tokens lifted verbatim from #hobbies and #listening-reading. */
 :root{
- --portfolio-cream:#FAF5EC;--portfolio-blush:#F1E8D8;
- --portfolio-lavender:#FAF5EC;--portfolio-lavender-end:#F1E8D8;
- --portfolio-ink:#2B2230;--portfolio-heading:#2B2230;
- --portfolio-body:#5E5262;--portfolio-secondary:#5E5262;
- --portfolio-accent:#7A4E6D;--portfolio-accent-fill:#7A4E6D;
- --portfolio-border:#E3D6C0;--portfolio-card:#F1E8D8;
- --portfolio-literature-ink:#2B2230;--portfolio-literature-body:#5E5262;
+ --portfolio-cream:#fff9fa;--portfolio-blush:#f9ebf0;
+ --portfolio-lavender:#fbf6fc;--portfolio-lavender-end:#f3eafa;
+ --portfolio-ink:#292631;--portfolio-heading:#392945;
+ --portfolio-body:#51425c;--portfolio-secondary:#6a556f;
+ --portfolio-accent:#70419a;--portfolio-accent-fill:#ab7bdb;
+ --portfolio-border:#d9c5e5;--portfolio-card:#fffdfef0;
+ --portfolio-literature-ink:#2d2739;--portfolio-literature-body:#63596d;
  --portfolio-literature-border:rgba(118,93,149,.17);
  --portfolio-literature-card:rgba(255,255,255,.76);
  --portfolio-card-radius:20px;
  --portfolio-card-shadow:0 5px 22px rgba(63,45,84,.045);
  --portfolio-card-hover-shadow:0 8px 28px #482d6512;
- --portfolio-surface:radial-gradient(ellipse at 15% 15%,#EDBFC0 0%,transparent 72%),linear-gradient(155deg,#FFF4EA,#F1D4C4);
- --portfolio-literature-surface:linear-gradient(155deg,#FBF6E9 0%,#E9DDC1 52%,#D7C5A2 100%);
- --portfolio-purple-gradient:linear-gradient(145deg,#FAF5EC,#F1E8D8);
+ --portfolio-surface:radial-gradient(ellipse at 94% 8%,rgba(241,205,217,.55),transparent 46%),radial-gradient(ellipse at 2% 91%,rgba(246,220,208,.40),transparent 48%),linear-gradient(140deg,#fff9fa 0%,#f9ebf0 100%);
+ --portfolio-literature-surface:radial-gradient(ellipse at 7% 8%,rgba(219,194,234,.36),transparent 44%),linear-gradient(145deg,#fbf6fc 0%,#f3eafa 100%);
+ --portfolio-purple-gradient:radial-gradient(ellipse at 88% 12%,rgba(171,123,219,.18),transparent 48%),linear-gradient(135deg,#e4deeb 0%,#f3eafa 48%,#d9c5e5 100%);
  /* Related pastel-purple compositions; all stops reuse Hobbies/Literature colors. */
- --portfolio-projects-gradient:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8);
- --portfolio-experience-gradient:linear-gradient(155deg,#FFF8EE 0%,#F1DCC5 48%,#DDB99F 100%);
- --portfolio-skills-gradient:linear-gradient(155deg,#21162B 0%,#3C2851 52%,#59416C 100%);
+ --portfolio-projects-gradient:linear-gradient(90deg,#d9c5e5 0%,#f3eafa 48%,#e4deeb 100%);
+ --portfolio-experience-gradient:linear-gradient(145deg,#e4deeb 0%,#fbf6fc 45%,#d9c5e5 100%);
+ --portfolio-skills-gradient:radial-gradient(ellipse at 78% 18%,rgba(171,123,219,.18),transparent 50%),linear-gradient(180deg,#f3eafa 0%,#d9c5e5 65%,#e4deeb 100%);
 }
 /* Repoint the two established reference surfaces at the same tokens; appearance unchanged. */
 #hobbies{background:var(--portfolio-surface)!important;color:var(--portfolio-ink)!important}
@@ -36,27 +36,10 @@
  border-bottom:1px solid var(--portfolio-border)!important;
  box-sizing:border-box;
 }
-/* A horizontal sweep, diagonal lavender fade and radial/vertical wash respectively. */
-#projects.fp{background:var(--portfolio-projects-gradient)!important;background-image:var(--portfolio-projects-gradient)!important}
 #experience.section{background:var(--portfolio-experience-gradient)!important;background-image:var(--portfolio-experience-gradient)!important}
 #skills.section{background:var(--portfolio-skills-gradient)!important;background-image:var(--portfolio-skills-gradient)!important}
-#projects.fp{--fp-ink:var(--portfolio-ink);--fp-muted:var(--portfolio-secondary);--fp-line:var(--portfolio-border);--fp-pill:var(--portfolio-literature-card);--fp-bezel:var(--portfolio-border);--fp-accent:var(--portfolio-accent);padding-top:clamp(54px,6vw,86px)!important;padding-bottom:clamp(66px,7vw,100px)!important}
 #experience.section,#skills.section{padding-top:clamp(54px,6vw,86px)!important;padding-bottom:clamp(66px,7vw,100px)!important}
 #projects.fp::before,#experience.section::before,#skills.section::before{background:none!important;box-shadow:none!important}
-#projects.fp .fp-eyebrow,#projects.fp .fp-label,#projects.fp .fp-label b,#projects.fp .fp-label span{color:var(--portfolio-accent)!important;-webkit-text-fill-color:var(--portfolio-accent)!important}
-#projects.fp .fp-title,#projects.fp .fp-name{color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important;text-shadow:none!important}
-#projects.fp .fp-sub{color:var(--portfolio-body)!important;-webkit-text-fill-color:var(--portfolio-body)!important}
-#projects.fp .fp-card{background:#FFFFFF!important;border:1px solid var(--portfolio-border)!important;border-radius:var(--portfolio-card-radius)!important;box-shadow:var(--portfolio-card-shadow)!important;padding:clamp(18px,2.5vw,28px)!important}
-#projects.fp .fp-card:hover,#projects.fp .fp-card:focus-within{border-color:var(--portfolio-accent-fill)!important;box-shadow:var(--portfolio-card-hover-shadow)!important}
-#projects.fp .fp-star{color:var(--portfolio-accent)!important;background:var(--portfolio-literature-card)!important;border-color:var(--portfolio-border)!important}
-#projects.fp .fp-star:hover,#projects.fp .fp-star:focus-visible{background:var(--portfolio-lavender-end)!important;border-color:var(--portfolio-accent)!important;color:var(--portfolio-heading)!important}
-#projects.fp .fp-frame{border-color:var(--portfolio-border)!important;box-shadow:var(--portfolio-card-shadow)!important}
-#projects.fp .fp-g1,#projects.fp .fp-g2,#projects.fp .fp-g3{background:#FFFFFF!important}
-#projects.fp .fp-desc{color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important}
-#projects.fp .fp-win{box-shadow:0 8px 28px #482d6512!important;border:1px solid var(--portfolio-border)!important}
-#projects.fp .fp-tags li{background:var(--portfolio-literature-card)!important;border-color:var(--portfolio-border)!important;color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important}
-#projects.fp .fp-more{color:var(--portfolio-accent)!important;-webkit-text-fill-color:var(--portfolio-accent)!important;border-bottom-color:var(--portfolio-border)!important}
-#projects.fp .fp-more:hover{color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important;border-bottom-color:var(--portfolio-accent)!important}
 /* Experience: keep job/education/milestone markup, timelines and hover interactions. */
 #experience .page-hero,#experience .page-hero h1,#experience .page-hero h1 .mk-title-solid{color:var(--portfolio-ink)!important;-webkit-text-fill-color:var(--portfolio-ink)!important}
 #experience .page-hero .eyebrow,#experience .page-hero .back,#experience .timeline .date{color:var(--portfolio-accent)!important}
@@ -155,8 +138,6 @@
 #projects.fp :is(a,button):focus-visible,#experience :is(a,button,[role="tab"]):focus-visible,
 #skills :is(a,button,.mk-skill-category-card):focus-visible{outline:3px solid var(--portfolio-accent)!important;outline-offset:3px}
 @media(max-width:767px){
- #projects.fp{padding-inline:clamp(12px,4vw,20px)!important}
- #projects.fp .fp-card{padding:clamp(14px,4vw,20px)!important}
  #experience.section,#skills.section{padding-block:clamp(42px,8vw,66px)!important}
  #experience .timeline .job,#experience .preview-school{min-width:0}
  #skills.section .three{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -165,16 +146,6 @@
 @media(prefers-reduced-motion:reduce){
  #projects.fp .fp-card,#projects.fp .fp-frame,#skills.section .mk-skill-category-card{transition:none!important}
 }
-/* Restore Featured Projects' November 15 dark-purple backdrop without changing project cards. */
-#projects.fp{
-  background-color:#FAF5EC!important;
-  background-image:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important;
-  background-size:auto,28px 28px!important;
-  color:#2B2230!important;
-}
-#projects.fp .fp-title{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:linear-gradient(105deg,#653D58,#80516F)!important;background-clip:text!important;-webkit-background-clip:text!important}
-#projects.fp .fp-sub{color:#5E5262!important;-webkit-text-fill-color:#5E5262!important}
-#projects.fp .fp-eyebrow{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
 
 /* Skills dark-theme restoration based on pre-light-theme commit c4741ed.
    Vertical dusty-purple fade; no other sections or animation logic changed. */
@@ -187,8 +158,8 @@
     #21162f 32%,
     #352a45 69%,
     #4a4154 100%)!important;
-  background-color:#2A1B2C!important;
-  background-image:linear-gradient(155deg,#21162B 0%,#3C2851 52%,#59416C 100%)!important;
+  background-color:#120c20!important;
+  background-image:linear-gradient(to bottom,#120c20 0%,#21162f 32%,#352a45 69%,#4a4154 100%)!important;
   background-repeat:no-repeat!important;
   background-size:100% 100%!important;
   border-top:1px solid rgba(125,97,156,.12)!important;
@@ -307,9 +278,9 @@
 #contact.section{
   --section-accent:#8a57b5;
   color:#3a294c!important;
-  background:radial-gradient(ellipse at 88% 8%,#EBC9DC 0%,transparent 70%),linear-gradient(145deg,#FFF9FA 0%,#F6E4EA 55%,#E6D6F1 100%)!important;
-  background-image:radial-gradient(ellipse at 88% 8%,#EBC9DC 0%,transparent 70%),linear-gradient(145deg,#FFF9FA 0%,#F6E4EA 55%,#E6D6F1 100%)!important;
-  background-color:#F1E8D8!important;
+  background:linear-gradient(180deg,#fffaff 0%,#f4eafb 50%,#e9daf5 100%)!important;
+  background-image:linear-gradient(180deg,#fffaff 0%,#f4eafb 50%,#e9daf5 100%)!important;
+  background-color:#f4eafb!important;
   background-repeat:no-repeat!important;
   background-size:100% 100%!important;
   border-top:1px solid rgba(182,148,209,.32)!important;
@@ -1056,7 +1027,7 @@ body .mk-footer-band .mk-socials-footer .mk-social-link:is(:hover,:focus-visible
 
 /* Contact channel: footer removed; the content fills the TV screen instead of leaving a black strip. */
 body.tv-mode #main-content.tv-stage .tv-page:has(> #contact){
-  background:radial-gradient(ellipse at 88% 8%,#EBC9DC 0%,transparent 70%),linear-gradient(145deg,#FFF9FA 0%,#F6E4EA 55%,#E6D6F1 100%)!important;
+  background:linear-gradient(180deg,#fffaff 0%,#f4eafb 55%,#e9daf5 100%)!important;
 }
 @media(min-width:1021px) and (min-height:690px){
   body.tv-mode #main-content.tv-stage .tv-page.is-active:has(> #contact){
@@ -1323,7 +1294,7 @@ body.tv-mode #main-content.tv-stage .tv-page:has(> #contact){
     min-height:0!important;
     height:100%!important;
     overflow:hidden!important;
-    background:radial-gradient(ellipse at 88% 8%,#EBC9DC 0%,transparent 70%),linear-gradient(145deg,#FFF9FA 0%,#F6E4EA 55%,#E6D6F1 100%)!important;
+    background:linear-gradient(180deg,#fffaff 0%,#f4eafb 55%,#e9daf5 100%)!important;
   }
   body.tv-mode #main-content.tv-stage .tv-page.is-active:has(> #contact) > #contact.section{
     flex:1 1 auto!important;
@@ -1508,7 +1479,7 @@ body.tv-mode #main-content.tv-stage .tv-page:has(> #contact){
    overflow-y:auto!important;
    overflow-x:hidden!important;
    overscroll-behavior-y:contain;
-   background:radial-gradient(ellipse at 88% 8%,#EBC9DC 0%,transparent 70%),linear-gradient(145deg,#FFF9FA 0%,#F6E4EA 55%,#E6D6F1 100%)!important;
+   background:linear-gradient(180deg,#fffaff,#f4eafb 55%,#e9daf5)!important;
  }
  body.tv-mode #main-content.tv-stage .tv-page.is-active:has(> #contact) > #contact.section{
    display:block!important;
@@ -1739,3 +1710,36 @@ body.tv-mode #main-content.tv-stage .tv-page.is-active #contact.section #mk-port
   transition:none!important;
  }
 }
+
+/* Homepage-only palette and layout retained from current preview. */
+
+/* A horizontal sweep, diagonal lavender fade and radial/vertical wash respectively. */
+#projects.fp{background:var(--portfolio-projects-gradient)!important;background-image:var(--portfolio-projects-gradient)!important}
+#projects.fp{--fp-ink:var(--portfolio-ink);--fp-muted:var(--portfolio-secondary);--fp-line:var(--portfolio-border);--fp-pill:var(--portfolio-literature-card);--fp-bezel:var(--portfolio-border);--fp-accent:var(--portfolio-accent);padding-top:clamp(54px,6vw,86px)!important;padding-bottom:clamp(66px,7vw,100px)!important}
+#projects.fp .fp-eyebrow,#projects.fp .fp-label,#projects.fp .fp-label b,#projects.fp .fp-label span{color:var(--portfolio-accent)!important;-webkit-text-fill-color:var(--portfolio-accent)!important}
+#projects.fp .fp-title,#projects.fp .fp-name{color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important;text-shadow:none!important}
+#projects.fp .fp-sub{color:var(--portfolio-body)!important;-webkit-text-fill-color:var(--portfolio-body)!important}
+#projects.fp .fp-card{background:#FFFFFF!important;border:1px solid var(--portfolio-border)!important;border-radius:var(--portfolio-card-radius)!important;box-shadow:var(--portfolio-card-shadow)!important;padding:clamp(18px,2.5vw,28px)!important}
+#projects.fp .fp-card:hover,#projects.fp .fp-card:focus-within{border-color:var(--portfolio-accent-fill)!important;box-shadow:var(--portfolio-card-hover-shadow)!important}
+#projects.fp .fp-star{color:var(--portfolio-accent)!important;background:var(--portfolio-literature-card)!important;border-color:var(--portfolio-border)!important}
+#projects.fp .fp-star:hover,#projects.fp .fp-star:focus-visible{background:var(--portfolio-lavender-end)!important;border-color:var(--portfolio-accent)!important;color:var(--portfolio-heading)!important}
+#projects.fp .fp-frame{border-color:var(--portfolio-border)!important;box-shadow:var(--portfolio-card-shadow)!important}
+#projects.fp .fp-g1,#projects.fp .fp-g2,#projects.fp .fp-g3{background:#FFFFFF!important}
+#projects.fp .fp-desc{color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important}
+#projects.fp .fp-win{box-shadow:0 8px 28px #482d6512!important;border:1px solid var(--portfolio-border)!important}
+#projects.fp .fp-tags li{background:var(--portfolio-literature-card)!important;border-color:var(--portfolio-border)!important;color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important}
+#projects.fp .fp-more{color:var(--portfolio-accent)!important;-webkit-text-fill-color:var(--portfolio-accent)!important;border-bottom-color:var(--portfolio-border)!important}
+#projects.fp .fp-more:hover{color:var(--portfolio-heading)!important;-webkit-text-fill-color:var(--portfolio-heading)!important;border-bottom-color:var(--portfolio-accent)!important}
+@media(max-width:767px){
+ #projects.fp{padding-inline:clamp(12px,4vw,20px)!important}
+ #projects.fp .fp-card{padding:clamp(14px,4vw,20px)!important}}
+/* Restore Featured Projects' November 15 dark-purple backdrop without changing project cards. */
+#projects.fp{
+  background-color:#FAF5EC!important;
+  background-image:radial-gradient(ellipse at 85% 10%,rgba(201,143,107,.10),transparent 65%),linear-gradient(140deg,#FAF5EC,#F1E8D8)!important;
+  background-size:auto,28px 28px!important;
+  color:#2B2230!important;
+}
+#projects.fp .fp-title{color:transparent!important;-webkit-text-fill-color:transparent!important;background-image:linear-gradient(105deg,#653D58,#80516F)!important;background-clip:text!important;-webkit-background-clip:text!important}
+#projects.fp .fp-sub{color:#5E5262!important;-webkit-text-fill-color:#5E5262!important}
+#projects.fp .fp-eyebrow{color:#7A4E6D!important;-webkit-text-fill-color:#7A4E6D!important}
