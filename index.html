@@ -7,7 +7,7 @@
   if(matchMedia('(max-width:767px)').matches)return;
   let finished=false;
   const reset=()=>{
-    if(finished)return;
+    if(finished || window.__mkWritingReturn)return;
     const scroll=document.scrollingElement||document.documentElement;
     const previous=document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior='auto';
@@ -34,7 +34,8 @@
   if (fromWriting || new URLSearchParams(location.search).get('from') === 'writing') {
     window.__sonyBootComplete = true;
     window.__mkWritingReturn = true;
-    try { sessionStorage.setItem('michael-tv-intro-seen-v1', '1'); sessionStorage.setItem('michael-mobile-intro-seen-v1', '1'); } catch {}
+    document.documentElement.classList.add('mk-writing-return');
+    try { sessionStorage.setItem('michael-tv-intro-seen-v1', '1'); sessionStorage.setItem('michael-mobile-intro-seen-v1', '1'); sessionStorage.setItem('michael-tv-spotlight-shown-v2', '1'); } catch {}
     return;
   }
   document.documentElement.classList.add('sony-booting');
@@ -4950,7 +4951,7 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-channels.js?v=20261129-fullbleed6\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-bezel.js?v=01172e789e9ada8f\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-remote-cursor.min.js?v=e79345b945ac909b\" defer>"+"</scr"+"ipt>");</script><script>document.write("<script src=\"home-scroll-cue.js?v=0c8b6ab996371c40\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"michael-tv.js?v=network-brand-2\" defer>"+"</scr"+"ipt>");</script><script>if(matchMedia('(min-width: 768px)').matches)document.write("<script src=\"globe.js?v=trade-gap-25\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"polish.js\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"hover-personalities.js\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"mindset-photo-rotation.js\" defer>"+"</scr"+"ipt>");</script><script src="connect-chatbot.js" defer></script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"sports-emoji.js?v=777c67e7fff18bd9\" defer>"+"</scr"+"ipt>");</script><script src="unified-gallery.js?v=40333a404bd7b2be" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-channels.js?v=writing-return-4\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-bezel.js?v=01172e789e9ada8f\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-remote-cursor.min.js?v=e79345b945ac909b\" defer>"+"</scr"+"ipt>");</script><script>document.write("<script src=\"home-scroll-cue.js?v=0c8b6ab996371c40\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"michael-tv.js?v=network-brand-2\" defer>"+"</scr"+"ipt>");</script><script>if(matchMedia('(min-width: 768px)').matches)document.write("<script src=\"globe.js?v=writing-return-4\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"polish.js\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"hover-personalities.js\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"mindset-photo-rotation.js\" defer>"+"</scr"+"ipt>");</script><script src="connect-chatbot.js" defer></script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"sports-emoji.js?v=777c67e7fff18bd9\" defer>"+"</scr"+"ipt>");</script><script src="unified-gallery.js?v=40333a404bd7b2be" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
@@ -5064,7 +5065,7 @@ requestAnimationFrame(()=>{
  });
 })();
 </script>
-<script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"desktop-theatre.js?v=04a1341d5db3592d\" defer>"+"</scr"+"ipt>");</script><script src="mobile-classic.js?v=network-brand-2" defer></script><style id="mk-home-welcome-audio-styles">
+<script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"desktop-theatre.js?v=writing-return-4\" defer>"+"</scr"+"ipt>");</script><script src="mobile-classic.js?v=network-brand-2" defer></script><style id="mk-home-welcome-audio-styles">
 #home .mk-home-welcome {
  box-sizing:border-box;position:relative;z-index:5;
  width:min(100%,410px);margin:16px 0 8px;padding:14px 16px;

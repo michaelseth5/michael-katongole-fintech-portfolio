@@ -1,7 +1,7 @@
 'use strict';
 /* Desktop-only Broadway reveal, after Michael TV finishes. Decorative and non-interactive. */
 (() => {
-  if (!matchMedia('(min-width: 768px)').matches ||
+  if (window.__mkWritingReturn || !matchMedia('(min-width: 768px)').matches ||
       document.documentElement.classList.contains('mobile-classic')) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const ONCE_KEY = 'michael-tv-spotlight-shown-v2';

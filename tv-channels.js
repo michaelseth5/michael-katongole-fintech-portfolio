@@ -214,6 +214,12 @@
   function go(index,options={}){
     if(busy || index<0 || index>=channels.length || index===current)return;
     const previous=current;
+    if(channels[previous].key==='listening-reading' && index===0){
+      if(options.push !== false)history.pushState({channel:channels[index].key},'','#'+channels[index].key);
+      setPanel(index);
+      document.dispatchEvent(new CustomEvent('portfolio:channel-settled',{detail:{key:channels[current].key,index:current}}));
+      return;
+    }
     busy=true;
     if(options.push !== false){
       history.pushState({channel:channels[index].key},'','#'+channels[index].key);

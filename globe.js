@@ -482,6 +482,9 @@
         // Only for browsers without ResizeObserver.
         window.addEventListener('resize', resize, {passive:true});
       }
+      const refreshVisibleGlobe=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();syncChannelPlayback();}));};
+      document.addEventListener('portfolio:channel-settled',refreshVisibleGlobe);
+      window.addEventListener('pageshow',refreshVisibleGlobe);
       resize();
       syncChannelPlayback();
       const usa = state.features.find(feature => countryCode(feature) === 840);
