@@ -62,11 +62,11 @@
  choice.setAttribute('aria-labelledby','mtv-choice-title');
  choice.innerHTML=`<div class="mtv-choice-shell"><div class="mtv-choice-inner">
  <div class="mtv-choice-kicker">M I C H A E L&nbsp;&nbsp; T V&nbsp;&nbsp; P R E S E N T S</div>
- <h2 id="mtv-choice-title">Welcome to Michael TV</h2>
+ <h2 id="mtv-choice-title">Welcome to Michael TV (The Fin-tech Network)</h2>
  <p class="mtv-choice-subtitle">Choose your experience.</p>
  <div class="mtv-choice-buttons">
- <button type="button" class="mtv-choice-btn" data-mtv-choice="cinema" aria-label="Cinema Michael TV. Full cinematic intro, credits, and the original experience. Full Experience"><span class="mtv-choice-copy"><strong>Cinema Michael TV</strong><small>Full cinematic intro, credits, and the original experience.</small></span><span class="mtv-choice-cta">Full Experience</span></button>
- <button type="button" class="mtv-choice-btn" data-mtv-choice="instant" aria-label="Instant Michael TV. Skip the introduction and explore right away. Enter Portfolio"><span class="mtv-choice-copy"><strong>Instant Michael TV</strong><small>Skip the introduction and explore right away.</small></span><span class="mtv-choice-cta">Enter Portfolio</span></button>
+ <button type="button" class="mtv-choice-btn" data-mtv-choice="cinema" aria-label="Cinema Michael TV (The Fin-tech Network). Full cinematic intro, credits, and the original experience. Full Experience"><span class="mtv-choice-copy"><strong>Cinema Michael TV (The Fin-tech Network)</strong><small>Full cinematic intro, credits, and the original experience.</small></span><span class="mtv-choice-cta">Full Experience</span></button>
+ <button type="button" class="mtv-choice-btn" data-mtv-choice="instant" aria-label="Instant Michael TV (The Fin-tech Network). Skip the introduction and explore right away. Enter Portfolio"><span class="mtv-choice-copy"><strong>Instant Michael TV (The Fin-tech Network)</strong><small>Skip the introduction and explore right away.</small></span><span class="mtv-choice-cta">Enter Portfolio</span></button>
  </div>
  <p class="mtv-choice-foot">Your choice. Your experience.</p>
  </div></div>`;
@@ -79,7 +79,7 @@
  if(footer && !footer.querySelector('.mtv-replay')){
    const link=document.createElement('a');
    link.className='mtv-replay';link.href='#replay-intro';link.textContent='Replay intro';
-   link.setAttribute('aria-label','Replay Michael TV introduction');
+   link.setAttribute('aria-label','Replay Michael TV (The Fin-tech Network) introduction');
    footer.appendChild(link);
    link.addEventListener('click',e=>{e.preventDefault();openIntro(true)});
  }
@@ -87,7 +87,7 @@
 
  const dialog=document.createElement('dialog');
  dialog.id='mtv-intro';
- dialog.setAttribute('aria-label','Michael TV introduction');
+ dialog.setAttribute('aria-label','Michael TV (The Fin-tech Network) introduction');
  dialog.setAttribute('aria-describedby','mtv-intro-description');
  dialog.innerHTML=`
   <div class="mtv-screen">
@@ -96,11 +96,11 @@
    <div class="mtv-curtains" aria-hidden="true"><span class="mtv-curtain-left"></span><span class="mtv-curtain-right"></span></div>
    <div class="mtv-crt" aria-hidden="true"></div>
    <div class="mtv-video" aria-label="Introduction video"><div class="mtv-video-ratio"><div id="mtv-youtube-player"></div></div></div>
-   <div class="mtv-handoff" aria-hidden="true"><div class="mtv-handoff-art"><span class="mtv-handoff-kicker">NOW PLAYING</span><strong>MICHAEL TV</strong><span class="mtv-handoff-detail">TAPE 02 · TRACKING</span></div></div>
-   <div class="mtv-announcement" aria-live="polite" aria-label="You’re watching the next big global FinTech SWE Engineer in real time!"><span class="mtv-announcement-kicker">YOU’RE WATCHING</span><strong>THE NEXT BIG GLOBAL<br><em>FINTECH SWE ENGINEER</em><br><span class="mtv-announcement-live">IN REAL TIME!</span></strong><span class="mtv-announcement-station">MICHAEL TV · WORLDWIDE</span></div>
+   <div class="mtv-handoff" aria-hidden="true"><div class="mtv-handoff-art"><span class="mtv-handoff-kicker">NOW PLAYING</span><strong>Michael TV (The Fin-tech Network)</strong><span class="mtv-handoff-detail">TAPE 02 · TRACKING</span></div></div>
+   <div class="mtv-announcement" aria-live="polite" aria-label="You’re watching the next big global FinTech SWE Engineer in real time!"><span class="mtv-announcement-kicker">YOU’RE WATCHING</span><strong>THE NEXT BIG GLOBAL<br><em>FINTECH SWE ENGINEER</em><br><span class="mtv-announcement-live">IN REAL TIME!</span></strong><span class="mtv-announcement-station">Michael TV (The Fin-tech Network) · WORLDWIDE</span></div>
    <div class="mtv-welcome" hidden><video class="mtv-speech-video" data-src="/assets/michael-tv-welcome.mp4" preload="none" playsinline aria-hidden="true"></video><div class="mtv-welcome-label">A NOTE FROM MICHAEL</div><p class="mtv-welcome-caption" aria-live="polite">Hey.</p><button class="mtv-welcome-tap" type="button" hidden>Tap to hear a welcome ▶</button><button class="mtv-welcome-next" type="button">Enter website ›</button></div>
    <div class="mtv-idle">
-    <div class="mtv-title">MICHAEL TV</div>
+    <div class="mtv-title">Michael TV (The Fin-tech Network)</div>
     <p class="mtv-tagline">The world is changing. I plan to help build what's next.</p>
     <button class="mtv-play" type="button" aria-label="Play intro">PRESS PLAY ▶</button>
    </div>
@@ -455,7 +455,7 @@
  footerSelector.href='#choose-experience';
  footerSelector.className='mtv-replay';
  footerSelector.textContent='Choose experience';
- footerSelector.setAttribute('aria-label','Return to Michael TV experience selector');
+ footerSelector.setAttribute('aria-label','Return to Michael TV (The Fin-tech Network) experience selector');
  (document.querySelector('.mk-footer')||document.querySelector('footer'))?.append(footerSelector);
  const openPicker=()=>{
    choice.classList.remove('mtv-choice-leaving');
