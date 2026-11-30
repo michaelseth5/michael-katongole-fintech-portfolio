@@ -24,8 +24,18 @@
 })();
 </script><script>/* Run after viewport meta so phones report actual CSS width; before all styles and desktop scripts. */
 (()=>{if(matchMedia('(max-width: 767px)').matches)document.documentElement.classList.add('mobile-classic')})();</script><script id="sony-startup-controller">
-/* Pre-paint 3-second startup slate. Does not depend on remote assets. */
+/* Pre-paint 3-second startup slate. Skip when returning from a writing. */
 (() => {
+  let fromWriting = false;
+  try {
+    const previous = new URL(document.referrer);
+    fromWriting = previous.origin === location.origin && previous.pathname.startsWith('/writings/');
+  } catch {}
+  if (fromWriting || new URLSearchParams(location.search).get('from') === 'writing') {
+    window.__sonyBootComplete = true;
+    try { sessionStorage.setItem('michael-tv-intro-seen-v1', '1'); } catch {}
+    return;
+  }
   document.documentElement.classList.add('sony-booting');
   window.__sonyBootComplete = false;
   const bootStarted = performance.now();
