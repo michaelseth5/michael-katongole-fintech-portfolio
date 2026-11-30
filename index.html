@@ -4064,7 +4064,41 @@ html.mobile-classic body .mk-mobile-menu a:focus-visible,html.mobile-classic bod
   </div>
   </div>
   <div id="mk-lit-writing" role="tabpanel" aria-labelledby="mk-lit-tab-writing" hidden>
-    <div class="lr-group"><div class="lr-heading"><div><div class="lr-eyebrow">OFF THE CLOCK / MY WRITINGS</div><h2>My writings<span>.</span></h2></div><p>Coming soon.</p></div></div>
+    <div class="lr-group"><div class="lr-heading"><div><div class="lr-eyebrow">OFF THE CLOCK / MY WRITINGS</div><h2>My writings<span>.</span></h2></div></div>
+<article class="mk-writing-card"><details><summary><span class="mk-writing-category">FINTECH / PERSONAL PERSPECTIVE</span><h3>What Is FinTech?</h3><span class="mk-writing-meta">Michael Katongole · <time datetime="2026-08">August 2026</time></span><p>Reflections on financial technology, inspired by a visit to Bloomberg's Princeton campus.</p><span class="mk-writing-action"><span class="mk-writing-open">Read article ↗</span><span class="mk-writing-close">Close article −</span></span></summary><div class="mk-writing-body"><p>During our visit to Bloomberg's Princeton, NJ campus as fellows, we had a Q&amp;A with engineers and recruiters. We were encouraged to ask about their day-to-day engineering work, career paths, and the recruitment process.</p>
+<p>One question to Matthew (recruiter) was about the most common interview question candidates struggle with.</p>
+<p>Matthew says he'll often start an interview off with the question 'why Bloomberg?'</p>
+<p>Many people respond by saying they're passionate about FinTech or interested in the convergence of finance and technology. But when asked to explain, some are at a loss about what FinTech actually is. They just rehash industry jargon without real passion or understanding.</p>
+<p>That exchange made me think about my own view of financial technology.</p>
+<h3>Understanding Traditional Finance</h3>
+<p>Before we get into FinTech, it's worth remembering that it means applying technology to improve financial principles. It involves assessing investment opportunities and then allocating capital. That means forecasting revenue, EBITDA, net income and free cash flow and then doing sensitivity and scenario analysis under various economic scenarios.</p>
+<p>How does an organization respond to financial stress? Where does it allocate capital? What impact will interest rate changes have on its valuation? Will a capex investment generate an adequate return?</p>
+<p>These are the fundamental questions that financial professionals will go to the trouble of answering using NPV, IRR, TVM, and WACC.</p>
+<p>To me, FinTech is just taking those established financial principles and extending them in three main ways.</p>
+<h3>01. Quantitative Finance and Capital Markets</h3>
+<p>The first route is to apply a more mathematical, statistical, and computational approach to conventional financial concepts in decision-making.</p>
+<p>This is absolutely pertinent in the world of capital markets, where quants will look at historical market data, build models to predict the future, and backtest various investment strategies to find a source of alpha.</p>
+<p>For instance, rather than just looking at a company's financial statements, you'd also consider volatility, trading volume, earnings surprises, the macro economy, and correlations between asset classes.</p>
+<p>Using probability, linear algebra, statistical modeling, machine learning, and optimization, researchers can find relationships not obvious through conventional financial analysis.</p>
+<p>However, identifying a historical pattern doesn't mean it will continue. You must consider overfitting, transaction costs, liquidity, and changing market conditions.</p>
+<p>What I find so fascinating about quantitative finance is the ability to take a financial hypothesis and turn it into a mathematical problem which can then be tested via empirical evidence.</p>
+<h3>02. Financial Infrastructure and Engineering</h3>
+<p>The other route is to build the technological infrastructure that enables financial markets to function.</p>
+<p>Behind every executed trade, there are market data updates, portfolio valuations, and risk calculations, which are all complex engineering systems.</p>
+<p>Financial institutions are built on distributed systems, data pipelines, cloud computing, databases and low latency applications to process massive amounts of financial data.</p>
+<p>Bloomberg is the perfect example of this. The Bloomberg Terminal isn't just a source of financial information. It's an entire ecosystem that enables investment professionals to conduct research, analyze securities, monitor the economic calendar, and communicate worldwide.</p>
+<p>From an engineering perspective, several interesting issues arise. How do we efficiently process real-time market data? How do we ensure data accuracy across systems? How do we reduce latency without jeopardizing reliability?</p>
+<p>A quantitative model is only as good as the quality of the data and the infrastructure supporting its operation.</p>
+<p>The third avenue involves using technology to improve the way that people, businesses, and institutions interact with financial services. Robinhood demonstrates how software can address inefficiencies within traditional payments, banking, and investing.</p>
+<p>This is not just about software engineering. It's about product strategy, entrepreneurship, consumer behavior, financial regulation, and risk management.</p>
+<p>For example, building a digital lending platform is far more than just building an app. You've got to have a good understanding of credit risk, default rates, interest rates, and the economics of lending.</p>
+<p>AI opens up further opportunities in fraud detection, automated underwriting, personalization of financial services, and the analysis of financial documents.</p>
+<p>Innovation shouldn't just be about putting a new piece of technology into an existing financial process. It should address a real inefficiency and create real economic value.</p>
+<h3>My Perspective on FinTech</h3>
+<p>What interests me most about FinTech is the intersection of financial reasoning, mathematics, and computer science. My background in finance has taught me how to evaluate businesses, understand capital allocation, and assess financial risk, while computer science gives me the tools to approach these problems computationally.</p>
+<p>To me, FinTech means building upon traditional financial concepts such as Net Present Value (NPV), Internal Rate of Return (IRR), and the Time Value of Money (TVM) through mathematical and statistical methods. While traditional corporate finance focuses on financial forecasting and business valuation, my interests lie within capital markets, where predictive modeling, quantitative research, and backtesting can help identify market patterns, validate investment hypotheses, and uncover potential sources of alpha.</p>
+<p>Rather than simply consuming financial data, I want to build the models, algorithms, and infrastructure that generate, analyze, and act upon it.</p>
+<p>Looking back at Matthew's question, I understand why simply saying you are passionate about FinTech is not enough. It is about understanding finance deeply enough to recognize where mathematics, data, and engineering can improve financial decision-making.</p></div></details></article></div>
   </div>
  </div>
 </section>
@@ -7641,4 +7675,20 @@ html body #portfolio-intro-grid .mk-bento-layout>.mk-nyc-map-card{grid-row:4!imp
 <script id="mk-literature-toggle-script">
 (()=>{const root=document.getElementById('listening-reading');if(!root)return;const tabs=root.querySelector('.mk-literature-tabs');const buttons=[...tabs.querySelectorAll('[role="tab"]')];function select(index){buttons.forEach((button,i)=>{const active=i===index;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;document.getElementById(button.getAttribute('aria-controls')).hidden=!active;});}buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));tabs.addEventListener('keydown',event=>{let i=buttons.indexOf(document.activeElement);if(event.key==='ArrowRight'||event.key==='ArrowLeft')i=(i+1)%2;else if(event.key==='Home')i=0;else if(event.key==='End')i=1;else return;event.preventDefault();event.stopPropagation();select(i);buttons[i].focus();});})();
 </script>
+<style id="mk-writing-editorial-style">
+#listening-reading .mk-writing-card{max-width:920px;margin:18px auto 36px;background:#fff!important;color:#2b2230!important;border:1px solid #e3d6e8;border-radius:22px;box-shadow:0 8px 28px rgba(52,33,71,.07);overflow:hidden;text-align:left}
+#listening-reading .mk-writing-card summary{display:block;list-style:none;cursor:pointer;padding:clamp(24px,4vw,48px)}
+#listening-reading .mk-writing-card summary::-webkit-details-marker{display:none}
+#listening-reading .mk-writing-category{display:block;color:#7856bc;font:700 11px/1.5 'Space Grotesk',sans-serif;letter-spacing:.12em}
+#listening-reading .mk-writing-card summary h3{font:800 clamp(30px,5vw,50px)/1.1 'Space Grotesk',sans-serif;color:#2b2230!important;margin:12px 0}
+#listening-reading .mk-writing-meta{display:block;font:500 14px/1.6 'DM Sans',sans-serif;color:#6a5974}
+#listening-reading .mk-writing-card summary p{font:400 16px/1.65 'DM Sans',sans-serif;color:#51465a!important;margin:16px 0}
+#listening-reading .mk-writing-action{display:inline-block;color:#7856bc;font:700 13px/1.5 'DM Sans',sans-serif}
+#listening-reading .mk-writing-close,#listening-reading details[open] .mk-writing-open{display:none}
+#listening-reading details[open] .mk-writing-close{display:inline}
+#listening-reading .mk-writing-body{border-top:1px solid #eee6f1;padding:clamp(24px,4vw,48px);max-width:760px;margin:auto}
+#listening-reading .mk-writing-body p{font:400 17px/1.85 'DM Sans',system-ui,sans-serif;color:#39313e!important;margin:0 0 1.2em;text-align:left}
+#listening-reading .mk-writing-body h3{font:750 clamp(21px,3vw,28px)/1.3 'Space Grotesk',sans-serif;color:#392b45!important;margin:1.7em 0 .7em;text-align:left}
+#listening-reading .mk-writing-card summary:focus-visible{outline:3px solid #ac7bdc;outline-offset:-5px;border-radius:22px}
+</style>
 </body></html>
