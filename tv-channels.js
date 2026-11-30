@@ -160,7 +160,7 @@
   const indicator=document.getElementById('apple-nav-indicator');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const mobile=matchMedia('(max-width:819px)');
-  let current=startIndex, busy=false;
+  let current=startIndex, busy=false, pending=null;
   window.__portfolioChannelIsActive = key => channels[current].key===key;
   const emitChange = () => {
     document.dispatchEvent(new CustomEvent('portfolio:channel-change',{
@@ -190,10 +190,10 @@
     panels[current].inert=true;
     current=next;
     const active=panels[current];
-    active.classList.add('is-active');
-    active.scrollTop=0; // Native instant reset on each channel change.
+    active.scrollTo({top:0,left:0,behavior:'instant'});
     active.setAttribute('aria-hidden','false');
     active.inert=false;
+    active.classList.add('is-active');
     updateNav();
     emitChange();
     if(announce)announcer.textContent=channels[current].label+' page, channel '+(current+1);
@@ -212,14 +212,10 @@
     ctx.putImageData(noiseImage,0,0);
   };
   function go(index,options={}){
-    if(busy || index<0 || index>=channels.length || index===current)return;
+    if(index<0 || index>=channels.length)return;
+    if(busy){pending={index,options};return;}
+    if(index===current)return;
     const previous=current;
-    if(channels[previous].key==='listening-reading' && index===0){
-      if(options.push !== false)history.pushState({channel:channels[index].key},'','#'+channels[index].key);
-      setPanel(index);
-      document.dispatchEvent(new CustomEvent('portfolio:channel-settled',{detail:{key:channels[current].key,index:current}}));
-      return;
-    }
     busy=true;
     if(options.push !== false){
       history.pushState({channel:channels[index].key},'','#'+channels[index].key);
@@ -231,7 +227,10 @@
       document.dispatchEvent(new CustomEvent('portfolio:channel-settled',{
         detail:{key:channels[current].key,index:current}
       }));
+      const queued=pending;pending=null;
+      if(queued && queued.index!==current)requestAnimationFrame(()=>go(queued.index,queued.options));
     };
+    if(reduced.matches){setPanel(index);finish();return;}
     if(mobile.matches){
       setPanel(index);
       const active=panels[index];
@@ -243,7 +242,7 @@
       return;
     }
     // Reduced motion: 350ms simple fade using a card-color shutter.
-    if(reduced.matches || !ctx){
+    if(!ctx){
       const began=performance.now();let swapped=false;
       const frame=now=>{
         const t=now-began;
@@ -257,10 +256,10 @@
     }
     // Active only for the 300ms transition; 192×108 pixelated grayscale texture.
     const began=performance.now();let swapped=false;
+    paintNoise(); // One texture, not fresh random flashing on every frame.
     const frame=now=>{
       const t=now-began;
       const alpha=t<140?Math.min(.9,.9*t/140):Math.max(0,.9*(1-(t-140)/160));
-      paintNoise();
       noiseCanvas.style.opacity=String(alpha);
       if(t>=140&&!swapped){setPanel(index);swapped=true;}
       if(t<300)requestAnimationFrame(frame);
@@ -290,7 +289,7 @@
 
   const syncLocation=()=>{
     const wanted=activeFromHash();
-    if(wanted!==current && !busy)go(wanted,{push:false});
+    if(busy || wanted!==current)go(wanted,{push:false});
   };
   addEventListener('popstate',syncLocation);
   addEventListener('hashchange',syncLocation);

@@ -18,16 +18,7 @@
  const openMenu=()=>{menu.hidden=false;menuButton.textContent='×';menuButton.setAttribute('aria-label','Close navigation');menuButton.setAttribute('aria-expanded','true');};
  menuButton.addEventListener('click',()=>menu.hidden?openMenu():closeMenu());
  menu.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
- // Keep the original hrefs, but resolve TV route aliases to native section IDs.
- const aliases={'#projects':'project-details','#milestone':'achievements','#milestones':'achievements','#reading':'listening-reading'};
- document.addEventListener('click',event=>{
-   const a=event.target.closest('a[href^="#"]');if(!a)return;
-   const dest=aliases[a.getAttribute('href')];if(!dest)return;
-   const target=document.getElementById(dest);if(!target)return;
-   event.preventDefault();history.pushState({},'',a.getAttribute('href'));
-   target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
- });
- window.addEventListener('hashchange',()=>{const id=aliases[location.hash];if(id)document.getElementById(id)?.scrollIntoView({block:'start'});});
+ // mobile-router.js owns all internal route links and history.
  document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!nav.contains(e.target))closeMenu()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
  document.body.prepend(menu);document.body.prepend(nav);

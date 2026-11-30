@@ -1,7 +1,7 @@
 /* Scroll flow: scoped to portfolio content, never the TV overlay. */
 :root{--flow-ease:cubic-bezier(.22,1,.36,1)}
 html{scroll-behavior:smooth}
-body.tv-mode #main-content.tv-stage .tv-page.is-active{scroll-behavior:smooth!important}
+body.tv-mode #main-content.tv-stage .tv-page{scroll-behavior:auto!important}
 #main-content [data-flow-reveal]{
   opacity:1;
   translate:0 0;

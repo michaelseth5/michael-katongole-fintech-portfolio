@@ -49,7 +49,7 @@
   // Milestones remain inside the Experience page, so they never create a second long route.
   const footerLinks=main.querySelectorAll('.mk-site-footer .mk-footer-nav a');
   const allMenuLinks=menu?[...menu.querySelectorAll('a[href^="#"]')]:[];
-  let active='home';
+  let active=null;
 
   function closeMenu(){
     if(!menu||!menuButton)return;
@@ -67,6 +67,7 @@
   function navigate(id,{writeHistory=true,focus=false}={}){
     const next=paths[id]||'home';
     if(!pages.has(next))return;
+    if(next===active){closeMenu();return;}
     active=next;
     for(const [key,nodes] of owned){
       const show=key===next;
@@ -117,7 +118,7 @@
     navigate(key,{writeHistory:false});
   });
   addEventListener('pageshow',event=>{
-    if(event.persisted)navigate(active,{writeHistory:false});
+    if(event.persisted){const key=decodeURIComponent(location.hash.slice(1)).toLowerCase();navigate(key,{writeHistory:false});}
   });
 
   // Ignore old deep scroll offsets from the long-page implementation on a fresh open.
