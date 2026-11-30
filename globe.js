@@ -89,6 +89,38 @@
     wrap.insertAdjacentElement('afterend', panel);
   }
 
+  // Scope the layout to the interactive globe and keep controls inside the stage.
+  const alignment = document.createElement('style');
+  alignment.textContent = `
+    @media (min-width:768px) {
+      :root body #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen),
+      :root body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen) {
+        width:min(100%,680px)!important; height:clamp(260px,42dvh,480px)!important;
+        min-height:0!important; max-height:none!important; padding:0 48px!important;
+        margin:0 auto!important; aspect-ratio:auto!important;
+      }
+      :root body #home.hero.mk-unified-hero .mk-home-right .gf-stage .gf-expand {
+        top:8px!important; left:calc(-48px + 8px)!important; right:auto!important;
+      }
+      :root body #home.hero.mk-unified-hero .mk-home-right .gf-stage .gf-zoom-controls,
+      :root body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right .gf-stage .gf-zoom-controls {
+        top:50%!important; bottom:auto!important; right:calc(-48px + 8px)!important;
+        left:auto!important; transform:translateY(-50%)!important;
+      }
+      :root body #home.hero.mk-unified-hero .mk-home-right :is(.gf-expand,.gf-zoom-button) {
+        width:36px!important;height:36px!important;min-width:36px!important;
+        display:grid!important;place-items:center!important;line-height:1!important;
+      }
+      :root body #home.hero.mk-unified-hero .mk-home-right .mk-home-globe-caption {
+        width:min(100%,440px)!important; margin:0 auto 4px!important;
+      }
+      :root body #home.hero.mk-unified-hero .mk-home-right > .gf-panel {
+        width:min(100%,440px)!important; margin:0 auto!important;
+      }
+    }
+  `;
+  document.head.append(alignment);
+
   function centroid(feature) {
     let rings = feature.geometry.coordinates;
     while (Array.isArray(rings[0]) && Array.isArray(rings[0][0])) rings = rings[0];
@@ -162,7 +194,7 @@
         ? (isSurplus ? 'rgba(41,210,123,.34)' : 'rgba(255,91,104,.34)')
         : 'rgba(181,151,255,.34)';
       globe.polygonCapColor(feature => feature === selected
-        ? highlight : 'rgba(46,36,88,.14)');
+        ? highlight : 'rgba(46,36,88,.04)');
     }
   }
 
@@ -324,11 +356,11 @@
         state.countryByCode.set(842, state.countryByCode.get(840));
       state.globe = Globe({rendererConfig:{alpha:true,antialias:true}})(mount)
         .backgroundColor('rgba(0,0,0,0)')
-        .showAtmosphere(true).atmosphereColor('#505985').atmosphereAltitude(.09)
-        .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-night.jpg')
+        .showAtmosphere(true).atmosphereColor('#8ec5f5').atmosphereAltitude(.055)
+        .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
         .polygonsData(state.features).polygonAltitude(0)
-        .polygonCapColor('rgba(46,36,88,.09)')
-        .polygonStrokeColor('rgba(130,118,171,.45)')
+        .polygonCapColor('rgba(46,36,88,.04)')
+        .polygonStrokeColor('rgba(45,65,85,.48)')
         .polygonLabel(feature => '<b>' + html(countryName(feature)) +
           '</b><br>Click to inspect ' + year + ' reported trade')
         .onPolygonClick(selectCountry);
@@ -337,7 +369,7 @@
       renderer.setClearColor(0x000000,0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,1.5));
       const material = state.globe.globeMaterial();
-      if (material && material.color) material.color.set('#a2a3b8');
+      if (material && material.color) material.color.set('#ffffff');
       const controls = state.globe.controls();
       // Wheel is managed in our non-passive capture handler: OrbitControls' default
       // wheel listener must not leak page scrolling or TV channel switching.
