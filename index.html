@@ -51,18 +51,46 @@ html.sony-booting::before {
   background:radial-gradient(ellipse at 50% 50%,#0b1b13 0%,#050b08 52%,#020503 100%)!important;
 }
 html.sony-booting::after {
-  content:"SONY"!important;
+  content:"Michael Katongole Network TV";
   color:#54f68d!important;
-  font:900 clamp(48px,9vw,112px)/1 Georgia,'Times New Roman',serif!important;
-  letter-spacing:.12em!important;
+  font:800 clamp(16px,4.2vw,68px)/1.2 'DM Sans',Arial,sans-serif!important;
+  letter-spacing:.035em!important;
+  text-align:center!important;
+  padding:0 12px!important;
   text-shadow:0 0 12px rgba(63,255,128,.67),0 0 34px rgba(39,222,101,.4),0 0 70px rgba(20,160,70,.23)!important;
-  animation:sony-boot-glow 2s ease-in-out both;
+  animation:mk-network-boot-type 2s steps(1,end) both;
 }
-@keyframes sony-boot-glow {
-  0%{opacity:0;filter:blur(8px);transform:scale(.96)}
-  25%{opacity:1;filter:blur(0);transform:scale(1)}
-  80%{opacity:1}
-  100%{opacity:1}
+@keyframes mk-network-boot-type {
+0.000%{content:""}
+2.714%{content:"M"}
+5.429%{content:"Mi"}
+8.143%{content:"Mic"}
+10.857%{content:"Mich"}
+13.571%{content:"Micha"}
+16.286%{content:"Michae"}
+19.000%{content:"Michael"}
+21.714%{content:"Michael "}
+24.429%{content:"Michael K"}
+27.143%{content:"Michael Ka"}
+29.857%{content:"Michael Kat"}
+32.571%{content:"Michael Kato"}
+35.286%{content:"Michael Katon"}
+38.000%{content:"Michael Katong"}
+40.714%{content:"Michael Katongo"}
+43.429%{content:"Michael Katongol"}
+46.143%{content:"Michael Katongole"}
+48.857%{content:"Michael Katongole "}
+51.571%{content:"Michael Katongole N"}
+54.286%{content:"Michael Katongole Ne"}
+57.000%{content:"Michael Katongole Net"}
+59.714%{content:"Michael Katongole Netw"}
+62.429%{content:"Michael Katongole Netwo"}
+65.143%{content:"Michael Katongole Networ"}
+67.857%{content:"Michael Katongole Network"}
+70.571%{content:"Michael Katongole Network "}
+73.286%{content:"Michael Katongole Network T"}
+76.000%{content:"Michael Katongole Network TV"}
+100%{content:"Michael Katongole Network TV"}
 }
 @media(prefers-reduced-motion:reduce){html.sony-booting::after{animation:none!important}}
 </style><meta content="#2A1B2C" name="theme-color"/><meta content="Michael Seth Katongole - software engineering, FinTech, data engineering and artificial intelligence portfolio." name="description"/><title>Michael Seth Katongole | Finance, Data & Software Engineering</title><meta name="robots" content="noindex, nofollow, noarchive, nosnippet"/><meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet"/><meta property="og:title" content="Michael Seth Katongole | Finance, Data & Software Engineering"/><meta property="og:type" content="website"/><meta property="og:description" content="Explore software engineering, data and fintech projects, experience, and creative interests."/><style>@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
