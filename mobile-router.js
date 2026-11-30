@@ -121,7 +121,9 @@
   });
 
   // Ignore old deep scroll offsets from the long-page implementation on a fresh open.
-  history.replaceState({mobilePage:'home'},'','#home');
-  navigate('home',{writeHistory:false});
+  const initialKey=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const initialPage=paths[initialKey]||'home';
+  if(!paths[initialKey])history.replaceState({mobilePage:'home'},'','#home');
+  navigate(initialPage,{writeHistory:false});
   root.classList.add('mk-mobile-ready');
 })();
