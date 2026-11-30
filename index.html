@@ -24,7 +24,7 @@
 })();
 </script><script>/* Run after viewport meta so phones report actual CSS width; before all styles and desktop scripts. */
 (()=>{if(matchMedia('(max-width: 767px)').matches)document.documentElement.classList.add('mobile-classic')})();</script><script id="sony-startup-controller">
-/* Pre-paint 2-second startup slate. Does not depend on remote assets. */
+/* Pre-paint 3-second startup slate. Does not depend on remote assets. */
 (() => {
   document.documentElement.classList.add('sony-booting');
   window.__sonyBootComplete = false;
@@ -34,7 +34,7 @@
       document.documentElement.classList.remove('sony-booting');
       window.__sonyBootComplete = true;
       document.dispatchEvent(new Event('sony:startup-complete'));
-    }, Math.max(0, 2000 - (performance.now() - bootStarted)));
+    }, Math.max(0, 3000 - (performance.now() - bootStarted)));
   };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', finish, {once:true});
   else finish();
@@ -64,7 +64,7 @@ html.sony-booting::after {
   text-align:center!important;
   padding:0 12px!important;
   text-shadow:0 0 12px rgba(63,255,128,.67),0 0 34px rgba(39,222,101,.4),0 0 70px rgba(20,160,70,.23)!important;
-  animation:mk-network-boot-type 2s steps(1,end) both;
+  animation:mk-network-boot-type 3s steps(1,end) both;
 }
 @keyframes mk-network-boot-type {
 0.000%{content:""}
