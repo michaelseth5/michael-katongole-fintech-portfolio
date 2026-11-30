@@ -112,7 +112,8 @@
         display:grid!important;place-items:center!important;line-height:1!important;
       }
       :root body #home.hero.mk-unified-hero .mk-home-right .mk-home-globe-caption {
-        width:min(100%,440px)!important; margin:0 auto 4px!important;
+        width:min(100%,440px)!important; margin:0 auto!important;
+        padding-bottom:24px!important; box-sizing:border-box!important; flex-shrink:0!important;
       }
       :root body #home.hero.mk-unified-hero .mk-home-right > .gf-panel {
         width:min(100%,440px)!important; margin:0 auto!important;
