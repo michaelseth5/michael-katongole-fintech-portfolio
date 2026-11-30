@@ -266,3 +266,15 @@ html.mobile-classic body #main-content > #projects.featured-showcase {
 }
 #mk-transcript-dialog .mk-transcript-body p:last-child{margin-bottom:0!important}
 #mk-transcript-dialog button:focus-visible,#home .mk-transcript-open:focus-visible,#mk-transcript-dialog .mk-transcript-body:focus-visible{outline:3px solid #8b4d80;outline-offset:3px}
+
+/* Homepage action and social buttons: consistent 40% plum halo. */
+:root body #home.hero.mk-unified-hero .home-profile-v2 :is(.home-profile-cta,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-transcript-open,.home-profile-social-link) {
+  box-shadow:0 0 14px rgba(122,78,109,.40)!important;
+  transition:box-shadow .22s ease,transform .22s ease,background-color .22s ease,border-color .22s ease!important;
+}
+:root body #home.hero.mk-unified-hero .home-profile-v2 :is(.home-profile-cta,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-transcript-open,.home-profile-social-link):is(:hover,:focus-visible) {
+  box-shadow:0 0 22px rgba(122,78,109,.60)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  :root body #home.hero.mk-unified-hero .home-profile-v2 :is(.home-profile-cta,.mk-home-welcome-play,.mk-home-welcome-replay,.mk-transcript-open,.home-profile-social-link){transition:none!important;}
+}
