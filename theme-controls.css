@@ -1,0 +1,61 @@
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+.mk-theme-cluster {
+  position: fixed;
+  z-index: 1001;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mk-theme-toggle {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #a878c2;
+  border-radius: 50%;
+  background: #2a1b32;
+  color: #f9efe1;
+  box-shadow: inset 0 0 0 3px #392542, 0 3px 10px #150c2252;
+  font: 700 13px/1 Georgia, serif;
+  cursor: pointer;
+}
+.mk-theme-toggle svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.mk-theme-toggle:hover { background: #4d3260; }
+.mk-theme-toggle:focus-visible { outline: 2px solid #d7afff; outline-offset: 3px; }
+.mk-theme-toggle .mk-theme-moon, html[data-theme="dark"] .mk-theme-sun { display: none; }
+html[data-theme="dark"] .mk-theme-toggle .mk-theme-moon { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-theme-toggle { transition: background-color .18s ease, scale .18s ease; }
+  .mk-theme-toggle:active { scale: .94; }
+}
+:is(html.sony-booting,html.mk-return-pending) .mk-theme-cluster,
+body:has(#mtv-intro[open],#mtv-choice[open],#mtv-mobile-choice) .mk-theme-cluster { visibility: hidden; }
+
+.mk-theme-cluster .tv-effects-control { position: static; inset: auto; margin: 0; padding: 0; width: auto; transform: none; }
+.mk-theme-cluster .tv-effects-description,
+.mk-theme-cluster .tv-remote-toggle > span:last-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (min-width:768px) {
+  body.tv-mode .tv-hardware > .apple-topbar .mk-network-wordmark { padding-inline-start: 145px; }
+}
+@media (768px <= width < 1280px) {
+  html body.tv-mode .tv-hardware > .apple-topbar { --theme-header-start: 132px; }
+  body.tv-mode .tv-hardware > .apple-topbar .mk-network-wordmark { display: none; }
+  body.tv-mode .tv-hardware > .apple-topbar .apple-nav { grid-column: 1 / -1; }
+}
+@media (max-width:767px) {
+  html.mobile-classic body .mk-mobile-topbar .mk-mobile-brand { margin-inline-start: 46px; }
+  body.mk-writing-document main > nav { padding-inline-start: 45px; }
+}
