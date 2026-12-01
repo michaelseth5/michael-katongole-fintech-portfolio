@@ -75,3 +75,13 @@ those states during bisection.
 `npm run test:important-budget` checks the per-file limit. After a verified
 reduction, run `node scripts/check-important-budget.mjs --update` and review
 the budget diff before committing it.
+
+## Light and dark appearance
+
+The MK emblem switches appearance. Light is the first-visit default.
+The saved choice applies to every channel and standalone writing.
+Keep dark palette rules in `theme-dark.css`.
+
+Run `npm run test:theme` with Playwright Chromium installed. The smoke test
+checks both themes, stored choice, second-tab synchronization, article
+navigation and control clearance at desktop and phone widths.

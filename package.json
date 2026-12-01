@@ -7,6 +7,7 @@
     "dev": "netlify dev",
     "test:important-budget": "node scripts/check-important-budget.mjs",
     "test:navigation": "npm run test:important-budget && node tests/navigation-smoke.cjs",
+    "test:theme": "node tests/theme-smoke.cjs",
     "test:globe-responsive": "node tests/globe-responsive.cjs"
   },
   "engines": {
