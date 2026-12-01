@@ -72,6 +72,7 @@
     const next=Object.hasOwn(paths,id)?paths[id]:'home';
     if(!pages.has(next))return;
     if(next===active){closeMenu();return;}
+    if(active)document.body.classList.remove('mk-mobile-initial-return');
     active=next;
     for(const [key,nodes] of owned){
       const show=key===next;
@@ -128,6 +129,7 @@
   const initialKey=hashKey(window.__mkReturnHash || location.hash);
   const initialPage=Object.hasOwn(paths,initialKey)?paths[initialKey]:'home';
   if(!Object.hasOwn(paths,initialKey))history.replaceState({mobilePage:'home'},'','#home');
+  if(window.__mkWritingReturn)document.body.classList.add('mk-mobile-initial-return');
   navigate(initialPage,{writeHistory:false});
   root.classList.add('mk-mobile-ready');
   window.__mkFinishReturn?.();

@@ -37,7 +37,7 @@
   html.mobile-classic.mk-mobile-route-switching body{
     scroll-behavior:auto!important;
   }
-  html.mobile-classic body.mk-mobile-route-active #main-content > [data-mk-mobile-page][data-mk-active]:not(#home){
+  html.mobile-classic body.mk-mobile-route-active:not(.mk-mobile-initial-return) #main-content > [data-mk-mobile-page][data-mk-active]:not(#home){
     animation:mk-mobile-page-enter .24s cubic-bezier(.22,1,.36,1) both;
   }
   @keyframes mk-mobile-page-enter{
