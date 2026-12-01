@@ -106,7 +106,7 @@
     document.querySelector('.mk-footer-quotes')
   ].filter(Boolean);
   const activeFromHash = () => {
-    const raw = hashKey(location.hash);
+    const raw = hashKey(window.__mkReturnHash || location.hash);
     if (aliases.has(raw)) return aliases.get(raw);
     const target = raw ? document.getElementById(raw) : null;
     if (target) {
@@ -207,6 +207,7 @@
   panels[current].classList.add('is-active');
   updateNav();
   emitChange();
+  window.__mkFinishReturn?.();
 
   const paintNoise=() => {
     if(!ctx||!noiseImage)return;

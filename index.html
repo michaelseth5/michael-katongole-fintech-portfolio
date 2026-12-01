@@ -43,7 +43,7 @@
      const active=document.querySelector('#main-content .tv-page.is-active');
      const current=active?.querySelector('section[id]')?.id ||
        document.querySelector('#main-content > [data-mk-mobile-page][data-mk-active][id]')?.getAttribute('data-mk-mobile-page');
-     if(!next.hash && current)next.hash=current;
+     if(!next.hash)next.hash=window.__mkReturnHash||current||'';
      const writingTab=document.querySelector('#listening-reading [role="tab"][aria-selected="true"][aria-controls]');
      if(writingTab && /writ/i.test(writingTab.getAttribute('aria-controls')||'') && /reading|literature/i.test(next.hash))next.searchParams.set('tab','writings');
      next.searchParams.set('layout-resize','1');
@@ -63,7 +63,37 @@
   if (window.__mkResponsiveReturn || fromWriting || new URLSearchParams(location.search).get('from') === 'writing') {
     window.__sonyBootComplete = true;
     window.__mkWritingReturn = true;
-    document.documentElement.classList.add('mk-writing-return');
+    const root = document.documentElement;
+    root.classList.add('mk-writing-return','mk-return-pending');
+    // Keep the fragment available to the router without letting the parser scroll to it.
+    const target = new URL(location.href);
+    if (target.hash) {
+      window.__mkReturnHash = target.hash;
+      target.hash = '';
+      history.replaceState(history.state, '', target);
+    }
+    const reveal = () => {
+      clearTimeout(failsafe);
+      root.classList.remove('mk-return-pending');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.classList.add('mk-return-fading');
+        setTimeout(() => root.classList.remove('mk-return-fading'), 180);
+      }
+    };
+    const failsafe = setTimeout(reveal, 1300);
+    // Finish only after initial routing and synchronous channel observers have run.
+    window.__mkFinishReturn = () => {
+      if (window.__mkReturnHash) {
+        const current = new URL(location.href);
+        current.hash = window.__mkReturnHash;
+        history.replaceState(history.state, '', current);
+        delete window.__mkReturnHash;
+      }
+      const scroller = document.querySelector('.tv-page.is-active') || document.scrollingElement;
+      scroller?.scrollTo({top:0,left:0,behavior:'instant'});
+      reveal();
+      delete window.__mkFinishReturn;
+    };
     try { sessionStorage.setItem('michael-tv-intro-seen-v1', '1'); sessionStorage.setItem('michael-mobile-intro-seen-v1', '1'); sessionStorage.setItem('michael-tv-spotlight-shown-v2', '1'); } catch {}
     return;
   }
@@ -81,6 +111,13 @@
   else finish();
 })();
 </script><style id="sony-startup-style">
+html.mk-return-pending {background:#2A1B2C}
+html.mk-return-pending body {visibility:hidden}
+html.mk-return-pending::before,html.mk-return-fading::before {
+  content:"";position:fixed;inset:0;z-index:2147483647;background:#2A1B2C;
+}
+html.mk-return-fading::before {pointer-events:none;animation:mk-return-fade 180ms ease-out both}
+@keyframes mk-return-fade {from{opacity:1}to{opacity:0}}
 html.sony-booting {overflow:hidden!important}
 html.sony-booting::before,html.sony-booting::after {
   position:fixed!important;inset:0!important;z-index:2147483647!important;
@@ -4961,7 +4998,7 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script src="tv-channels.js?v=c126b488ba60c325" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=d1296166ee06c37b" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script src="tv-channels.js?v=2c9ae70e1ed74b43" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=d1296166ee06c37b" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
@@ -7535,7 +7572,7 @@ body.tv-mode #main-content.tv-stage .tv-page.is-active #contact.section #mk-port
   transition:none!important;
  }
 }
-</style><script src="mobile-audit.js?v=471a889046d71d70" defer></script><script src="site-footer.js?v=bb1673aa49ee862d" defer></script><script src="mobile-router.js?v=68ef57d888418b93" defer></script><script src="scroll-flow.js?v=d0caa7b351037160" defer></script>
+</style><script src="mobile-audit.js?v=471a889046d71d70" defer></script><script src="site-footer.js?v=bb1673aa49ee862d" defer></script><script src="mobile-router.js?v=36b28683ab13a673" defer></script><script src="scroll-flow.js?v=d0caa7b351037160" defer></script>
 <script id="hero-role-script">
 (() => {
   const switcher = document.querySelector('#home [data-hero-roles]');
