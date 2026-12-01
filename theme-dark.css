@@ -1,0 +1,251 @@
+/* Dark mode keeps the existing component geometry. Priority only bridges legacy
+   palette rules which already use important declarations. */
+html[data-theme="dark"] {
+  --mk-dark-ready: visible;
+  --dark-base: #17101f;
+  --dark-page: #201629;
+  --dark-card: #30213b;
+  --dark-raised: #3b2948;
+  --dark-ink: #f8eddf;
+  --dark-body: #e4d5e7;
+  --dark-muted: #cbb6d2;
+  --dark-accent: #d7b2f5;
+  --dark-line: #9774a4;
+  --dark-gradient: linear-gradient(145deg,#201629,#291b34);
+  --portfolio-cream: var(--dark-page);
+  --portfolio-blush: var(--dark-card);
+  --portfolio-lavender: var(--dark-page);
+  --portfolio-lavender-end: var(--dark-card);
+  --portfolio-ink: var(--dark-ink);
+  --portfolio-heading: var(--dark-ink);
+  --portfolio-body: var(--dark-body);
+  --portfolio-secondary: var(--dark-muted);
+  --portfolio-accent: var(--dark-accent);
+  --portfolio-accent-fill: #ab7bdb;
+  --portfolio-border: var(--dark-line);
+  --portfolio-card: var(--dark-card);
+  --portfolio-literature-ink: var(--dark-ink);
+  --portfolio-literature-body: var(--dark-body);
+  --portfolio-literature-border: var(--dark-line);
+  --portfolio-literature-card: var(--dark-card);
+  --portfolio-card-shadow: 0 5px 22px #05030859;
+  --portfolio-card-hover-shadow: 0 8px 28px #ab7bdb55;
+  --portfolio-surface: var(--dark-gradient);
+  --portfolio-literature-surface: var(--dark-gradient);
+  --portfolio-purple-gradient: var(--dark-gradient);
+  --portfolio-projects-gradient: var(--dark-gradient);
+  --portfolio-experience-gradient: var(--dark-gradient);
+  --portfolio-skills-gradient: var(--dark-gradient);
+  --bg: var(--dark-base);
+  --panel: var(--dark-card);
+  --panel2: var(--dark-raised);
+  --line: var(--dark-line);
+  --txt: var(--dark-ink);
+  --muted: var(--dark-muted);
+  --purple: #ab7bdb;
+  background-color: var(--dark-base);
+  scrollbar-color: #ab7bdb var(--dark-base);
+}
+html[data-theme="dark"] ::selection { background: #ab7bdb; color: #17101f; }
+
+html[data-theme="dark"] body {
+  background-color: var(--dark-base);
+  color: var(--dark-ink);
+}
+html[data-theme="dark"] body #main-content,
+html[data-theme="dark"] body #main-content .tv-page {
+  background-color: var(--dark-base) !important;
+  scrollbar-color: #ab7bdb var(--dark-base);
+}
+html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid,#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#achievements,#contact,#markets,.mk-footer) {
+  background: var(--dark-gradient) !important;
+  color: var(--dark-ink) !important;
+}
+html[data-theme="dark"] body #main-content #projects.featured-showcase {
+  --fs-ink: var(--dark-ink);
+  --fs-accent: var(--dark-accent);
+  background: radial-gradient(circle at center,#a878c248 1px,transparent 1.2px) 0 0 / 18px 18px,
+    var(--dark-gradient) !important;
+}
+
+/* Home dashboard and cards. */
+html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid) :is(.mk-home-welcome,.mk-bento-tile,.mk-bento-craft,.mk-craft-education,.mk-bento-experience-strip,.mk-bento-writing-strip,.mk-exp-strip-item,.mk-nyc-map-card,.gf-panel,.mk-nyc-overview-caption) {
+  --home-item-shadow: 0 5px 14px #10091760;
+  background: var(--dark-card) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content #portfolio-intro-grid .mk-exp-strip-item:is(:hover,:focus-visible) {
+  --home-item-shadow: var(--home-glow);
+}
+html[data-theme="dark"] body #main-content #home :is(.hero-lane-tab,.hero-role-tabs button,.mk-transcript-open,.mk-social-link) {
+  background: var(--dark-raised) !important;
+  border-color: var(--dark-line) !important;
+}
+
+html[data-theme="dark"] body #main-content #home .mk-home-right::before {
+  background: radial-gradient(circle, #ad76d33b, transparent 68%);
+}
+
+/* Experience, project and education surfaces. */
+html[data-theme="dark"] body #main-content :is(#experience,#project-details,#skills,#achievements) :is(.job,.entry-body,.demo-entry-body,.large-panel,.project-block,.slide-deck-tile,.selected-project-card,.project-tile,.demo-milestone,.dev-program,.mk-skills-status,.mk-sphere-skill,.mk-skill-orb,.skill-pill) {
+  background: var(--dark-card) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content #projects :is(.fs-card,.fp-card) {
+  background: var(--dark-card) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content #projects :is(.fs-tags li,.fs-star,.fs-card-action) {
+  background: var(--dark-raised) !important;
+  border-color: var(--dark-line) !important;
+  color: var(--dark-ink) !important;
+}
+
+/* Networking, Literature and Hobbies. Preserve photographs and covers. */
+html[data-theme="dark"] body #main-content :is(#networking,#listening-reading,#hobbies) :is(.network-event-slide,.seo-event-header,.lr-card,.lr-article-card,.mk-writing-card,.mk-literature-tabs,.bc-story,.hobby-slide,.network-tab,.ug-chip-rail button,.tv-shared-chip-rail button,.mk-literature-tabs button) {
+  background: var(--dark-card) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content :is(#networking,#listening-reading,#hobbies,#skills,#home) :is([aria-selected="true"],[aria-pressed="true"]) {
+  background: #614579 !important;
+  border-color: #b68cdb !important;
+}
+
+/* Contact, chat, form fields and footer. */
+html[data-theme="dark"] body #main-content :is(#contact,#markets) :is(.mk-connect-left,.mk-connect-link,.mk-chat-panel,.mk-chat-form,.mk-chat-message,.mk-chat-chips button,.preview-tile) {
+  background: var(--dark-card) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content #contact .mk-chat-message[data-role="visitor"] {
+  background: #614579 !important;
+}
+html[data-theme="dark"] body #main-content #contact :is(input,textarea,select) {
+  color: var(--dark-ink) !important;
+}
+html[data-theme="dark"] body #main-content #contact ::placeholder { color: var(--dark-muted); }
+
+/* Original brand art stays on light plates. */
+html[data-theme="dark"] body #main-content :is(#portfolio-intro-grid,#experience,#achievements,#skills) :is(.mk-bento-education-logo,.dev-logo-frame,.demo-entry-art,.entry-art,.mk-exp-strip-item img,.preview-logo) {
+  background-color: #f5eee5 !important;
+  border-color: #cbb6d2 !important;
+}
+html[data-theme="dark"] body #main-content #listening-reading .lr-art { background-color: #f5eee5 !important; }
+
+/* The phone moves chat out of the Contact section into a bottom sheet. */
+html[data-theme="dark"] body .mk-mobile-chat-sheet {
+  background: var(--dark-card);
+  color: var(--dark-ink);
+}
+html[data-theme="dark"] body .mk-mobile-chat-sheet #mk-portfolio-chat {
+  background: var(--dark-card) !important;
+  color: var(--dark-ink) !important;
+}
+html[data-theme="dark"] body .mk-mobile-chat-sheet :is(.mk-mobile-close,.mk-chat-message,.mk-chat-chips button,.mk-chat-form) {
+  background: var(--dark-raised);
+  color: var(--dark-ink);
+  border-color: var(--dark-line);
+}
+html[data-theme="dark"] body .mk-mobile-chat-sheet :is(.mk-chat-subtitle,.mk-chat-disclaimer) {
+  color: var(--dark-body);
+}
+html[data-theme="dark"] body #main-content #skills :is(.mk-skill-category-card,#mk-skills-mobile-grid .skill,.mk-skills-category-legend button) {
+  background: var(--dark-card) !important;
+  color: var(--dark-ink) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content #skills .mk-skill-particle .mk-icon {
+  background: var(--dark-raised) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #main-content #skills .mk-skill-particle .mk-icon img {
+  background-color: #f5eee5;
+  border-radius: .24em;
+}
+
+/* Overlays and standalone writings. Intro and Sony startup have their own palette. */
+html[data-theme="dark"] body :is(#mk-transcript-dialog,.mk-chat-modal,.mk-chat-popover,.mk-chat-drawer) {
+  background: var(--dark-card) !important;
+  color: var(--dark-ink) !important;
+  border-color: var(--dark-line) !important;
+}
+html[data-theme="dark"] body #mk-transcript-dialog :is(h2,p,button) { color: var(--dark-ink); }
+html[data-theme="dark"] body #mk-transcript-dialog .mk-transcript-close { background: #614579; }
+html[data-theme="dark"] body.mk-writing-document { background: var(--dark-gradient); }
+html[data-theme="dark"] body.mk-writing-document article {
+  background: var(--dark-card);
+  border-color: var(--dark-line);
+  box-shadow: var(--portfolio-card-shadow);
+}
+html[data-theme="dark"] body.mk-writing-document article header { border-color: var(--dark-line); }
+html[data-theme="dark"] body.mk-writing-document :is(a,.category) { color: var(--dark-accent); }
+html[data-theme="dark"] body.mk-writing-document .meta { color: var(--dark-muted); }
+html[data-theme="dark"] body :is(#main-content,.mk-writing-document) :focus-visible {
+  outline-color: var(--dark-accent);
+}
+
+/* Overrides inside the first layer win the project's older layered palette. */
+@layer mk-dark-priority {
+  /* Typography: use explicit text fill where legacy gradient headings set it. */
+  html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid,#projects,#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#achievements,#contact,#markets) :is(h1,h2,h3,h4,h5,p,li,dt,dd,small,strong,blockquote,figcaption,label,summary,button,a,span,.muted,.eyebrow,.category,.date,[class$="-meta"],[class$="-role"],[class$="-kicker"],[class$="-eyebrow"],[class$="-title"],[class$="-label"]) {
+    color: var(--dark-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid,#projects,#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#achievements,#contact,#markets) :is(.eyebrow,.date,.fs-label,.mk-title-glow,.home-profile-name-text,.fs-heading-accent,.highlight,.mk-home-writing-category,.mk-home-writing-action,.mk-exp-strip-heading a) {
+    color: var(--dark-accent) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid,#networking,#beyond-code-editorial) {
+    background: var(--dark-gradient) !important;
+    color: var(--dark-ink) !important;
+  }
+  html[data-theme="dark"] body #main-content :is(
+    .mk-bento-tile,.mk-home-welcome,.mk-bento-mini-photo,.mk-ed-gallery,
+    .mk-bento-tech,.mk-craft-education,.mk-nyc-map-heading,.gf-panel,#site-preview-notice,
+    .preview-school,.bcom-project-header,.bcom-project-card,.network-event-slide,
+    .sports-emoji-card,.rb-converts-status,.mk-footer-quotes,.mk-site-footer
+  ) {
+    background: var(--dark-card) !important;
+    border-color: var(--dark-line) !important;
+    color: var(--dark-ink) !important;
+  }
+  html[data-theme="dark"] body #main-content :is(
+    .home-profile-social-link,.mk-bento-fact,.bcom-project-type,.bcom-screenshot,
+    .ug-chip-scroll,.seo-event-label,.hobby-carousel-btn,.mk-footer-quote-prev,
+    .mk-footer-quote-next,.mk-chat-beta,.mk-chat-chips button,.mk-chat-form button,
+    .mk-chat-message,.ug-count,.mk-mindset-next,.mk-mindset-index,.mk-photo-carousel-counter,
+    .mk-photo-carousel-prev,.mk-photo-carousel-next,.gf-expand,.mk-nyc-map-footer span
+  ) {
+    background: var(--dark-raised) !important;
+    border-color: var(--dark-line) !important;
+    color: var(--dark-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-theme="dark"] body #main-content :is(.hero-role-tabs,.mk-experience-tabs,.mk-literature-tabs,.ug-chip-rail,.tv-shared-chip-rail) [aria-selected="true"],
+  html[data-theme="dark"] body #main-content #experience [role="tab"][aria-selected="true"] {
+    background: #614579 !important;
+    color: var(--dark-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-theme="dark"] body #main-content :is(
+    .home-profile-subtitle,.mk-home-welcome-name,.mk-home-welcome-replay,.home-profile-social-word,
+    .mk-title-solid,.mk-bento-name-main,.mk-bento-name-tag,.mk-bento-facts-label,.mk-bento-eyebrow,.mk-tech-label,.mk-tech-spark,.mk-nyc-map-kicker,
+    .lr-type,.bc-num,.sports-emoji-label,.sports-emoji-copy,.mk-chat-subtitle,
+    .mk-footer-quotes :is(blockquote,p,figcaption,span),.mk-site-footer :is(a,span),.mk-nyc-map-coordinates,.mk-nyc-map-timezone,.bcom-project-number,.gf-teaser-year,#site-preview-notice :is(p,strong,a)
+  ),
+  html[data-theme="dark"] body #main-content :is(.mk-craft-education,.mk-nyc-map-heading,.mk-home-writing-item,.mk-bento-craft,.demo-milestone,.dev-program) :is(span,strong,h3,a,p,.eyebrow) {
+    color: var(--dark-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-theme="dark"] body #main-content :is(.mk-title-glow,.mk-title-solid,.page-title,.mk-animated-title,.home-profile-name-text) {
+    background-image: none !important;
+    color: var(--dark-accent) !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  html[data-theme="dark"] body #main-content #portfolio-intro-grid .mk-bento-rule {
+    background: var(--dark-line) !important;
+  }
+  html[data-theme="dark"] body #main-content #contact .mk-chat-message[data-role="visitor"] {
+    background: #614579 !important;
+  }
+}
