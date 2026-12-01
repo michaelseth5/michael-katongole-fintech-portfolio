@@ -11,6 +11,7 @@
     root.dataset.theme = dark ? 'dark' : 'light';
     meta.content = dark ? '#17101f' : lightColor;
     button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
   }
 
   apply(root.dataset.theme);

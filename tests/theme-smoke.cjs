@@ -36,6 +36,10 @@ async function main() {
       const button = page.locator('.mk-theme-toggle');
       const emblem = await button.boundingBox();
       assert.ok(emblem.width >= 44 && emblem.height >= 44);
+      if (width >= 768) {
+        assert.equal(await button.evaluate(el => getComputedStyle(el, '::before').width), '36px');
+        assert.equal(await button.evaluate(el => getComputedStyle(el, '::before').height), '23px');
+      }
       const cluster = await page.locator('.mk-theme-cluster').boundingBox();
       const navigation = page.locator('#apple-navlinks:visible,.mk-mobile-menu-button:visible').first();
       await navigation.waitFor({ state: 'visible' });
