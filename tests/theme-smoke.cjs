@@ -43,7 +43,15 @@ async function main() {
       if (navBox) assert.ok(!intersects(cluster, navBox), 'Theme controls intersect navigation at ' + width);
       const retro = page.locator('.tv-effects-toggle');
       const effects = await retro.count() ? await retro.boundingBox() : null;
-      if (effects) assert.ok(!intersects(emblem, effects), 'Theme emblem intersects retro effects at ' + width);
+      if (effects) {
+        assert.equal(await button.locator('xpath=ancestor::header[contains(@class,"apple-topbar")]').count(), 1);
+        assert.ok(emblem.x >= effects.x + effects.width, 'Theme emblem should sit after retro effects at ' + width);
+        assert.ok(Math.abs(emblem.y + emblem.height / 2 - effects.y - effects.height / 2) <= 2,
+          'Theme and retro controls should share a centerline at ' + width);
+        if (navBox) assert.ok(effects.x >= navBox.x + navBox.width - 1, 'Retro controls overlap navigation at ' + width);
+      } else if (navBox) {
+        assert.ok(emblem.x + emblem.width <= navBox.x, 'Theme emblem should sit next to the mobile menu at ' + width);
+      }
 
       await button.click();
       await themeIs(page, 'dark');

@@ -5,7 +5,7 @@ html[data-theme="dark"] { color-scheme: dark; }
   position: fixed;
   z-index: 9001;
   top: max(8px, env(safe-area-inset-top));
-  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
   display: flex;
   align-items: center;
   gap: 6px;
@@ -38,26 +38,15 @@ html[data-theme="dark"] .mk-theme-toggle .mk-theme-moon { display: block; }
 :is(html.sony-booting,html.mk-return-pending) .mk-theme-cluster,
 body:has(#mtv-intro[open],#mtv-choice[open],#mtv-mobile-choice,.mk-mobile-intro:not([style*="display: none"])) .mk-theme-cluster { visibility: hidden; }
 
-.mk-theme-cluster .tv-effects-control { position: static; inset: auto; margin: 0; padding: 0; width: auto; transform: none; }
-.mk-theme-cluster .tv-effects-description,
-.mk-theme-cluster .tv-remote-toggle > span:last-child {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
-  overflow: hidden;
-}
-@media (min-width:768px) {
-  body.tv-mode .tv-hardware > .apple-topbar .mk-network-wordmark { padding-inline-start: 145px; }
-}
-@media (768px <= width < 1280px) {
-  html body.tv-mode .tv-hardware > .apple-topbar { --theme-header-start: 132px; }
-  body.tv-mode .tv-hardware > .apple-topbar .mk-network-wordmark { display: none; }
-  body.tv-mode .tv-hardware > .apple-topbar .apple-nav { grid-column: 1 / -1; }
+.tv-effects-control > .mk-theme-cluster {
+  position: static;
+  flex: none;
+  order: 1;
 }
 @media (max-width:767px) {
-  html.mobile-classic body .mk-mobile-topbar .mk-mobile-brand { margin-inline-start: 46px; }
-  body.mk-writing-document main > nav { padding-inline-start: 38px; column-gap: 4px; }
+  html.mobile-classic .mk-theme-cluster { right: calc(76px + env(safe-area-inset-right)); }
+  body.mk-writing-document .mk-theme-cluster { right: max(8px, env(safe-area-inset-right)); }
+  body.mk-writing-document main > nav { padding-inline-end: 38px; column-gap: 4px; }
 }
 
 @media (360px <= width < 768px) {
