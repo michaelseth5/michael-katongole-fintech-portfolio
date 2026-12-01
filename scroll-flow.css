@@ -10,7 +10,7 @@ body.tv-mode #main-content.tv-stage .tv-page{scroll-behavior:auto!important}
   opacity:0;
   translate:0 40px;
 }
-#main-content.flow-enabled [data-flow-reveal]{
+#main-content.flow-enabled [data-flow-reveal].flow-animated{
   transition:opacity .8s var(--flow-ease),translate .8s var(--flow-ease);
   transition-delay:var(--flow-delay,0ms);
 }
@@ -36,7 +36,6 @@ body.tv-mode #main-content.tv-stage .tv-page{scroll-behavior:auto!important}
 #main-content.flow-enabled [data-flow-parallax]{
   translate:0 var(--flow-parallax,0px);
 }
-#main-content.flow-enabled [data-flow-reveal].flow-animating{will-change:opacity,translate}
 @media(max-width:767px){
   #main-content.flow-enabled [data-flow-reveal]:not(.is-visible){translate:0 18px}
   #main-content.flow-enabled [data-flow-reveal]{transition-duration:.56s}

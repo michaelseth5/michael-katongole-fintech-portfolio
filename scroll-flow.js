@@ -15,8 +15,7 @@
     '.mk-chat-panel','.hobbies-carousel-wrap','.mk-craft-education',
     '.mk-site-footer'
   ].join(',');
-  let io=null,scrollRoot=null,raf=0,activePage=null,activation=0;
-  const ready=new WeakSet();
+  let io=null,scrollRoot=null,raf=0,activePage=null;
   let parallaxNodes=[];
   const supportsTimeline=CSS.supports?.('animation-timeline: view()')||false;
   function rootFor(page){return page?.classList.contains('tv-page')?page:null}
@@ -27,7 +26,7 @@
     const r=el.getBoundingClientRect();
     const top=scrollRoot?scrollRoot.getBoundingClientRect().top:0;
     const bottom=scrollRoot?scrollRoot.getBoundingClientRect().bottom:innerHeight;
-    return r.bottom>top && r.top<bottom;
+    return r.width>0 && r.height>0 && r.bottom>top && r.top<bottom;
   }
   function onScroll(){
     if(raf||reduce.matches)return;
@@ -72,12 +71,9 @@
     );
     const groups=new Map();
     elements.forEach(el=>{
-      if(!ready.has(el)){
-        ready.add(el);
-        // Never hide content already in the viewport at channel entry.
-        if(visible(el))el.classList.add('is-visible');
-        el.setAttribute('data-flow-reveal','');
-      }
+      // A previously tagged element can now be in view after a resize or a route reset.
+      if(visible(el))el.classList.add('is-visible');
+      if(!el.hasAttribute('data-flow-reveal'))el.setAttribute('data-flow-reveal','');
       const parent=el.parentElement;
       const index=groups.get(parent)||0;
       groups.set(parent,index+1);
@@ -99,8 +95,7 @@
       hits.forEach((entry,i)=>{
         const el=entry.target;
         el.style.setProperty('--flow-delay',Math.min(i,5)*80+'ms');
-        el.classList.add('is-visible','flow-animating');
-        el.addEventListener('transitionend',()=>el.classList.remove('flow-animating'),{once:true});
+        el.classList.add('is-visible','flow-animated');
         observer.unobserve(el);
       });
     },{root:scrollRoot,threshold:.06,rootMargin:'0px 0px 70px 0px'});
@@ -113,21 +108,21 @@
     (scrollRoot||window).addEventListener('scroll',onScroll,{passive:true});
     onScroll();
   }
-  function settled(){
-    ++activation;
+  function activateCurrentPage(){
     activate(currentPage());
   }
-  /* The router emits change synchronously after swapping panels, before paint.
-     Initialize only once per change; never hide the visible page at settle. */
-  document.addEventListener('portfolio:channel-change',settled);
-  document.addEventListener('portfolio:mobile-page-change',settled);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',settled,{once:true});
-  else settled();
+  // The router changes the active panel before this event and before the next paint.
+  document.addEventListener('portfolio:channel-change',event=>{
+    if(typeof event.detail?.poweredOff!=='boolean')activateCurrentPage();
+  });
+  document.addEventListener('portfolio:mobile-page-change',activateCurrentPage);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',activateCurrentPage,{once:true});
+  else activateCurrentPage();
   reduce.addEventListener('change',()=>{
     if(reduce.matches){
       clear();host.classList.remove('flow-enabled');
       host.querySelectorAll('[data-flow-reveal]').forEach(el=>el.classList.add('is-visible'));
       host.querySelectorAll('[data-flow-exit]').forEach(el=>{el.style.removeProperty('opacity');el.style.removeProperty('transform')});
-    }else settled();
+    }else activateCurrentPage();
   });
 })();

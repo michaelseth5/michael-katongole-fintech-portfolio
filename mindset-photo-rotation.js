@@ -22,7 +22,8 @@
   new IntersectionObserver(entries=>visible=entries[0]?.isIntersecting??false,{threshold:.05}).observe(rotator);
  }
  setInterval(()=>{
-  if(!reduced.matches&&visible&&!hovered&&!focused&&!document.hidden)show(current+1);
+  if(!reduced.matches&&visible&&!hovered&&!focused&&!document.hidden&&
+     !rotator.closest('.tv-page:not(.is-active), .tv-hardware.is-powered-off'))show(current+1);
  },4700);
  show(0);
 

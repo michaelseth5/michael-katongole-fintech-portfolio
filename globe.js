@@ -386,10 +386,11 @@
       // Suspend WebGL animation whenever the Home channel is off-screen.
       let hovered = false;
       let heroInView = true;
+      let poweredOff = Boolean(hero?.closest('.tv-hardware.is-powered-off'));
       const isHomeActive = () => !window.__portfolioChannelIsActive ||
         window.__portfolioChannelIsActive('home');
       const syncChannelPlayback = () => {
-        const active = isHomeActive() && heroInView && !document.hidden;
+        const active = isHomeActive() && heroInView && !poweredOff && !document.hidden;
         controls.autoRotate = active && !hovered && !reducedMotion;
         if (active) state.globe.resumeAnimation?.();
         else state.globe.pauseAnimation?.();
@@ -452,7 +453,6 @@
       };
       mount.addEventListener('pointerup', endPinch);
       mount.addEventListener('pointercancel', endPinch);
-      document.addEventListener('portfolio:channel-change', syncChannelPlayback);
       document.addEventListener('visibilitychange', syncChannelPlayback);
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
@@ -483,8 +483,14 @@
         // Only for browsers without ResizeObserver.
         window.addEventListener('resize', resize, {passive:true});
       }
-      const refreshVisibleGlobe=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>{resize();syncChannelPlayback();}));};
-      document.addEventListener('portfolio:channel-settled',refreshVisibleGlobe);
+      const refreshVisibleGlobe = () => {
+        if (isHomeActive()) resize();
+        syncChannelPlayback();
+      };
+      document.addEventListener('portfolio:channel-change', event => {
+        if (typeof event.detail?.poweredOff === 'boolean') poweredOff = event.detail.poweredOff;
+        refreshVisibleGlobe();
+      });
       window.addEventListener('pageshow',refreshVisibleGlobe);
       resize();
       syncChannelPlayback();
