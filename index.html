@@ -7793,4 +7793,61 @@ body.tv-mode .tv-hardware>.apple-topbar .mk-network-wordmark{font-size:clamp(10p
 @media(min-width:1100px){#portfolio-intro-grid .mk-bento-writing-strip .mk-exp-strip-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(min-width:751px) and (max-width:1099px){#portfolio-intro-grid .mk-bento-writing-strip .mk-exp-strip-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:750px){#portfolio-intro-grid .mk-bento-writing-strip .mk-exp-strip-items{grid-template-columns:1fr!important}}
+</style><style id="mk-responsive-window-layout">
+/* Compact desktop uses the existing mounted TV router, even across mobile width.
+   Initial mobile loads keep their existing mobile router. */
+@media(max-width:1200px){
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:clamp(20px,4vw,42px)!important;padding:clamp(18px,3vw,36px)!important;
+  height:auto!important;min-height:100%!important;max-height:none!important;align-items:start!important;
+ }
+ html.tv-mode body.tv-mode #home .home-profile-v2{width:100%!important;max-width:780px!important;min-width:0!important;margin-inline:auto!important;}
+ html.tv-mode body.tv-mode #home .home-profile-heading{display:grid!important;grid-template-columns:minmax(90px,clamp(100px,21vw,210px)) minmax(0,1fr)!important;gap:clamp(12px,3vw,28px)!important;align-items:center!important;}
+ html.tv-mode body.tv-mode #home .home-profile-photo{width:100%!important;height:auto!important;aspect-ratio:4/5;max-width:100%!important;object-fit:cover!important;}
+ html.tv-mode body.tv-mode #home .home-profile-name{font-size:clamp(34px,6vw,76px)!important;min-width:0!important;overflow-wrap:anywhere!important;}
+ html.tv-mode body.tv-mode #home .home-profile-name-text{font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+ html.tv-mode body.tv-mode #home .home-profile-actions{display:flex!important;flex-wrap:wrap!important;gap:12px!important;min-width:0!important;}
+ html.tv-mode body.tv-mode #home .mk-home-welcome{display:flex!important;flex-wrap:wrap!important;gap:8px!important;max-width:100%!important;}
+ html.tv-mode body.tv-mode #home .hero-lane-panels,html.tv-mode body.tv-mode #home .hero-lane-panel:not([hidden]){height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;}
+ html.tv-mode body.tv-mode #home .home-profile-socials{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+ html.tv-mode body.tv-mode #home .home-profile-social-link{min-width:0!important;padding-inline:8px!important;}
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home .mk-home-right{display:flex!important;position:relative!important;max-width:780px!important;width:100%!important;margin:0 auto!important;}
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen){display:block!important;width:100%!important;height:clamp(250px,48vw,440px)!important;min-height:220px!important;max-height:none!important;padding:0 36px!important;}
+ html.tv-mode body.tv-mode #home .mk-home-right>.gf-panel{display:block!important;width:min(100%,550px)!important;max-width:100%!important;}
+ html.tv-mode body.tv-mode #home .mk-home-globe-caption{padding-bottom:24px!important;}
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage .tv-page>section.section{padding-inline:clamp(16px,4vw,40px)!important;}
+ html.tv-mode body.tv-mode #projects .fp-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html.tv-mode body.tv-mode #portfolio-intro-grid .mk-bento-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html.tv-mode body.tv-mode #listening-reading .lr-podcasts{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ html.tv-mode body.tv-mode #project-details .selected-projects-grid{grid-template-columns:1fr!important;}
+ html.tv-mode body.tv-mode .tv-hardware #apple-navlinks{max-width:100%!important;overflow-x:auto!important;scrollbar-width:none;flex-wrap:nowrap!important;}
+ html.tv-mode body.tv-mode .tv-hardware #apple-navlinks a{flex:0 0 auto!important;white-space:nowrap!important;}
+}
+@media(max-width:767px){
+ html.tv-mode body.tv-mode .tv-hardware{inset:4px!important;border-radius:18px!important;}
+ html.tv-mode body.tv-mode .tv-hardware>.apple-topbar{display:flex!important;top:6px!important;left:6px!important;right:6px!important;height:44px!important;}
+ html.tv-mode body.tv-mode .tv-hardware>.apple-topbar .apple-nav{display:block!important;width:100%!important;min-width:0!important;overflow:hidden!important;}
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage{inset:54px 6px 43px!important;border-radius:12px!important;}
+ html.tv-mode body.tv-mode .tv-hardware::after{inset:54px 6px 43px!important;border-radius:12px!important;}
+ html.tv-mode body.tv-mode .tv-hardware .tv-bezel-bottom{display:flex!important;left:8px!important;right:8px!important;bottom:3px!important;height:36px!important;gap:4px!important;}
+ html.tv-mode body.tv-mode .tv-hardware .tv-speaker{display:none!important;}
+ html.tv-mode body.tv-mode .tv-hardware .tv-brand{position:static!important;transform:none!important;font-size:9px!important;}
+ html.tv-mode body.tv-mode #home .home-profile-name{font-size:clamp(27px,7vw,48px)!important;}
+ html.tv-mode body.tv-mode #home .home-profile-heading{grid-template-columns:minmax(76px,29%) minmax(0,1fr)!important;}
+ html.tv-mode body.tv-mode #home .home-profile-social-word{font-size:12px!important;}
+ html.tv-mode body.tv-mode #projects .fp-list,
+ html.tv-mode body.tv-mode #portfolio-intro-grid .mk-bento-layout,
+ html.tv-mode body.tv-mode #listening-reading :is(.lr-books,.lr-podcasts),
+ html.tv-mode body.tv-mode #project-details .slide-deck-grid,
+ html.tv-mode body.tv-mode #contact .mk-connect-layout{grid-template-columns:1fr!important;}
+ html.tv-mode body.tv-mode #home .mk-home-right>.gf-panel{display:block!important;}
+ html.tv-mode body.tv-mode #home .mk-home-right .gf-zoom-controls{display:flex!important;}
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen){padding:0 24px!important;}
+}
+@media(min-width:1201px) and (max-height:760px){
+ html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero{height:auto!important;min-height:100%!important;align-items:start!important;padding-block:20px 36px!important;}
+ html.tv-mode body.tv-mode #home .home-profile-photo{max-height:clamp(180px,42dvh,340px)!important;width:auto!important;max-width:100%!important;object-fit:cover!important;}
+ html.tv-mode body.tv-mode #home .hero-lane-panels,html.tv-mode body.tv-mode #home .hero-lane-panel:not([hidden]){height:auto!important;max-height:none!important;overflow:visible!important;}
+}
 </style></body></html>
