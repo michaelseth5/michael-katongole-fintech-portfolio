@@ -67,6 +67,21 @@
     root.classList.add('mk-writing-return','mk-return-pending');
     // Keep the fragment available to the router without letting the parser scroll to it.
     const target = new URL(location.href);
+    const routes = {
+      '': 'home', '#home': 'home', '#reading': 'listening-reading',
+      '#listening-reading': 'listening-reading', '#projects': 'project-details',
+      '#project-details': 'project-details', '#experience': 'experience',
+      '#skills': 'skills', '#networking': 'networking', '#hobbies': 'hobbies', '#contact': 'contact',
+      '#achievements': 'experience', '#milestones': 'experience', '#milestone': 'experience'
+    };
+    const fallbackSection = routes[target.hash];
+    if (fallbackSection) {
+      // If the deadline expires during parsing, present the requested section alone.
+      const fallback = document.createElement('style');
+      fallback.textContent = 'html.mk-return-fallback #main-content:not(.tv-stage) > :not(#' +
+        fallbackSection + ',script,style) {display:none}';
+      document.head.append(fallback);
+    }
     if (target.hash) {
       window.__mkReturnHash = target.hash;
       target.hash = '';
@@ -81,7 +96,10 @@
         setTimeout(() => root.classList.remove('mk-return-fading'), 180);
       }
     };
-    const failsafe = setTimeout(reveal, 1300);
+    const failsafe = setTimeout(() => {
+      if (window.__mkFinishReturn && fallbackSection) root.classList.add('mk-return-fallback');
+      reveal();
+    }, 1300);
     let documentReady = false;
     document.addEventListener('DOMContentLoaded', () => {
       documentReady = true;
@@ -89,6 +107,7 @@
     }, {once:true});
     // Finish only after initial routing and deferred channel observers have run.
     window.__mkFinishReturn = () => {
+      root.classList.remove('mk-return-fallback');
       if (window.__mkReturnHash) {
         const current = new URL(location.href);
         current.hash = window.__mkReturnHash;
@@ -2720,7 +2739,7 @@ main{
   #contact .mk-chat-panel .mk-chat-form{margin-top:auto!important}
 }
 </style>
-<link rel="stylesheet" href="mobile-classic.css?v=13985f032e36a80b"/><link rel="stylesheet" href="mobile-audit.css?v=8040665f4f2eb017"/><link rel="stylesheet" href="mobile-router.css?v=e34140e0f92f9f0a"/><link rel="stylesheet" href="editorial-titles.css?v=4c6f20c8486e6b0f"/><link rel="stylesheet" href="desktop-theatre.css?v=3b2d4aa1316d9b7f" media="(min-width: 768px)"/><style>
+<link rel="stylesheet" href="mobile-classic.css?v=13985f032e36a80b"/><link rel="stylesheet" href="mobile-audit.css?v=8040665f4f2eb017"/><link rel="stylesheet" href="mobile-router.css?v=d775113d0ec78210"/><link rel="stylesheet" href="editorial-titles.css?v=4c6f20c8486e6b0f"/><link rel="stylesheet" href="desktop-theatre.css?v=3b2d4aa1316d9b7f" media="(min-width: 768px)"/><style>
 /* Center the Hobbies card copy consistently, with readable line lengths. */
 #hobbies .hobby-carousel-track > .hobby-slide > .eyebrow,
 #hobbies .hobby-carousel-track > .hobby-slide > .networking-hobby-kicker,
@@ -4139,6 +4158,16 @@ html.mobile-classic body .mk-mobile-menu a:focus-visible,html.mobile-classic bod
   </div>
   </div>
   <div id="mk-lit-writing" role="tabpanel" aria-labelledby="mk-lit-tab-writing" hidden>
+<script>
+if (new URLSearchParams(location.search).get('tab') === 'writings') {
+  for (const tab of document.querySelectorAll('#listening-reading .mk-literature-tabs [role="tab"]')) {
+    const selected = tab.id === 'mk-lit-tab-writing';
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+</script>
     <div class="lr-group"><div class="lr-heading"><div><div class="lr-eyebrow">OFF THE CLOCK / MY WRITINGS</div><h2>My writings<span>.</span></h2></div></div>
 <article class="mk-writing-card"><a class="mk-writing-preview" href="/writings/the-future-of-ai.html"><span class="mk-writing-category">ARTIFICIAL INTELLIGENCE / PERSONAL PERSPECTIVE</span><h3>The Next Chapter of Artificial Intelligence</h3><span class="mk-writing-meta">Michael Katongole · Agentic AI Workshop</span><p>One of the more interesting technical workshops I attended was the Agentic AI workshop run by Segun Akinyemi from Microsoft and Connor Koblinski. They went through RAG, MCP and RLHF.</p><p>What really interested me was MCP and the potential it had to change the way we interact with software.</p><span class="mk-writing-action">Read full article ↗</span></a></article>
 <article class="mk-writing-card"><a class="mk-writing-preview" href="/writings/meeting-jamie-dimon.html"><span class="mk-writing-category">LEADERSHIP / PERSONAL REFLECTION</span><h3>Meeting Jamie Dimon</h3><span class="mk-writing-meta">Michael Katongole · New York City, NY</span><p>Meeting Jamie Dimon felt like meeting a fictional character. The moment he stepped into the room, he was mogging everyone without even trying. Here was a man I consider one of the most respected figures on Wall Street, someone whose career, leadership style, and business decisions I have spent so much time reading about.</p><span class="mk-writing-action">Read full article ↗</span></a></article>
@@ -7761,7 +7790,7 @@ html body #portfolio-intro-grid .mk-bento-layout>.mk-bento-writing-strip{
 @media(prefers-reduced-motion:reduce){#listening-reading .mk-literature-tabs button{transition:none}}
 </style>
 <script id="mk-literature-toggle-script">
-(()=>{const root=document.getElementById('listening-reading');if(!root)return;const tabs=root.querySelector('.mk-literature-tabs');const buttons=[...tabs.querySelectorAll('[role="tab"]')];function select(index){buttons.forEach((button,i)=>{const active=i===index;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;document.getElementById(button.getAttribute('aria-controls')).hidden=!active;});}buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));if(new URLSearchParams(location.search).get('tab')==='writings')select(1);document.addEventListener('click',event=>{if(event.target.closest('[data-open-writings]'))select(1);},true);window.addEventListener('pageshow',()=>{if(window.__mkWritingReturn){const url=new URL(location.href);url.searchParams.delete('from');url.searchParams.delete('tab');history.replaceState(history.state,'',url.pathname+url.search+url.hash);}} ,{once:true});tabs.addEventListener('keydown',event=>{let i=buttons.indexOf(document.activeElement);if(event.key==='ArrowRight'||event.key==='ArrowLeft')i=(i+1)%2;else if(event.key==='Home')i=0;else if(event.key==='End')i=1;else return;event.preventDefault();event.stopPropagation();select(i);buttons[i].focus();});})();
+(()=>{const root=document.getElementById('listening-reading');if(!root)return;const tabs=root.querySelector('.mk-literature-tabs');const buttons=[...tabs.querySelectorAll('[role="tab"]')];function select(index){buttons.forEach((button,i)=>{const active=i===index;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;document.getElementById(button.getAttribute('aria-controls')).hidden=!active;});}buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));document.addEventListener('click',event=>{if(event.target.closest('[data-open-writings]'))select(1);},true);window.addEventListener('pageshow',()=>{if(window.__mkWritingReturn){const url=new URL(location.href);url.searchParams.delete('from');url.searchParams.delete('tab');history.replaceState(history.state,'',url.pathname+url.search+url.hash);}} ,{once:true});tabs.addEventListener('keydown',event=>{let i=buttons.indexOf(document.activeElement);if(event.key==='ArrowRight'||event.key==='ArrowLeft')i=(i+1)%2;else if(event.key==='Home')i=0;else if(event.key==='End')i=1;else return;event.preventDefault();event.stopPropagation();select(i);buttons[i].focus();});})();
 </script>
 <style id="mk-writing-editorial-style">
 #listening-reading .mk-writing-card{max-width:920px;margin:18px auto 36px;background:#fff!important;color:#2b2230!important;border:1px solid #e3d6e8;border-radius:22px;box-shadow:0 8px 28px rgba(52,33,71,.07);overflow:hidden;text-align:left}
