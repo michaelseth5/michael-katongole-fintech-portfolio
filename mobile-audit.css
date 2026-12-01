@@ -3,6 +3,7 @@
   html.mobile-classic{
     --phone-bg:#170f26;
     --mobile-reading-size:15px;
+    --experience-hero-ink:#f7f1ff;
     --phone-card:#faf7ff;
     --phone-ink:#2d1d40;
     --phone-copy:#efe6fa;
@@ -109,13 +110,17 @@
     line-height:1.15!important;text-wrap:balance!important;
     max-width:100%!important;overflow-wrap:anywhere!important;
   }
-  html.mobile-classic body #main-content :is(.page-hero,.sectionhead) :is(h1,h2,p,.eyebrow,.back),
+  html.mobile-classic #contact .mk-connect-left {
+    --mobile-card-heading:#392746;
+    --mobile-card-accent:#67408c;
+  }
+  html.mobile-classic body #main-content :is(.page-hero,.sectionhead) :is(h1,h2,p,.eyebrow,.back,.mk-mobile-milestone-link),
   html.mobile-classic body #main-content > section > .container > :is(h1,h2,h3){
-    color:#f7f1ff!important;-webkit-text-fill-color:#f7f1ff!important;
+    color:var(--mobile-card-heading,#f7f1ff)!important;-webkit-text-fill-color:var(--mobile-card-heading,#f7f1ff)!important;
   }
   html.mobile-classic body #main-content :is(.page-hero,.sectionhead) :is(.mk-title-glow,.highlight){
-    background:none!important;color:#dec4ff!important;
-    -webkit-text-fill-color:#dec4ff!important;text-shadow:none!important;
+    background:none!important;color:var(--mobile-card-accent,#dec4ff)!important;
+    -webkit-text-fill-color:var(--mobile-card-accent,#dec4ff)!important;text-shadow:none!important;
   }
   html.mobile-classic body #main-content :is(.page-hero,.sectionhead) p{
     font-size:16px!important;line-height:1.58!important;
