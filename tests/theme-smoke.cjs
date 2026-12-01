@@ -55,6 +55,9 @@ async function main() {
 
       await button.click();
       await themeIs(page, 'dark');
+      const homeSurface = page.locator(width >= 768 ? '.tv-page-home' : '#main-content');
+      assert.equal(await homeSurface.evaluate(el => getComputedStyle(el).backgroundColor),
+        'rgb(23, 16, 31)', 'Home gutters need a dark surface at ' + width);
       await page.reload({ waitUntil: 'domcontentloaded' });
       await themeIs(page, 'dark');
       if ([375,1440].includes(width)) {

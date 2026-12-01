@@ -54,7 +54,6 @@ html[data-theme="dark"] body {
 }
 html[data-theme="dark"] body #main-content,
 html[data-theme="dark"] body #main-content .tv-page {
-  background-color: var(--dark-base) !important;
   scrollbar-color: #ab7bdb var(--dark-base);
 }
 html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid,#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#achievements,#contact,#markets,.mk-footer) {
@@ -185,6 +184,12 @@ html[data-theme="dark"] body :is(#main-content,.mk-writing-document) :focus-visi
 
 /* Overrides inside the first layer win the project's older layered palette. */
 @layer mk-dark-priority {
+  /* Paint the TV glass and channel gutters beneath section margins and the scrollbar. */
+  html[data-theme="dark"] body #main-content,
+  html[data-theme="dark"] body #main-content .tv-page {
+    background: var(--dark-base) !important;
+  }
+
   /* Typography: use explicit text fill where legacy gradient headings set it. */
   html[data-theme="dark"] body #main-content :is(#home,#portfolio-intro-grid,#projects,#experience,#project-details,#skills,#networking,#listening-reading,#hobbies,#achievements,#contact,#markets) :is(h1,h2,h3,h4,h5,p,li,dt,dd,small,strong,blockquote,figcaption,label,summary,button,a,span,.muted,.eyebrow,.category,.date,[class$="-meta"],[class$="-role"],[class$="-kicker"],[class$="-eyebrow"],[class$="-title"],[class$="-label"]) {
     color: var(--dark-ink) !important;
