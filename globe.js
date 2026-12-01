@@ -57,7 +57,7 @@
     const stage = document.createElement('div');
     stage.className = 'gf-stage';
     const year = 2024;
-    const topConnections = innerWidth < 1280 ? 12 : 25;
+    const isCompact = () => innerWidth < 1280;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const state = {
       globe: null, features: [], countryByCode: new Map(), selected: null,
@@ -207,7 +207,7 @@
       const routes = state.flows
         .filter(flow => flow.year === year && flow.usd > 0 &&
           state.countryByCode.has(flow.from) && state.countryByCode.has(flow.to))
-        .sort((a, b) => b.usd - a.usd).slice(0, topConnections);
+        .sort((a, b) => b.usd - a.usd).slice(0, isCompact() ? 12 : 25);
       const max = Math.max(1, ...routes.map(route => route.usd));
       const arcs = routes.map(route => {
         const source = state.countryByCode.get(route.from);
@@ -365,7 +365,7 @@
         });
         if (state.countryByCode.has(840))
           state.countryByCode.set(842, state.countryByCode.get(840));
-        state.globe = Globe({rendererConfig:{alpha:true,antialias:innerWidth >= 1280}})(mount)
+        state.globe = Globe({rendererConfig:{alpha:true,antialias:!isCompact()}})(mount)
           .backgroundColor('rgba(0,0,0,0)')
           .showAtmosphere(true).atmosphereColor('#8ec5f5').atmosphereAltitude(.055)
           .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
@@ -378,7 +378,8 @@
         // Globe.gl exposes its Three.js renderer; preserve alpha and cap GPU pixel density.
         const renderer = state.globe.renderer();
         renderer.setClearColor(0x000000,0);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, innerWidth < 1280 ? 1 : 1.5));
+        const setPixelRatio = () => renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompact() ? 1 : 1.5));
+        setPixelRatio();
         const material = state.globe.globeMaterial();
         if (material && material.color) material.color.set('#ffffff');
         const controls = state.globe.controls();
@@ -469,7 +470,13 @@
         }
         // Globe.gl sizes its renderer from the actual mount; don't CSS-scale the canvas.
         let lastWidth = 0, lastHeight = 0;
+        let wasCompact = isCompact();
         const resize = () => {
+          if (wasCompact !== isCompact()) {
+            wasCompact = isCompact();
+            setPixelRatio();
+            drawArcs();
+          }
           const width = Math.round(mount.getBoundingClientRect().width);
           const height = Math.round(mount.getBoundingClientRect().height);
           if (width < 1 || height < 1 || (width === lastWidth && height === lastHeight)) return;
