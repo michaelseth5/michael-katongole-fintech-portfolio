@@ -20,8 +20,8 @@ html.mobile-classic :is(a,button,summary,input):focus-visible{outline:3px solid 
 html.mobile-classic :is(.btn,.mk-connect-link,.ug-chip-scroll,.ug-chip-rail button){min-height:44px!important}
 html.mobile-classic :is(.mk-unified-gradient,.mk-unified-globe-hint,.gf-shell,.gf-stage,.gf-hud,.gf-panel,.gf-status,.gf-expand,.globe-hint,.visual-noise,.market-glow){display:none!important}
 html.mobile-classic #home{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:0!important;height:auto!important;padding:34px 20px 48px!important;text-align:center!important;overflow:visible!important;background:#f5f0fb!important}
-html.mobile-classic #home .mk-unified-globe{order:5!important;width:min(310px,85vw)!important;height:auto!important;min-height:0!important;max-height:330px!important;display:block!important;overflow:hidden!important;margin:8px auto!important}
-html.mobile-classic #home .mk-mobile-globe-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+
+
 html.mobile-classic #home .mk-unified-identity{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important;width:100%!important;max-width:100%!important;transform:none!important}
 html.mobile-classic #home .demo-hero-identity{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;margin:0!important}
 html.mobile-classic #home .hero-headshot{display:block!important;width:112px!important;height:112px!important;border-radius:24px!important;object-fit:cover!important}
@@ -86,8 +86,8 @@ html.mobile-classic #home .mk-socials a{display:inline-flex!important;align-item
 html.mobile-classic #home .eyebrowline{justify-content:center!important}
 html.mobile-classic #home .eyebrow{font-size:11px!important;letter-spacing:.08em!important}
 html.mobile-classic #home .mk-unified-identity{max-width:100%!important;min-width:0!important}
-html.mobile-classic #home .mk-unified-globe #financial-globe{width:100%!important;height:auto!important;min-height:0!important;display:block!important}
-html.mobile-classic #home .mk-unified-globe img.mk-mobile-globe-image{border:0!important;border-radius:0!important}
+
+
 /* Disable ornamental desktop animations on the classic mobile page. */
 html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reveal,.mk-animated-title,.mk-nyc-map-card,.mk-nyc-radar-sweep,.mk-nyc-radar-rings,.ticker,.globe-wrap)::before,
 html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reveal,.mk-animated-title,.mk-nyc-map-card,.mk-nyc-radar-sweep,.mk-nyc-radar-rings,.ticker,.globe-wrap)::after,
@@ -169,23 +169,9 @@ html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reve
     display:flex!important;justify-content:center!important;align-items:center!important;
     flex-wrap:wrap!important;gap:10px!important;margin:0 auto!important;
   }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-globe.globe-wrap:not(:fullscreen) {
-    position:relative!important;inset:auto!important;
-    left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-    display:block!important;opacity:1!important;
-    width:min(78vw,290px)!important;height:auto!important;
-    min-height:0!important;max-height:none!important;
-    aspect-ratio:1!important;margin:0 auto!important;
-    transform:none!important;animation:none!important;overflow:hidden!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-globe #financial-globe {
-    display:block!important;width:100%!important;height:auto!important;
-    min-height:0!important;aspect-ratio:1!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-globe img.mk-mobile-globe-image {
-    display:block!important;width:100%!important;height:100%!important;
-    max-width:100%!important;object-fit:contain!important;
-  }
+
+
+
   html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-vision {
     position:relative!important;inset:auto!important;
     left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;

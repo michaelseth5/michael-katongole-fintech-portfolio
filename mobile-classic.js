@@ -41,14 +41,8 @@
  // The Education block remains the same DOM node; it belongs under Skills on mobile.
  const edu=$('.mk-craft-education');const skills=$('#skills');
  if(edu&&skills){const placeholder=document.createComment('Education original location');edu.before(placeholder);skills.append(edu);window.addEventListener('resize',()=>{if(!mq.matches)placeholder.after(edu);else skills.append(edu);});}
- // No globe assets, controls, canvas, trade data, or placeholder on mobile.
- // Desktop Globe.gl remains in its original channel and is loaded only above 767px.
- const heroRight=$('#home .mk-home-right');
- if(heroRight)heroRight.remove();
- const standaloneGlobe=$('#home .mk-unified-globe.globe-wrap');
- if(standaloneGlobe)standaloneGlobe.remove();
- const globeCaption=$('#home .mk-home-globe-caption');
- if(globeCaption)globeCaption.remove();
+ // The mobile route never mounts the desktop globe.
+ $('#home .mk-home-right')?.remove();
 
  $$('details.project-expand').forEach(detail=>{
    detail.open=false;

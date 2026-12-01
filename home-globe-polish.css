@@ -324,21 +324,10 @@
   }
   #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen),
   body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen) {
-    position:relative!important;
     display:block!important;
-    flex:0 0 auto!important;
-    inset:auto!important;
-    left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-    width:min(92%,calc(100dvh - 290px),900px)!important;
-    height:auto!important;
-    min-height:0!important;max-height:none!important;
-    aspect-ratio:1!important;
-    margin:0 auto!important;
-    padding:4%!important;
     box-sizing:border-box!important;
     z-index:1!important;
     opacity:1!important;
-    transform:none!important;
     animation:none!important;
     overflow:visible!important;
     background:transparent!important;
@@ -490,9 +479,7 @@
     height:clamp(96px,8.2vw,128px)!important;
   }
   #home.hero.mk-unified-hero .demo-hero-identity h1 {font-size:clamp(27px,2.7vw,44px)!important}
-  #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen) {
-    width:min(92%,calc(100dvh - 270px),900px)!important;
-  }
+
 }
 /* Mobile classic: single column and existing local static globe. No Sony/TV UI. */
 @media(max-width:767px) {
@@ -591,84 +578,14 @@
     flex-wrap:wrap!important;
     margin:0!important;
   }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right {
-    position:relative!important;
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:center!important;
-    gap:10px!important;
-    width:100%!important;
-    max-width:440px!important;
-    height:auto!important;
-    padding:0!important;
-    margin:0 auto!important;
-    order:2!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap {
-    order:0!important;
-    position:relative!important;
-    inset:auto!important;
-    display:block!important;
-    width:min(70vw,300px)!important;
-    height:auto!important;
-    min-height:0!important;
-    max-height:none!important;
-    aspect-ratio:1!important;
-    margin:0 auto!important;
-    border-radius:50%!important;
-    overflow:hidden!important;
-    background:transparent!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right .mk-mobile-globe-visual {
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;height:100%!important;
-    border-radius:50%!important;
-    background-image:url('assets/mobile-globe.webp')!important;
-    background-size:cover!important;
-    background-position:center!important;
-    background-repeat:no-repeat!important;
-    box-shadow:none!important;
-    transform:scale(var(--mk-mobile-zoom,1))!important;
-    transition:transform .28s cubic-bezier(.2,.82,.25,1)!important;
-    pointer-events:none!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-mobile-globe-visual.is-pinching {
-    transition:none!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-mobile-globe-zoom {
-    order:1!important;
-    display:flex!important;
-    justify-content:center!important;
-    align-items:center!important;
-    gap:8px!important;
-    margin:0 auto!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-mobile-globe-zoom button {
-    width:38px!important;height:36px!important;
-    border-radius:10px!important;
-    border:1px solid #8f6dc1!important;
-    background:#251638!important;
-    color:#f4eaff!important;
-    font-size:21px!important;
-    font-weight:700!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-globe-caption {
-    order:2!important;
-    display:flex!important;
-    flex-direction:column!important;
-    align-items:center!important;
-    gap:6px!important;
-    width:100%!important;
-    text-align:center!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-globe-caption-line {
-    display:flex!important;flex-wrap:wrap!important;
-    justify-content:center!important;align-items:center!important;
-    gap:8px!important;
-    color:#d5c3ee!important;
-    font-size:12px!important;
-  }
+
+
+
+
+
+
+
+
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-legend {
     display:flex!important;
     gap:8px!important;
@@ -692,8 +609,8 @@
   html.mobile-classic body #home.hero.mk-unified-hero .mk-home-caption-hint {
     font-size:11px!important;color:#bda3dc!important;
   }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right > .gf-panel {display:none!important}
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-home-right #financial-globe {display:none!important}
+
+
 }
 
 /* Desktop hero fullness — layout/typography only. Globe implementation and TV hardware are untouched. */
@@ -782,11 +699,7 @@
     width:clamp(19px,1.4vw,25px)!important;
     height:clamp(19px,1.4vw,25px)!important;
   }
-  #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen),
-  body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen) {
-    width:min(100%,calc(100dvh - 195px),780px)!important;
-    padding:2%!important;
-  }
+
   #home.hero.mk-unified-hero .mk-home-right > .gf-panel,
   body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .gf-panel {
     width:min(210px,39%)!important;
@@ -831,8 +744,5 @@
     width:clamp(41px,3.1vw,47px)!important;
     height:clamp(41px,3.1vw,47px)!important;
   }
-  #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen),
-  body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen){
-    width:min(100%,calc(100dvh - 225px),700px)!important;
-  }
+
 }

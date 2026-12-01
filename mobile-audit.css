@@ -49,14 +49,7 @@
     align-items:center!important;text-align:center!important;
     gap:18px!important;
   }
-  html.mobile-classic body #home .mk-home-right,
-  html.mobile-classic body #home .mk-unified-globe,
-  html.mobile-classic body #home .mk-home-globe-caption,
-  html.mobile-classic body #home #financial-globe,
-  html.mobile-classic body #home .mk-mobile-globe-visual,
-  html.mobile-classic body #home .mk-mobile-globe-zoom{
-    display:none!important;
-  }
+
   html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity{
     display:flex!important;flex-direction:column!important;
     align-items:center!important;justify-content:center!important;

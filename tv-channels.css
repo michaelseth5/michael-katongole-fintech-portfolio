@@ -98,9 +98,7 @@ body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .demo-hero-identi
  box-shadow:0 0 0 6px rgba(179,140,255,.1),0 0 48px rgba(130,78,243,.42),0 22px 58px rgba(0,0,0,.38)!important;
 }
 @media(max-width:767px){
- body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-globe.globe-wrap:not(:fullscreen){
-  width:165%!important;height:82%!important;top:auto!important;bottom:-26%!important;right:-44%!important;
- }
+
  body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-gradient{
   background:linear-gradient(180deg,#0e0b1c 18%,rgba(14,11,28,.92) 42%,rgba(14,11,28,.3) 67%,transparent 86%)!important;
  }
