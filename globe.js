@@ -478,7 +478,7 @@
           observer.disconnect();
           state.globe?.pauseAnimation?.();
           state.globe?._destructor?.();
-        }, {once:true});
+        });
       } else {
         // Only for browsers without ResizeObserver.
         window.addEventListener('resize', resize, {passive:true});

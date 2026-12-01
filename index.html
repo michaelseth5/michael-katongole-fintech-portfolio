@@ -74,6 +74,7 @@
     }
     const reveal = () => {
       clearTimeout(failsafe);
+      if (!root.classList.contains('mk-return-pending')) return;
       root.classList.remove('mk-return-pending');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         root.classList.add('mk-return-fading');
@@ -81,7 +82,12 @@
       }
     };
     const failsafe = setTimeout(reveal, 1300);
-    // Finish only after initial routing and synchronous channel observers have run.
+    let documentReady = false;
+    document.addEventListener('DOMContentLoaded', () => {
+      documentReady = true;
+      if (!window.__mkFinishReturn) reveal();
+    }, {once:true});
+    // Finish only after initial routing and deferred channel observers have run.
     window.__mkFinishReturn = () => {
       if (window.__mkReturnHash) {
         const current = new URL(location.href);
@@ -91,8 +97,8 @@
       }
       const scroller = document.querySelector('.tv-page.is-active') || document.scrollingElement;
       scroller?.scrollTo({top:0,left:0,behavior:'instant'});
-      reveal();
       delete window.__mkFinishReturn;
+      if (documentReady) reveal();
     };
     try { sessionStorage.setItem('michael-tv-intro-seen-v1', '1'); sessionStorage.setItem('michael-mobile-intro-seen-v1', '1'); sessionStorage.setItem('michael-tv-spotlight-shown-v2', '1'); } catch {}
     return;
@@ -4998,7 +5004,7 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script src="tv-channels.js?v=2c9ae70e1ed74b43" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=d1296166ee06c37b" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=072b6bd06e78cd97" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
@@ -7848,4 +7854,15 @@ body.tv-mode .tv-hardware>.apple-topbar .mk-network-wordmark{font-size:clamp(10p
  html.tv-mode body.tv-mode .tv-hardware #apple-navlinks{max-width:100%!important;overflow-x:auto!important;scrollbar-width:none;flex-wrap:nowrap!important;}
  html.tv-mode body.tv-mode .tv-hardware #apple-navlinks a{flex:0 0 auto!important;white-space:nowrap!important;}
 }
-</style></body></html>
+</style><script id="mk-writing-history">
+document.getElementById('mk-lit-writing')?.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  const link = event.target.closest('a[href^="/writings/"]');
+  if (!link || (link.target && link.target !== '_self')) return;
+  // Preserve the selected tab even when the original document has to be reloaded.
+  const entry = new URL(location.href);
+  entry.searchParams.set('tab', 'writings');
+  entry.searchParams.set('from', 'writing');
+  history.replaceState(history.state, '', entry);
+});
+</script></body></html>

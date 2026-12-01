@@ -289,6 +289,11 @@
   };
   addEventListener('popstate',syncLocation);
   addEventListener('hashchange',syncLocation);
+  addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    syncLocation();
+    updateNav();
+  });
   addEventListener('resize',updateNav,{passive:true});
 
   // Don't hijack left/right arrows while editing text or operating existing galleries.
