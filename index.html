@@ -916,7 +916,7 @@ img{image-rendering:auto;vertical-align:middle}
  font-size:14px!important;line-height:1.7!important;margin:0 0 12px!important;
 }
 #project-details .project-block>div:nth-child(2)>p:nth-of-type(2){
- font-size:12px!important;line-height:1.65!important;margin:0 0 17px!important;
+ font-size:var(--mobile-reading-size,12px)!important;line-height:1.65!important;margin:0 0 17px!important;
 }
 #project-details .project-expand{
  margin-top:12px!important;border-radius:12px!important;
@@ -2628,7 +2628,7 @@ main{
 #achievements .dev-logo{height:auto!important;width:auto!important;max-width:150px!important;max-height:64px!important;object-fit:contain!important;object-position:left center!important;filter:grayscale(1) contrast(1.1)!important;opacity:.85!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transition:filter .2s,opacity .2s!important}
 #achievements .dev-program:hover .dev-logo{filter:none!important;opacity:1!important}
 #achievements .dev-track>.dev-program h3{display:block!important;min-height:0!important;text-align:left!important;font-size:15px!important;line-height:1.35!important;font-weight:650!important;margin:0 0 7px!important;color:#302a3b!important}
-#achievements .dev-track>.dev-program .dev-meta{margin:0!important;color:#706979!important;font-size:12px!important;line-height:1.4!important;text-align:left!important}
+#achievements .dev-track>.dev-program .dev-meta{margin:0!important;color:#706979!important;font-size:var(--mobile-reading-size,12px)!important;line-height:1.4!important;text-align:left!important}
 @media(max-width:900px){#achievements .dev-track{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:480px){#achievements .dev-track{grid-template-columns:1fr!important}#achievements .dev-track>.dev-program{min-height:165px!important}}
 @media(prefers-reduced-motion:reduce){#achievements .dev-logo{transition:none!important}}
@@ -2759,7 +2759,7 @@ main{
   #contact .mk-chat-panel .mk-chat-form{margin-top:auto!important}
 }
 </style>
-<link rel="stylesheet" href="mobile-classic.css?v=d1b4ed442fcc79e4"/><link rel="stylesheet" href="mobile-audit.css?v=e01c242677e10b5a"/><link rel="stylesheet" href="mobile-router.css?v=ba4fdffe83996259"/><link rel="stylesheet" href="editorial-titles.css?v=4c6f20c8486e6b0f"/><link rel="stylesheet" href="desktop-theatre.css?v=3b2d4aa1316d9b7f" media="(min-width: 768px)"/><style>
+<link rel="stylesheet" href="mobile-classic.css?v=d1b4ed442fcc79e4"/><link rel="stylesheet" href="mobile-audit.css?v=48c166986c616485"/><link rel="stylesheet" href="mobile-router.css?v=ba4fdffe83996259"/><link rel="stylesheet" href="editorial-titles.css?v=4c6f20c8486e6b0f"/><link rel="stylesheet" href="desktop-theatre.css?v=3b2d4aa1316d9b7f" media="(min-width: 768px)"/><style>
 /* Center the Hobbies card copy consistently, with readable line lengths. */
 #hobbies .hobby-carousel-track > .hobby-slide > .eyebrow,
 #hobbies .hobby-carousel-track > .hobby-slide > .networking-hobby-kicker,
@@ -5115,7 +5115,7 @@ requestAnimationFrame(()=>{
   .large-panel, .card-body, .job, .simple-list article, .case-box, .slide-deck-tile { padding: 18px !important; }
   .job, .job.demo-entry, .project-block { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
   .card h3, .job h2, .simple-list h2 { font-size: 20px !important; }
-  .card p, .job li, .project-block p { font-size: 13px !important; line-height: 1.55 !important; }
+  .card p, .job li, .project-block p { font-size: 15px !important; line-height: 1.55 !important; }
   .project-block { padding-block: 20px !important; }
   .project-block h2 { font-size: 28px !important; }
   .project-block .visual, .visual { height: 180px !important; }
@@ -5590,7 +5590,7 @@ html{scroll-padding-top:72px}
 #hobbies .hobby-carousel-track>.hobby-slide{flex:0 0 100%!important;min-width:0!important;width:100%!important;max-width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;box-sizing:border-box;scroll-snap-align:start;overflow-x:hidden;overflow-y:auto;padding:clamp(10px,1.45vw,18px)!important;background:linear-gradient(145deg,#251934e8,#1a1429f2)!important;border:1px solid #b998d144!important;border-radius:19px!important;color:#f3eafd!important;box-shadow:0 12px 32px #05020c4a!important;overscroll-behavior-y:contain}
 #hobbies .hobby-slide .eyebrow{font-size:10px!important;color:#ccacf5!important}
 #hobbies .hobby-slide h2{font-size:clamp(21px,2.4vw,32px)!important;color:#f7efff!important;line-height:1.15!important;margin:3px 0 5px!important}
-#hobbies .hobby-carousel-track>.hobby-slide>p,#hobbies .hobby-carousel-track>.hobby-slide>.art-showcase-desc,#hobbies .hobby-carousel-track>.hobby-slide>.travel-gallery-intro,#hobbies .hobby-carousel-track>.hobby-slide>.mentorship-extra-copy{font-size:clamp(10px,.87vw,12px)!important;line-height:1.32!important;margin:2px auto!important;max-width:880px!important;color:#d5c9e2!important}
+#hobbies .hobby-carousel-track>.hobby-slide>p,#hobbies .hobby-carousel-track>.hobby-slide>.art-showcase-desc,#hobbies .hobby-carousel-track>.hobby-slide>.travel-gallery-intro,#hobbies .hobby-carousel-track>.hobby-slide>.mentorship-extra-copy{font-size:var(--mobile-reading-size,clamp(10px,.87vw,12px))!important;line-height:1.5!important;margin:2px auto!important;max-width:880px!important;color:#d5c9e2!important}
 #hobbies .hobby-carousel-track>.hobby-slide>.photo-carousel-shell{margin-top:7px!important;background:#ffffff09;border:1px solid #bba7cc2b;border-radius:15px;padding:8px;max-width:100%;min-width:0}
 #hobbies .photo-carousel-shell .photo-carousel-rail{gap:10px!important;padding:2px 2px 7px!important;max-width:100%;min-width:0}
 #hobbies .photo-carousel-shell .photo-carousel-rail>figure{flex:0 0 clamp(180px,30%,320px)!important;max-width:calc(100% - 4px);border-radius:13px!important;background:#191226!important;border-color:#b3a1cf3b!important;overflow:hidden}
@@ -5790,7 +5790,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  #hobbies #beyond-code-editorial .bc-story{padding:14px!important}
  #hobbies #beyond-code-editorial .bc-collage{aspect-ratio:2!important;max-height:190px!important}
  #hobbies #beyond-code-editorial .bc-copy h3{font-size:18.7px!important}
- #hobbies #beyond-code-editorial .bc-copy p{font-size:13.65px!important}
+ #hobbies #beyond-code-editorial .bc-copy p{font-size:var(--mobile-reading-size,13.65px)!important}
 }
 #mk-hobby-lightbox{position:fixed;inset:0;z-index:2147483000;
  display:grid;place-items:center;padding:clamp(10px,3vw,30px);
@@ -7609,7 +7609,7 @@ body.tv-mode #main-content.tv-stage .tv-page.is-active #contact.section #mk-port
   overflow-wrap:normal!important;
 }
 #contact.section .mk-connect-left .page-hero p{
-  font-size:clamp(14px,1.28vw,18px)!important;
+  font-size:clamp(var(--mobile-reading-size,14px),1.28vw,18px)!important;
   line-height:1.6!important;
   max-width:54ch!important;
 }
@@ -7811,7 +7811,7 @@ html body #portfolio-intro-grid .mk-bento-layout>.mk-bento-writing-strip{
 #portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item:nth-child(1){--brand-tint:#e6f0df;--brand-edge:#56843d}
 #portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item:nth-child(2){--brand-tint:#e4effa;--brand-edge:#327ac4}
 #portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item:nth-child(3){--brand-tint:#f1e5fc;--brand-edge:#a34bdb}
-#portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item img{width:64px!important;height:64px!important;flex-basis:64px!important;padding:9px!important;border-radius:50%!important;background:var(--brand-tint)!important;border:1px solid rgba(43,34,48,.055)}
+#portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item img{width:64px!important;height:64px!important;flex-basis:64px!important;padding:var(--experience-logo-padding,9px)!important;border-radius:var(--experience-logo-radius,50%)!important;background:var(--brand-tint)!important;border:1px solid rgba(43,34,48,.055)}
 #portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item>span{flex:1;text-align:left;align-items:flex-start}
 #portfolio-intro-grid .mk-bento-experience-strip .mk-exp-strip-item:after{content:'↗';align-self:flex-start;color:#7856bc;font-size:13px;line-height:1.2}
 #portfolio-intro-grid .mk-bento-writing-strip .mk-exp-strip-items{gap:16px;align-items:stretch;padding-top:4px}
@@ -7838,7 +7838,7 @@ html body #portfolio-intro-grid .mk-bento-layout>.mk-bento-writing-strip{
 </script>
 <style id="mk-brand-emblem-refresh">
 #portfolio-intro-grid .mk-exp-strip-item[aria-label="Explore Fidelity experience"] img{background:#e3f2e8!important}
-#portfolio-intro-grid .mk-exp-strip-item[aria-label="Explore Citi experience"] img{background:#e2efff!important}
+#portfolio-intro-grid .mk-exp-strip-item[aria-label="Explore Citi experience"] img{--experience-logo-padding:0;--experience-logo-radius:8px;background:#08699d!important}
 #portfolio-intro-grid .mk-exp-strip-item[aria-label="Explore Accenture experience"] img{background:#a100ff!important;padding:3px!important;object-fit:contain!important;filter:none!important;opacity:1!important}
 #portfolio-intro-grid img[alt="Northeastern University red circular seal"]{background:#f8e3e3!important;border-radius:10px!important;padding:5px!important;box-sizing:border-box}
 </style>

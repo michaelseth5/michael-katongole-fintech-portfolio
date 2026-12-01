@@ -2,6 +2,7 @@
 @media(max-width:767px){
   html.mobile-classic{
     --phone-bg:#170f26;
+    --mobile-reading-size:15px;
     --phone-card:#faf7ff;
     --phone-ink:#2d1d40;
     --phone-copy:#efe6fa;
