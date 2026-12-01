@@ -2,6 +2,7 @@
 /* Eight full-screen channel views. Existing section DOM stays mounted and is moved,
    not duplicated, so carousels, panels, linked data, and form state are retained. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
   const host = document.getElementById('main-content');
   const nav = document.getElementById('apple-navlinks');
   if (!host || !nav) return;
@@ -159,7 +160,7 @@
   const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
   const indicator=document.getElementById('apple-nav-indicator');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile=matchMedia('(max-width:819px)');
+  const mobile=matchMedia('(max-width:767px)');
   let current=startIndex, busy=false, pending=null;
   window.__portfolioChannelIsActive = key => channels[current].key===key;
   const emitChange = () => {

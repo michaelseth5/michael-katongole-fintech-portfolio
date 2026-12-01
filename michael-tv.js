@@ -2,6 +2,7 @@
 /* Michael TV first-visit introduction. Real page HTML is never removed.
    No video or sound autoplay occurs before a user presses Play. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
  const KEY='michael-tv-intro-seen-v1';
  const VID='OT9HsNszYCI';
  const OUTRO_VIDEO='ISpZC7ebJBo';

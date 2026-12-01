@@ -1,7 +1,7 @@
 /* Michael TV: one-per-session first visit introduction. Scoped to modal only. */
 dialog#mtv-intro {
-  position:fixed!important;inset:88px 20px 16px!important;
-  width:calc(100vw - 40px)!important;height:calc(100dvh - 104px)!important;
+  position:fixed!important;inset:clamp(48px,12dvh,88px) 20px 16px!important;
+  width:calc(100vw - 40px)!important;height:auto!important;
   max-width:none!important;max-height:none!important;
   margin:0!important;padding:0!important;
   border-radius:36px!important;overflow:hidden!important;
@@ -32,7 +32,7 @@ dialog#mtv-intro::backdrop{background:rgba(5,4,12,.94);backdrop-filter:blur(10px
 #mtv-intro .mtv-idle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:25px;padding:24px;z-index:4;transition:opacity .2s ease}
 #mtv-intro.mtv-playing .mtv-idle{opacity:0;pointer-events:none;visibility:hidden}
 #mtv-intro .mtv-tagline{max-width:min(82vw,700px);margin:-6px 0 0;font:600 clamp(16px,2vw,24px)/1.45 'DM Sans',Inter,system-ui,sans-serif;letter-spacing:.015em;color:#e6d9ff;text-shadow:0 0 18px rgba(173,118,244,.4)}
-@media(max-width:819px){#mtv-intro .mtv-tagline{max-width:92%;font-size:clamp(15px,4vw,19px)}}
+@media(max-width:767px){#mtv-intro .mtv-tagline{max-width:92%;font-size:clamp(15px,4vw,19px)}}
 #mtv-intro .mtv-title{font:800 clamp(54px,9vw,132px)/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.07em;color:#f6f2ff;text-shadow:4px 3px 0 #f47cb45c,-3px -2px 0 #70dfff45,0 18px 65px #050c2d}
 #mtv-intro .mtv-play{
   appearance:none;border:1px solid #baffd2;border-radius:999px;
@@ -66,7 +66,7 @@ dialog#mtv-intro::backdrop{background:rgba(5,4,12,.94);backdrop-filter:blur(10px
 @keyframes mtv-out{to{opacity:0}}
 .mk-footer .mtv-replay{font:600 12px 'DM Sans',sans-serif;color:#d5b6ff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .mk-footer .mtv-replay:focus-visible{outline:2px solid #d5b6ff;outline-offset:4px}
-@media(max-width:819px){
+@media(max-width:767px){
  dialog#mtv-intro{inset:82px 10px 10px!important;width:calc(100vw - 20px)!important;height:calc(100dvh - 92px)!important;border-radius:27px!important}
  #mtv-intro .mtv-video-ratio{width:100%;height:auto;aspect-ratio:16/9}
  #mtv-intro .mtv-title{font-size:clamp(48px,14vw,82px)}
@@ -182,7 +182,7 @@ dialog#mtv-intro::backdrop{background:rgba(5,4,12,.94);backdrop-filter:blur(10px
 }
 #mtv-intro .mtv-video-ratio::before {top:0;height:clamp(44px,7%,92px);}
 #mtv-intro .mtv-video-ratio::after {bottom:0;height:clamp(46px,8%,96px);}
-@media(max-width:819px){
+@media(max-width:767px){
   #mtv-intro .mtv-video-ratio iframe {
     left:-11%!important;top:-11%!important;
     width:122%!important;height:122%!important;

@@ -2,6 +2,7 @@
 
 /* Progressive enhancement only: original content stays in the document. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const heroName = document.querySelector('#home .demo-hero-identity h1');
   const ioSupported = 'IntersectionObserver' in window;

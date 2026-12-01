@@ -1,6 +1,7 @@
 'use strict';
 /* Sport-card reveal and tap state only; the existing photo carousel is untouched. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
  const grid=document.querySelector('#hobbies .sports-showcase .sports-emoji-grid');
  if(!grid)return;
  const cards=[...grid.querySelectorAll('.sports-emoji-card')];

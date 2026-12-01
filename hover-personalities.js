@@ -1,5 +1,6 @@
 /* Small, declarative hover-personality assignment. No layout or copy changes. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
   'use strict';
   const add=(selector,variants)=>{
     const nodes=document.querySelectorAll(selector);

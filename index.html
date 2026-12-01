@@ -23,7 +23,36 @@
   window.addEventListener('load',reset,{once:true});
 })();
 </script><script>/* Run after viewport meta so phones report actual CSS width; before all styles and desktop scripts. */
-(()=>{if(matchMedia('(max-width: 767px)').matches)document.documentElement.classList.add('mobile-classic')})();</script><script id="sony-startup-controller">
+(()=>{
+ const mq=matchMedia('(max-width: 767px)');
+ const initial=mq.matches;
+ document.documentElement.classList.toggle('mobile-classic',initial);
+ const url=new URL(location.href);
+ window.__mkResponsiveReturn=url.searchParams.get('layout-resize')==='1';
+ if(window.__mkResponsiveReturn){
+   url.searchParams.delete('layout-resize');
+   history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+ }
+ let timer=0;
+ const changed=()=>{
+   clearTimeout(timer);
+   if(mq.matches===initial)return;
+   timer=setTimeout(()=>{
+     if(mq.matches===initial)return;
+     const next=new URL(location.href);
+     const active=document.querySelector('#main-content .tv-page.is-active');
+     const current=active?.querySelector('section[id]')?.id ||
+       document.querySelector('#main-content > [data-mk-mobile-page][data-mk-active][id]')?.getAttribute('data-mk-mobile-page');
+     if(!next.hash && current)next.hash=current;
+     const writingTab=document.querySelector('#listening-reading [role="tab"][aria-selected="true"][aria-controls]');
+     if(writingTab && /writ/i.test(writingTab.getAttribute('aria-controls')||'') && /reading|literature/i.test(next.hash))next.searchParams.set('tab','writings');
+     next.searchParams.set('layout-resize','1');
+     location.replace(next.href);
+   },220);
+ };
+ mq.addEventListener('change',changed);
+ window.addEventListener('pageshow',changed);
+})();</script><script id="sony-startup-controller">
 /* Pre-paint 3-second startup slate. Skip when returning from a writing. */
 (() => {
   let fromWriting = false;
@@ -31,7 +60,7 @@
     const previous = new URL(document.referrer);
     fromWriting = previous.origin === location.origin && previous.pathname.startsWith('/writings/');
   } catch {}
-  if (fromWriting || new URLSearchParams(location.search).get('from') === 'writing') {
+  if (window.__mkResponsiveReturn || fromWriting || new URLSearchParams(location.search).get('from') === 'writing') {
     window.__sonyBootComplete = true;
     window.__mkWritingReturn = true;
     document.documentElement.classList.add('mk-writing-return');
@@ -2417,7 +2446,7 @@ main{
   border-color:rgba(194,164,246,.3)!important;
 }
 @media(max-width:600px){#site-preview-notice{width:calc(100% - 24px)!important;margin:18px auto 32px!important;padding:16px!important}}
-</style><link rel="stylesheet" href="tv-channels.css?v=816695c77922ef7b"/><link rel="stylesheet" href="sports-emoji.css?v=9a05bee579795101"/><link rel="stylesheet" href="michael-tv.css?v=4cb0f245a98a117e"/><link rel="stylesheet" href="tv-bezel.css?v=85819641fecfd668"/><link rel="stylesheet" href="home-scroll-cue.css?v=0296560155607305"/><style id="mk-featured-skills">
+</style><link rel="stylesheet" href="tv-channels.css?v=responsive-mode-1"/><link rel="stylesheet" href="sports-emoji.css?v=9a05bee579795101"/><link rel="stylesheet" href="michael-tv.css?v=responsive-mode-1"/><link rel="stylesheet" href="tv-bezel.css?v=responsive-mode-1"/><link rel="stylesheet" href="home-scroll-cue.css?v=0296560155607305"/><style id="mk-featured-skills">
 /* Highlight the eight user-selected strengths without removing any skills. */
 #skills .skill.skill-featured{
   position:relative!important;
@@ -4933,7 +4962,7 @@ requestAnimationFrame(()=>{
  document.addEventListener('visibilitychange',play);
  play();
 })();
-</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"https://unpkg.com/leaflet@1.9.4/dist/leaflet.js\" crossorigin=\"\" defer>"+"</scr"+"ipt>");</script>
+</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script>
 /* Aerial NYC overview is a local image, so no tile API or map library is needed. */
 </script><script>
@@ -4951,7 +4980,7 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-channels.js?v=nav-lifecycle-1\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-bezel.js?v=01172e789e9ada8f\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"tv-remote-cursor.min.js?v=e79345b945ac909b\" defer>"+"</scr"+"ipt>");</script><script>document.write("<script src=\"home-scroll-cue.js?v=0c8b6ab996371c40\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"michael-tv.js?v=network-brand-2\" defer>"+"</scr"+"ipt>");</script><script>if(matchMedia('(min-width: 768px)').matches)document.write("<script src=\"globe.js?v=writing-return-4\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"polish.js\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"hover-personalities.js\" defer>"+"</scr"+"ipt>");</script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"mindset-photo-rotation.js\" defer>"+"</scr"+"ipt>");</script><script src="connect-chatbot.js" defer></script><script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"sports-emoji.js?v=777c67e7fff18bd9\" defer>"+"</scr"+"ipt>");</script><script src="unified-gallery.js?v=40333a404bd7b2be" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script src="tv-channels.js?v=responsive-mode-1" defer></script><script src="tv-bezel.js?v=01172e789e9ada8f" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=0c8b6ab996371c40" defer></script><script src="michael-tv.js?v=responsive-mode-1" defer></script><script src="globe.js?v=responsive-mode-1" defer></script><script src="polish.js?v=responsive-mode-1" defer></script><script src="hover-personalities.js?v=responsive-mode-1" defer></script><script src="mindset-photo-rotation.js?v=responsive-mode-1" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=responsive-mode-1" defer></script><script src="unified-gallery.js?v=40333a404bd7b2be" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
@@ -5065,7 +5094,7 @@ requestAnimationFrame(()=>{
  });
 })();
 </script>
-<script>if(!document.documentElement.classList.contains("mobile-classic"))document.write("<script src=\"desktop-theatre.js?v=writing-return-4\" defer>"+"</scr"+"ipt>");</script><script src="mobile-classic.js?v=nav-lifecycle-1" defer></script><style id="mk-home-welcome-audio-styles">
+<script src="desktop-theatre.js?v=writing-return-4" defer></script><script src="mobile-classic.js?v=nav-lifecycle-1" defer></script><style id="mk-home-welcome-audio-styles">
 #home .mk-home-welcome {
  box-sizing:border-box;position:relative;z-index:5;
  width:min(100%,410px);margin:16px 0 8px;padding:14px 16px;
@@ -7796,7 +7825,7 @@ body.tv-mode .tv-hardware>.apple-topbar .mk-network-wordmark{font-size:clamp(10p
 </style><style id="mk-responsive-window-layout">
 /* Compact desktop uses the existing mounted TV router, even across mobile width.
    Initial mobile loads keep their existing mobile router. */
-@media(max-width:1200px){
+@media(max-width:1279px){
  html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero{
   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
   gap:clamp(20px,4vw,42px)!important;padding:clamp(18px,3vw,36px)!important;
@@ -7845,7 +7874,7 @@ body.tv-mode .tv-hardware>.apple-topbar .mk-network-wordmark{font-size:clamp(10p
  html.tv-mode body.tv-mode #home .mk-home-right .gf-zoom-controls{display:flex!important;}
  html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen){padding:0 24px!important;}
 }
-@media(min-width:1201px) and (max-height:760px){
+@media(min-width:1280px) and (max-height:760px){
  html.tv-mode body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero{height:auto!important;min-height:100%!important;align-items:start!important;padding-block:20px 36px!important;}
  html.tv-mode body.tv-mode #home .home-profile-photo{max-height:clamp(180px,42dvh,340px)!important;width:auto!important;max-width:100%!important;object-fit:cover!important;}
  html.tv-mode body.tv-mode #home .hero-lane-panels,html.tv-mode body.tv-mode #home .hero-lane-panel:not([hidden]){height:auto!important;max-height:none!important;overflow:visible!important;}
