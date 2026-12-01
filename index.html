@@ -78,8 +78,8 @@
     if (fallbackSection) {
       // If the deadline expires during parsing, present the requested section alone.
       const fallback = document.createElement('style');
-      fallback.textContent = 'html.mk-return-fallback #main-content:not(.tv-stage) > :not(#' +
-        fallbackSection + ',script,style) {display:none}';
+      fallback.textContent = 'html.mk-return-fallback body #main-content:not(.tv-stage) > :not(#' +
+        fallbackSection + ',script,style) {display:none!important}';
       document.head.append(fallback);
     }
     if (target.hash) {
