@@ -8,6 +8,10 @@
   if(!main)return;
   if('scrollRestoration' in history)history.scrollRestoration='manual';
 
+  const hashKey = hash => {
+    try { return decodeURIComponent(hash.slice(1)).toLowerCase(); }
+    catch { return ''; }
+  };
   const paths={
     home:'home',projects:'project-details','project-details':'project-details',
     experience:'experience',achievements:'experience',milestone:'experience',
@@ -65,7 +69,7 @@
     requestAnimationFrame(()=>root.classList.remove('mk-mobile-route-switching'));
   }
   function navigate(id,{writeHistory=true,focus=false}={}){
-    const next=paths[id]||'home';
+    const next=Object.hasOwn(paths,id)?paths[id]:'home';
     if(!pages.has(next))return;
     if(next===active){closeMenu();return;}
     active=next;
@@ -77,7 +81,7 @@
       });
     }
     for(const a of [...allMenuLinks,...footerLinks]){
-      const target=paths[decodeURIComponent(a.hash.slice(1))];
+      const target=paths[hashKey(a.hash)];
       if(target===next)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
@@ -107,24 +111,23 @@
     if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     const link=event.target.closest('a[href^="#"]');
     if(!link)return;
-    const hash=decodeURIComponent(link.hash.slice(1)).toLowerCase();
+    const hash=hashKey(link.hash);
     if(!Object.prototype.hasOwnProperty.call(paths,hash))return;
     event.preventDefault();
     event.stopImmediatePropagation();
     navigate(hash,{focus:link!==brand});
   },true);
-  addEventListener('popstate',()=>{
-    const key=decodeURIComponent(location.hash.slice(1)).toLowerCase();
-    navigate(key,{writeHistory:false});
-  });
+  const syncLocation=()=>navigate(hashKey(location.hash),{writeHistory:false});
+  addEventListener('popstate',syncLocation);
+  addEventListener('hashchange',syncLocation);
   addEventListener('pageshow',event=>{
-    if(event.persisted){const key=decodeURIComponent(location.hash.slice(1)).toLowerCase();navigate(key,{writeHistory:false});}
+    if(event.persisted)syncLocation();
   });
 
   // Ignore old deep scroll offsets from the long-page implementation on a fresh open.
-  const initialKey=decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  const initialPage=paths[initialKey]||'home';
-  if(!paths[initialKey])history.replaceState({mobilePage:'home'},'','#home');
+  const initialKey=hashKey(location.hash);
+  const initialPage=Object.hasOwn(paths,initialKey)?paths[initialKey]:'home';
+  if(!Object.hasOwn(paths,initialKey))history.replaceState({mobilePage:'home'},'','#home');
   navigate(initialPage,{writeHistory:false});
   root.classList.add('mk-mobile-ready');
 })();

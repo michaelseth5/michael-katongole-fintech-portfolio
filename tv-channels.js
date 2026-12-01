@@ -17,6 +17,10 @@
     {key:'hobbies', id:'hobbies', label:'Hobbies'},
     {key:'contact', id:'contact', label:'Contact'}
   ];
+  const hashKey = hash => {
+    try { return decodeURIComponent(hash.slice(1)).toLowerCase(); }
+    catch { return ''; }
+  };
   const aliases = new Map(channels.flatMap((entry,i) => [
     [entry.key,i],[entry.id,i]
   ]));
@@ -102,7 +106,7 @@
     document.querySelector('.mk-footer-quotes')
   ].filter(Boolean);
   const activeFromHash = () => {
-    const raw = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+    const raw = hashKey(location.hash);
     if (aliases.has(raw)) return aliases.get(raw);
     const target = raw ? document.getElementById(raw) : null;
     if (target) {
@@ -160,7 +164,6 @@
   const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
   const indicator=document.getElementById('apple-nav-indicator');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile=matchMedia('(max-width:767px)');
   let current=startIndex, busy=false, pending=null;
   window.__portfolioChannelIsActive = key => channels[current].key===key;
   const emitChange = () => {
@@ -180,13 +183,14 @@
       const r=link.getBoundingClientRect(),base=nav.getBoundingClientRect();
       indicator.style.transform='translate3d('+(r.left-base.left+nav.scrollLeft)+'px,0,0)';
       indicator.style.width=r.width+'px';
-      if(!mobile.matches && !reduced.matches){
+      if(!reduced.matches){
         link.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
       }
     }
   };
   const setPanel = (next,announce=true) => {
-    panels[current].classList.remove('is-active','tv-mobile-enter-forward','tv-mobile-enter-back','tv-page-tv-exit','tv-page-tv-enter');
+    const moveFocus=panels[current].contains(document.activeElement);
+    panels[current].classList.remove('is-active');
     panels[current].setAttribute('aria-hidden','true');
     panels[current].inert=true;
     current=next;
@@ -196,6 +200,7 @@
     active.inert=false;
     active.classList.add('is-active');
     updateNav();
+    if(moveFocus)navLinks[current]?.focus({preventScroll:true});
     emitChange();
     if(announce)announcer.textContent=channels[current].label+' page, channel '+(current+1);
   };
@@ -216,7 +221,6 @@
     if(index<0 || index>=channels.length)return;
     if(busy){pending={index,options};return;}
     if(index===current)return;
-    const previous=current;
     busy=true;
     if(options.push !== false){
       history.pushState({channel:channels[index].key},'','#'+channels[index].key);
@@ -224,25 +228,15 @@
     const finish=()=>{
       noiseCanvas.style.opacity='0';
       fadeShutter.style.opacity='0';
-      busy=false;
       document.dispatchEvent(new CustomEvent('portfolio:channel-settled',{
         detail:{key:channels[current].key,index:current}
       }));
       const queued=pending;pending=null;
-      if(queued && queued.index!==current)requestAnimationFrame(()=>go(queued.index,queued.options));
+      busy=false;
+      if(queued && queued.index!==current)go(queued.index,queued.options);
     };
     if(reduced.matches){setPanel(index);finish();return;}
-    if(mobile.matches){
-      setPanel(index);
-      const active=panels[index];
-      active.classList.add(index>previous?'tv-mobile-enter-forward':'tv-mobile-enter-back');
-      setTimeout(()=>{
-        active.classList.remove('tv-mobile-enter-forward','tv-mobile-enter-back');
-        finish();
-      },240);
-      return;
-    }
-    // Reduced motion: 350ms simple fade using a card-color shutter.
+    // Fall back to the shutter if the canvas context is unavailable.
     if(!ctx){
       const began=performance.now();let swapped=false;
       const frame=now=>{
@@ -270,7 +264,7 @@
   }
   const routeForHref = href => {
     if(!href || href[0]!=='#')return -1;
-    const key=decodeURIComponent(href.slice(1)).toLowerCase();
+    const key=hashKey(href);
     if(aliases.has(key))return aliases.get(key);
     const target=document.getElementById(key);
     const owner=target?.closest('.tv-page');
@@ -301,7 +295,7 @@
     if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
     const target=event.target;
-    if(target.closest('input, textarea, select, [contenteditable="true"], [role="slider"], .photo-carousel-rail, .hobby-carousel-track, .mk-carousel, .deck-viewer'))return;
+    if(target.closest('input, textarea, select, [contenteditable="true"], [role="slider"], [role="tablist"], dialog, .photo-carousel, .photo-carousel-rail, .hobbies-carousel-wrap, .network-carousel-controls, .mk-carousel, .deck-viewer'))return;
     event.preventDefault();
     go((current+(event.key==='ArrowRight'?1:channels.length-1))%channels.length);
   });
@@ -312,6 +306,7 @@
     if(target.closest('.photo-carousel-rail,.hobby-carousel-track,.photo-carousel,.mk-carousel,canvas')){touchStart=null;return;}
     const t=event.touches[0];touchStart={x:t.clientX,y:t.clientY};
   },{passive:true});
+  host.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
   host.addEventListener('touchend',event=>{
     if(!touchStart||event.changedTouches.length!==1)return;
     const t=event.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;

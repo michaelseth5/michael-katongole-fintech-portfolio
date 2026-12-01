@@ -61,14 +61,6 @@ body.tv-mode #main-content.tv-stage .tv-page.is-active .section{scroll-margin-to
 body.tv-mode .tv-page .back{scroll-margin-top:0}
 body.tv-mode .tv-page > footer,body.tv-mode .tv-page > .mk-footer-quotes{width:100%;position:relative}
 body.tv-mode .tv-page #contact + footer{margin-top:0}
-body.tv-mode #main-content.tv-stage .tv-page-tv-exit{animation:tv-page-out .175s ease both!important}
-body.tv-mode #main-content.tv-stage .tv-page-tv-enter{animation:tv-page-in .175s ease both!important}
-@keyframes tv-page-out{0%{opacity:1}100%{opacity:0}}
-@keyframes tv-page-in{0%{opacity:0}100%{opacity:1}}
-body.tv-mode #main-content.tv-stage .tv-page.is-active.tv-mobile-enter-forward{animation:tv-mobile-in-forward .23s cubic-bezier(.2,.8,.2,1) both!important}
-body.tv-mode #main-content.tv-stage .tv-page.is-active.tv-mobile-enter-back{animation:tv-mobile-in-back .23s cubic-bezier(.2,.8,.2,1) both!important}
-@keyframes tv-mobile-in-forward{from{opacity:.2;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
-@keyframes tv-mobile-in-back{from{opacity:.2;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:767px){
  body.tv-mode #main-content.tv-stage{inset:82px 10px 10px!important;border-radius:27px!important}
  body.tv-mode .apple-topbar{padding:0 8px!important;top:12px!important}
