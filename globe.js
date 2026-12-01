@@ -2,7 +2,7 @@
 
 /* Country-level annual merchandise trade. Data is reported, not real-time. */
 (() => {
- if(document.documentElement.classList.contains('mobile-classic'))return;
+ if(document.documentElement.classList.contains('mk-no-globe'))return;
   const mount = document.getElementById('financial-globe');
   if (!mount) return;
 

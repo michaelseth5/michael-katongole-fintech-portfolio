@@ -27,6 +27,15 @@
  const mq=matchMedia('(max-width: 767px)');
  const initial=mq.matches;
  document.documentElement.classList.toggle('mobile-classic',initial);
+ const globeDisabled = matchMedia('(max-width: 1000px), (max-height: 560px)');
+ const syncGlobeLayout = () => {
+   const disabled = globeDisabled.matches || document.documentElement.classList.contains('mobile-classic');
+   document.documentElement.classList.toggle('mk-no-globe', disabled);
+   document.dispatchEvent(new CustomEvent('portfolio:globe-layout', {detail:{disabled}}));
+ };
+ syncGlobeLayout();
+ globeDisabled.addEventListener('change', syncGlobeLayout);
+
  const url=new URL(location.href);
  window.__mkResponsiveReturn=url.searchParams.get('layout-resize')==='1';
  if(window.__mkResponsiveReturn){
@@ -5070,7 +5079,7 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=072b6bd06e78cd97" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=b0b8c4ba9ca4aeed" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
