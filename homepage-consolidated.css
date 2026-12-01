@@ -22,17 +22,17 @@
 #home .home-profile-social-link{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:10px 8px;border:1px solid #c7a4ae;border-radius:999px;background:#faf5ec;color:#58364f;font-size:clamp(12px,1.2vw,18px);font-weight:650;text-decoration:none}
 #home .home-profile-social-link svg{width:clamp(17px,1.5vw,24px);height:clamp(17px,1.5vw,24px);flex:none}
 #home .home-profile-social-word{display:inline}
-@media(min-width:768px) and (max-width:1199px){
- #home.hero.mk-unified-hero,body.tv-mode .tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero{grid-template-columns:minmax(0,1fr)!important;height:auto!important;max-height:none!important;overflow:visible!important}
- #home .home-profile-v2{grid-column:1;grid-row:1;max-width:760px}
- #home.hero.mk-unified-hero .mk-home-right,body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right{grid-column:1!important;grid-row:2!important;height:auto!important}
+@media(min-width:768px) and (max-width:1279px){
+ #home .home-profile-v2{max-width:760px;text-align:left}
+ #home .home-profile-heading{display:grid;grid-template-columns:minmax(0,clamp(110px,18vw,190px)) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+ #home .home-profile-photo{width:100%;height:auto;aspect-ratio:4/5}
+ #home .home-profile-eyebrow,#home .home-profile-actions{justify-content:flex-start}
 }
-@media(min-width:1200px){
- #home.hero.mk-unified-hero,body.tv-mode .tv-hardware #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero{grid-template-columns:minmax(0,58fr) minmax(0,42fr)!important;height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important}
+@media(min-width:1280px){
  #home .home-profile-v2{grid-column:1;grid-row:1;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);grid-template-areas:"eyebrow eyebrow" "portrait name" "portrait roles" "actions actions" "social social";gap:16px clamp(16px,1.6vw,30px);align-items:start;text-align:left}
  #home .home-profile-eyebrow{justify-content:flex-start}
  #home .home-profile-heading{display:contents}
- #home .home-profile-photo{grid-area:portrait;width:100%;height:clamp(260px,40vh,460px);align-self:stretch;border-radius:clamp(24px,2.2vw,40px)}
+ #home .home-profile-photo{grid-area:portrait;width:100%;height:clamp(155px,40dvh,460px);align-self:stretch;border-radius:clamp(24px,2.2vw,40px)}
  #home .home-profile-name{grid-area:name;font-size:clamp(46px,4.5vw,88px);line-height:1.02}
  #home .home-profile-v2 .hero-role-tabs{justify-content:flex-start!important}
  #home .home-profile-v2 .hero-role-panel>p{text-align:left!important}

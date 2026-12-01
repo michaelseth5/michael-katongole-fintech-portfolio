@@ -255,7 +255,11 @@
     buttons.forEach(b => b.addEventListener('click', () => requestAnimationFrame(sync)));
     const mo = new MutationObserver(() => requestAnimationFrame(sync));
     buttons.forEach(b => mo.observe(b, {attributes:true, attributeFilter:['class','aria-selected']}));
-    window.addEventListener('resize', sync, {passive:true});
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(sync, 100);
+    }, {passive:true});
     root.classList.add('ug-root-ready');
     sync();
   }

@@ -2,7 +2,7 @@
 @media(max-width:767px){
   html.mobile-classic{scroll-padding-top:calc(72px + env(safe-area-inset-top));}
   html.mobile-classic:not(.mk-mobile-ready) #main-content{visibility:hidden!important}
-  html.mobile-classic body.mk-mobile-route-active #main-content > [data-mk-mobile-page]:not([data-mk-active]){
+  html.mobile-classic body.mk-mobile-route-active #main-content > :is(#home,[data-mk-mobile-page]):not([data-mk-active]){
     display:none!important;visibility:hidden!important;pointer-events:none!important;
   }
   html.mobile-classic body.mk-mobile-route-active #main-content > [data-mk-mobile-page][data-mk-active]{
