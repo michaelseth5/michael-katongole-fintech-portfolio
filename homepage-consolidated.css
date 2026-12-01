@@ -123,7 +123,7 @@
   font-size:10px!important;padding:9px 13px!important;
 }
 
-@media (min-width:751px) and (max-width:1023px) {
+@media (min-width:768px) and (max-width:1023px) {
  #portfolio-intro-grid .mk-bento-layout {
    grid-template-rows:auto!important;
    grid-template-columns:repeat(12,minmax(0,1fr))!important;
@@ -144,7 +144,7 @@
  }
  #portfolio-intro-grid .mk-bento-craft .mk-craft-education{margin:14px auto!important;max-width:450px!important}
 }
-@media (max-width:750px) {
+@media (max-width:767px) {
  #portfolio-intro-grid .mk-bento-layout {
    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
    grid-template-rows:auto!important;gap:12px!important;

@@ -62,6 +62,33 @@ async function checkRoute(page, id) {
   }), 'Document overflows horizontally on ' + id);
 }
 
+// Document overflow alone misses collapsed implicit tracks inside the TV's clipped stage.
+async function checkHomeCards(page) {
+  const issues = await page.locator('#portfolio-intro-grid .mk-bento-layout').evaluate(grid => {
+    const bounds = grid.getBoundingClientRect();
+    const tiles = [...grid.children].filter(tile => getComputedStyle(tile).display !== 'none');
+    const strips = tiles.filter(tile => tile.matches('.mk-bento-experience-strip, .mk-bento-writing-strip, .mk-nyc-map-card'));
+    const failures = [];
+    for (const tile of tiles) {
+      const box = tile.getBoundingClientRect();
+      if (box.width < 160 || box.left < bounds.left - 2 || box.right > bounds.right + 2) {
+        failures.push(tile.className + ' is outside its content column');
+      }
+    }
+    for (const strip of strips) {
+      if (strip.getBoundingClientRect().width < bounds.width - 2) {
+        failures.push(strip.className + ' is narrower than the Home grid');
+      }
+      for (const card of strip.querySelectorAll('.mk-exp-strip-item')) {
+        if (card.scrollWidth > card.clientWidth + 2) failures.push('Clipped card: ' + card.textContent.trim());
+      }
+    }
+    if (strips.length !== 3) failures.push('Expected the three full-width Home sections');
+    return failures;
+  });
+  assert.deepEqual(issues, [], 'Home card reflow');
+}
+
 async function navigate(page, name, id) {
   if (await page.locator('html').evaluate(el => el.classList.contains('mobile-classic'))) {
     await page.locator('.mk-mobile-menu-button').click();
@@ -70,6 +97,7 @@ async function navigate(page, name, id) {
     await page.locator('#apple-navlinks').getByRole('link', { name, exact: true }).click();
   }
   await checkRoute(page, id);
+  if (id === 'home') await checkHomeCards(page);
   const scrollTop = await page.evaluate(() => (document.querySelector('.tv-page.is-active') || document.scrollingElement).scrollTop);
   assert.ok(scrollTop <= 1, 'Route opened at scroll offset ' + scrollTop + ' on ' + id);
 }
@@ -189,7 +217,7 @@ async function main() {
     for (const size of sizes.split(',')) {
       const [width, height] = size.split('x').map(Number);
       const targets = process.env.NAV_RESIZE === '1'
-        ? (width > 767 ? [1920, 1440, 1024, 820, 768, 375, 320] : [320, 375, 768, 820, 1024, 1440, 1920])
+        ? (width > 767 ? [1920, 1440, 1120, 1024, 982, 820, 768, 767, 751, 375, 320] : [320, 375, 751, 767, 768, 820, 982, 1024, 1120, 1440, 1920])
         : [];
       await runCase(browser, base, { width, height }, targets);
     }
