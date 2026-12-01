@@ -52,6 +52,9 @@
       target.addEventListener(event, listener, { ...options, signal });
 
     const wrap = mount.parentElement;
+    const standby = wrap.querySelector('.mk-globe-signal-state');
+    wrap.classList.remove('is-globe-ready');
+    if (standby) standby.textContent = 'TUNING SIGNAL';
     const shell = document.createElement('div');
     shell.className = 'gf-shell';
     const stage = document.createElement('div');
@@ -507,6 +510,7 @@
         on(window, 'pageshow',refreshVisibleGlobe);
         resize();
         syncChannelPlayback();
+        wrap.classList.add('is-globe-ready');
         const usa = state.features.find(feature => countryCode(feature) === 840);
         if (usa) selectCountry(usa);
         else {
@@ -516,7 +520,9 @@
       } catch (error) {
         if (signal.aborted) return;
         status.textContent = 'Interactive globe unavailable · WebGL or network connection required.';
-        mount.innerHTML = '<div class="gf-fallback">Globe unavailable. Your portfolio remains accessible.</div>';
+        wrap.classList.remove('is-globe-ready');
+        if (standby) standby.textContent = 'NO SIGNAL';
+        else mount.innerHTML = '<div class="gf-fallback">Globe unavailable. Your portfolio remains accessible.</div>';
       }
     }
 
@@ -582,6 +588,8 @@
         state.globe = null;
       }
       if (document.fullscreenElement === wrap) document.exitFullscreen().catch(() => {});
+      wrap.classList.remove('is-globe-ready');
+      if (standby) standby.textContent = 'TUNING SIGNAL';
       mount.replaceChildren();
       wrap.append(mount);
       shell.remove();
