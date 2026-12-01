@@ -17,7 +17,8 @@ const mime = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2'
 };
 
-async function serve() {
+async function serve(directory = root) {
+  const site = path.resolve(directory);
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
@@ -26,8 +27,8 @@ async function serve() {
         res.end(JSON.stringify({ quotes: {}, flows: [], value: 0, source: 'Navigation test fixture' }));
         return;
       }
-      const file = path.resolve(root, '.' + (url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)));
-      if (!file.startsWith(root + path.sep)) {
+      const file = path.resolve(site, '.' + (url.pathname === '/' ? '/index.html' : decodeURIComponent(url.pathname)));
+      if (!file.startsWith(site + path.sep)) {
         res.writeHead(403).end();
         return;
       }

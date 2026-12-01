@@ -2,9 +2,6 @@
 .globe-wrap {
   isolation: isolate;
 }
-.globe-wrap .globe-label,
-.globe-wrap .globe-badge,
-.globe-wrap .fx-demo-panel { display: none !important; }
 
 .gf-shell {
   display: block;
@@ -12,14 +9,6 @@
   height: 100%;
   min-width: 0;
 }
-/* Globe, stats rail and introduction are independent siblings in the homepage grid. */
-.hero.gf-hero-layout {
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.35fr) minmax(220px, .67fr);
-  gap: 16px;
-}
-.hero.gf-hero-layout > .fade,
-.hero.gf-hero-layout > .globe-wrap,
-.hero.gf-hero-layout > .gf-panel { min-width: 0; }
 .gf-stage {
   position: relative;
   height: 100%;
@@ -223,23 +212,9 @@
 .gf-panel .gf-unavailable { color: #bcb5ce; margin: 14px 0; }
 .gf-fallback { padding: 75px 12px; text-align: center; color: #b5b1c9; }
 
-/* At tablet widths, the intro gets its own row; globe and rail stay side by side. */
-@media (max-width: 1050px) {
-  .hero.gf-hero-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(215px, 245px);
-    gap: 14px;
-    overflow: visible;
-  }
-  .hero.gf-hero-layout > .fade { grid-column: 1 / -1; }
-
-  .hero.gf-hero-layout > .gf-panel { height: 470px; }
-}
-/* On phones the panel remains outside the globe and stacks underneath. */
+/* Compact globe controls. */
 @media (max-width: 650px) {
-  .hero.gf-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .hero.gf-hero-layout > .fade { grid-column: auto; }
 
-  .hero.gf-hero-layout > .gf-panel { height: auto; max-height: none; }
   .gf-hud { top: 9px; left: 9px; padding: 7px 9px; }
   .gf-expand { right: 9px; top: 9px; }
   .gf-status { left: 9px; bottom: 9px; font-size: 9px; }
@@ -325,6 +300,12 @@ html.mk-no-globe #home .mk-home-right { display: none; }
   max-height: clamp(220px, 47dvh, 480px);
   padding-inline: clamp(36px, 4vw, 48px);
   margin-inline: auto;
+}
+/* The TV channel offsets the globe within the bezel. Fullscreen uses its own geometry. */
+body.tv-mode #home .globe-wrap:not(:fullscreen) {
+  width: 97%;
+  height: 128%;
+  inset: -13% -14% auto auto;
 }
 @media (768px <= width < 1280px) {
   html:not(.mk-no-globe) #home .home-profile-heading {

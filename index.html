@@ -2105,7 +2105,7 @@ main{
  #achievements .dev-logo-frame{height:105px!important;flex-basis:105px!important}
  #achievements .dev-track>.dev-program h3{font-size:13px!important}
 }
-</style><link rel="stylesheet" href="globe.css?v=de697ff16a723655"/><link rel="stylesheet" href="ux.css?v=63755d5cf3b3eab3"/><link rel="stylesheet" href="polish.css?v=bfb241a539f98bf6"/><link rel="stylesheet" href="homepage-fixes.css?v=882ee3c8a9707356"/><link rel="stylesheet" href="globe-teaser.css?v=2fd319a0e2a5b3c7"/><link rel="stylesheet" href="hero-legibility.css?v=61b33cf33b6ebdc3"/><link rel="stylesheet" href="hobbies-caption.css?v=a1a5a97388a34e76"/>
+</style><link rel="stylesheet" href="globe.css?v=cdc68d86a8b9d0c7"/><link rel="stylesheet" href="ux.css?v=63755d5cf3b3eab3"/><link rel="stylesheet" href="polish.css?v=bfb241a539f98bf6"/><link rel="stylesheet" href="homepage-fixes.css?v=882ee3c8a9707356"/><link rel="stylesheet" href="globe-teaser.css?v=2fd319a0e2a5b3c7"/><link rel="stylesheet" href="hero-legibility.css?v=61b33cf33b6ebdc3"/><link rel="stylesheet" href="hobbies-caption.css?v=a1a5a97388a34e76"/>
 <style>
 /* Compact Experience quadrant layout - Education intentionally untouched. */
 @media (min-width: 760px) {
@@ -2456,19 +2456,6 @@ main{
   #markets .preview-tile:hover,#markets .preview-tile:focus-visible{transform:none}
 }
 </style><style>
-/* Vision sits above and aligns to the center of the interactive globe. */
-.mk-globe-column{min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;position:relative}
-.mk-globe-vision{max-width:570px;width:100%;margin:0 auto 4px;text-align:center;position:relative;z-index:2;padding:0 12px}
-.mk-globe-vision-eyebrow{color:#b997f2;font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;margin-bottom:10px}
-.mk-globe-vision h2{font-size:clamp(20px,2vw,30px);line-height:1.17;letter-spacing:-.035em;color:#f8f4ff;margin:0 0 12px}
-.mk-globe-vision p{font-size:12px;line-height:1.56;color:#cec7dd;max-width:510px;margin:0 auto 8px}
-.mk-globe-vision p strong{color:#c5a0ff}
-
-@media(max-width:900px){.mk-globe-vision{padding:0 16px}
-}
-@media(max-width:600px){.mk-globe-vision h2{font-size:23px}.mk-globe-vision p{font-size:12px}
-}
-</style><style>
 /* Cohesive financial globe homepage: typography, spacing, and responsive alignment. */
 #home.hero{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(22px,3vw,54px);min-height:680px;padding:clamp(40px,5vw,76px) clamp(28px,4vw,66px);overflow:hidden}
 #home.hero>.fade{width:100%;min-width:0;align-self:center;position:relative;z-index:2}
@@ -2480,24 +2467,15 @@ main{
 #home.hero .subtitle{max-width:530px;font-size:clamp(17px,1.5vw,22px);line-height:1.35;font-weight:500}
 #home.hero>.fade>p,#home.hero>.fade :where(.hero-role-panel)>p{max-width:510px;font-size:clamp(13px,1vw,15px);line-height:1.85;color:#c7c1d1;margin-top:18px}
 #home.hero .actions{margin:25px 0 22px}
-#home.hero .mk-globe-column{width:100%;min-width:0;justify-content:center;align-self:center;gap:4px}
-#home.hero .mk-globe-vision{width:100%;max-width:570px;padding:0 4px;margin:0 auto;text-align:center}
-#home.hero .mk-globe-vision-eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;color:#bd99fa;font-size:10px;font-weight:700;letter-spacing:.19em;margin-bottom:12px}
-#home.hero .mk-vision-dot{width:5px;height:5px;border-radius:50%;background:#c5a1ff;box-shadow:0 0 11px #ae82ff}
-#home.hero .mk-globe-vision h2{font-size:clamp(23px,2.2vw,33px);line-height:1.18;letter-spacing:-.045em;font-weight:700;color:#f9f6ff;margin:0 auto 15px;max-width:590px}
-#home.hero .mk-globe-vision h2 span{color:#c3a3fa}
-#home.hero .mk-globe-vision p{font-size:clamp(12px,.95vw,14px);line-height:1.7;max-width:520px;margin:0 auto;color:#c6bed7}
 
-@media(min-width:901px){#home.hero .mk-globe-column{transform:translateY(-2px)}}
-@media(max-width:900px){#home.hero{grid-template-columns:1fr;padding:44px 28px 38px;gap:42px;min-height:0}#home.hero>.fade{max-width:700px;margin:auto}#home.hero .mk-globe-column{max-width:660px;margin:auto}
+
+@media(max-width:900px){#home.hero{grid-template-columns:1fr;padding:44px 28px 38px;gap:42px;min-height:0}#home.hero>.fade{max-width:700px;margin:auto}
 }
-@media(max-width:600px){#home.hero{padding:36px 18px 30px;gap:34px}#home.hero .demo-hero-identity .hero-headshot{width:105px;height:135px}#home.hero .demo-hero-identity h1{font-size:clamp(36px,9.4vw,52px)}#home.hero .demo-hero-identity{gap:15px;margin-bottom:20px}#home.hero .mk-globe-vision h2{font-size:clamp(23px,6.2vw,29px)}#home.hero .mk-globe-vision p{font-size:12px;line-height:1.65}
-#home.hero .mk-vision-desktop-break{display:none}}
+@media(max-width:600px){#home.hero{padding:36px 18px 30px;gap:34px}#home.hero .demo-hero-identity .hero-headshot{width:105px;height:135px}#home.hero .demo-hero-identity h1{font-size:clamp(36px,9.4vw,52px)}#home.hero .demo-hero-identity{gap:15px;margin-bottom:20px}}
 /* Desktop hero: align the introduction with the vision heading instead of leaving an empty upper-left quadrant. */
 @media(min-width:901px){
   #home.hero{align-items:start}
   #home.hero>.fade{align-self:start;padding-top:clamp(4px,1vw,16px)}
-  #home.hero .mk-globe-column{align-self:start;transform:none}
 }
 
 /* Retained welcome notice styling; unified hero rules are in home-globe-polish.css. */
@@ -2516,7 +2494,7 @@ main{
   border-color:rgba(194,164,246,.3)!important;
 }
 @media(max-width:600px){#site-preview-notice{width:calc(100% - 24px)!important;margin:18px auto 32px!important;padding:16px!important}}
-</style><link rel="stylesheet" href="tv-channels.css?v=a6cfedaffbf67dcd"/><link rel="stylesheet" href="sports-emoji.css?v=c4cda5834d23f161"/><link rel="stylesheet" href="michael-tv.css?v=eb2bc96a56854913"/><link rel="stylesheet" href="tv-bezel.css?v=6c468dba87c369d2"/><link rel="stylesheet" href="home-scroll-cue.css?v=e8c89c98b433def1"/><style id="mk-featured-skills">
+</style><link rel="stylesheet" href="tv-channels.css?v=8b391d1e7ab3b12a"/><link rel="stylesheet" href="sports-emoji.css?v=c4cda5834d23f161"/><link rel="stylesheet" href="michael-tv.css?v=eb2bc96a56854913"/><link rel="stylesheet" href="tv-bezel.css?v=6c468dba87c369d2"/><link rel="stylesheet" href="home-scroll-cue.css?v=e8c89c98b433def1"/><style id="mk-featured-skills">
 /* Highlight the eight user-selected strengths without removing any skills. */
 #skills .skill.skill-featured{
   position:relative!important;
@@ -3472,7 +3450,7 @@ main{
  #contact .mk-connect-links .mk-github-button{transition:none!important}
 }
 
-</style><link rel="stylesheet" href="home-globe-polish.css?v=7ed45652822a5892"/><style id="mk-experience-hover-repaired-v5">
+</style><link rel="stylesheet" href="home-globe-polish.css?v=d15b1901a7620906"/><style id="mk-experience-hover-repaired-v5">
 /* One definitive employer-card hover treatment. White cards stay opaque. */
 #experience .timeline > article.job.demo-entry {
   --exp-glow:122,87,185;

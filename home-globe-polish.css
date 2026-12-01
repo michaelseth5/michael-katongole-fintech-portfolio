@@ -322,30 +322,6 @@
     pointer-events:none;
     z-index:0;
   }
-  #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen),
-  body.tv-mode .tv-hardware #main-content.tv-stage #home.hero.mk-unified-hero .mk-home-right > .mk-unified-globe.globe-wrap:not(:fullscreen) {
-    display:block!important;
-    box-sizing:border-box!important;
-    z-index:1!important;
-    opacity:1!important;
-    animation:none!important;
-    overflow:visible!important;
-    background:transparent!important;
-    border:0!important;
-    box-shadow:none!important;
-    -webkit-mask-image:none!important;
-    mask-image:none!important;
-  }
-  #home.hero.mk-unified-hero .mk-home-right .gf-shell,
-  #home.hero.mk-unified-hero .mk-home-right .gf-stage,
-  #home.hero.mk-unified-hero .mk-home-right #financial-globe {
-    width:100%!important;height:100%!important;
-    min-width:0!important;min-height:0!important;
-    background:transparent!important;
-    border:0!important;border-radius:0!important;
-    box-shadow:none!important;
-  }
-  #home.hero.mk-unified-hero .mk-home-right .gf-stage {overflow:visible!important}
   #home.hero.mk-unified-hero .gf-hud,
   #home.hero.mk-unified-hero .gf-status {display:none!important}
   #home.hero.mk-unified-hero .mk-home-right .gf-zoom-controls,

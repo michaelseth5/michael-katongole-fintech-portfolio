@@ -48,3 +48,30 @@ The Yahoo Finance chart URL is **unofficial** and may fail due to access restric
 - Preview the merged commit and compare it with [the fingerprint](docs/LIVE-FINGERPRINT.md) on desktop and at 375px before promotion.
 - To roll back, use Vercel Deployments to restore the previous verified deployment and check the live URL again.
 - Never promote a deployment from a non-production branch.
+
+## CSS cascade audit
+
+Write new CSS without `!important`. Keep Home globe geometry together in
+the Home globe section at the end of `globe.css`.
+
+Run the audit with the existing Playwright Chromium installation:
+
+```powershell
+node scripts/capture-css-audit.mjs "$env:TEMP/fintech-before"
+node scripts/capture-css-audit.mjs "$env:TEMP/fintech-after"
+node scripts/compare-css-audit.mjs "$env:TEMP/fintech-before" "$env:TEMP/fintech-after"
+```
+
+Pass `states` as the second capture argument for the role tabs, transcript,
+mobile menu and Networking photo carousel. Set `CSS_AUDIT_WIDTHS` to a
+comma-separated width list for a focused comparison.
+
+`node scripts/audit-important.mjs FILE BASELINE [STYLE_ID]` tries removals in
+batches, bisects failures, and keeps only removals that pass the comparison.
+Use the full page and article matrix as the baseline. Set
+`CSS_AUDIT_STATES_BASELINE` to the interaction capture directory to check
+those states during bisection.
+
+`npm run test:important-budget` checks the per-file limit. After a verified
+reduction, run `node scripts/check-important-budget.mjs --update` and review
+the budget diff before committing it.

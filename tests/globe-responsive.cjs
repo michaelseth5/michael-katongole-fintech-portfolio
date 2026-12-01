@@ -19,12 +19,34 @@ async function ready(page, shown) {
   assert.ok(size <= 1, 'Horizontal document overflow');
 }
 
+async function checkWrapperSizes(browser, base) {
+  const samples = [
+    [375, null], [900, null], [1024, [383, 306]],
+    [1280, [482, 386]], [1440, [546, 423]],
+  ];
+  for (const [width, expected] of samples) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    try {
+      await page.goto(base + '/?layout-resize=1#home', { waitUntil: 'domcontentloaded' });
+      await ready(page, Boolean(expected));
+      if (expected) {
+        const { width: actualWidth, height } = await page.locator('#home .globe-wrap').boundingBox();
+        assert.ok(Math.abs(actualWidth - expected[0]) <= 1, 'Globe width at ' + width + ': ' + actualWidth);
+        assert.ok(Math.abs(height - expected[1]) <= 1, 'Globe height at ' + width + ': ' + height);
+      }
+    } finally {
+      await page.context().close();
+    }
+  }
+}
+
 async function main() {
   const live = process.env.GLOBE_URL;
   const server = live ? null : await serve();
   const base = live || 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   try {
+    if (!live) await checkWrapperSizes(browser, base);
     for (const width of [375, 900, live ? 1440 : 1280]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       try {

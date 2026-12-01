@@ -80,11 +80,6 @@ body.tv-mode #main-content.tv-stage .tv-fade-shutter{
  position:absolute;inset:0;z-index:59;background:#0e0b1c;
  opacity:0;pointer-events:none;
 }
-/* Home uses the underlying 3D globe at 128% card height, clipped by TV bezel. */
-body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-globe.globe-wrap:not(:fullscreen){
- width:97%!important;height:128%!important;top:-13%!important;right:-14%!important;
- bottom:auto!important;left:auto!important;
-}
 body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-gradient{
  background:linear-gradient(90deg,#0e0b1c 18%,rgba(14,11,28,.78) 40%,rgba(14,11,28,.2) 60%,transparent 70%)!important;
 }
