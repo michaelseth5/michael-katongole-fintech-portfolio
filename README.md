@@ -22,6 +22,14 @@ Personal portfolio with an interactive financial-data globe, projects, experienc
 - Open `index.html` locally to view the site. Embedded TradingView widgets require internet; Yahoo prices require a deployed API.
 - For serverless functions locally: `npx netlify-cli dev` (requires Node.js). Visit the local URL Netlify prints.
 
+## Navigation smoke test
+
+Use Node.js 22. Run `npm ci`, then `npx playwright install chromium` and
+`npm run test:navigation`. The test serves the site locally and checks all
+eight routes, browser history, scroll resets, layout shift, and listener growth.
+Set `NAV_RESIZE=1` to include both directions across the mobile breakpoint.
+Set `NAV_SCREENSHOTS` to a directory to save route screenshots.
+
 ## Market data disclaimer
 
 The Yahoo Finance chart URL is **unofficial** and may fail due to access restrictions or terms. Verify data licensing before public redistribution. Quotes may be delayed and are **not intended for trading decisions**. TradingView embeds are included as a backup, subject to their service availability.
