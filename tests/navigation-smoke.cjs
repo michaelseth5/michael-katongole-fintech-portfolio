@@ -163,6 +163,14 @@ async function runCase(browser, base, viewport, targets) {
       }
     }
 
+    // A new tab opening an article has no Writings history entry to restore.
+    await page.goto(base + '/writings/meeting-jamie-dimon.html', { waitUntil: 'domcontentloaded' });
+    await page.getByRole('link', { name: /Back to My Writings/ }).click();
+    await checkRoute(page, 'listening-reading');
+    await page.locator('html.mk-return-pending, html.mk-return-fading').waitFor({ state: 'detached' });
+    assert.equal(await page.locator('#mk-lit-tab-writing').getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('html.sony-booting').count(), 0);
+
     assert.deepEqual(errors, [], label + ' browser errors');
     console.log(JSON.stringify({ viewport: label, ...metrics, warm, end, warnings, resourceFailures, resize: targets }));
   } finally {
