@@ -1,21 +1,12 @@
 /* Mobile readability audit: phone only. No desktop selector is changed. */
 @media(max-width:767px){
   html.mobile-classic{
-    --phone-bg:#170f26;
     --mobile-reading-size:15px;
-    --experience-hero-ink:#f7f1ff;
-    --phone-card:#faf7ff;
-    --phone-ink:#2d1d40;
-    --phone-copy:#efe6fa;
-    --phone-muted:#d5c5e7;
-    --phone-accent:#cda8f6;
     overflow-x:clip!important;
     scroll-padding-top:calc(72px + env(safe-area-inset-top));
   }
   html.mobile-classic body,
   html.mobile-classic body.tv-mode{
-    background:var(--phone-bg)!important;
-    color:var(--phone-copy)!important;
     overflow-x:clip!important;
     width:100%!important;max-width:100%!important;
     font-size:16px!important;line-height:1.58!important;
@@ -24,15 +15,12 @@
   html.mobile-classic body #main-content.tv-stage{
     width:100%!important;max-width:100%!important;
     padding-top:calc(64px + env(safe-area-inset-top))!important;
-    background:var(--phone-bg)!important;
     overflow-x:clip!important;
   }
   html.mobile-classic body #main-content > :is(
     #home,#experience,#project-details,#skills,#achievements,
     #networking,#listening-reading,#hobbies,#contact,#portfolio-intro-grid
   ){
-    background:var(--phone-bg)!important;
-    color:var(--phone-copy)!important;
     width:100%!important;max-width:100%!important;
     margin:0!important;
     padding:clamp(48px,7vw,64px) max(20px,env(safe-area-inset-left)) clamp(48px,7vw,64px) max(20px,env(safe-area-inset-right))!important;
@@ -44,7 +32,6 @@
     padding-inline:0!important;width:100%!important;max-width:100%!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero{
-    background:linear-gradient(180deg,#211333,#170f26)!important;
     min-height:0!important;height:auto!important;
     padding:clamp(30px,6vw,46px) max(20px,env(safe-area-inset-left)) 52px max(20px,env(safe-area-inset-right))!important;
     display:flex!important;flex-direction:column!important;
@@ -64,22 +51,13 @@
     margin:0 auto!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity h1{
-    color:#faf6ff!important;-webkit-text-fill-color:#faf6ff!important;
     font-size:clamp(30px,8.1vw,46px)!important;
     line-height:1.12!important;overflow-wrap:normal!important;
     word-break:normal!important;hyphens:auto!important;
     text-wrap:balance!important;
   }
-  html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-solid{
-    color:#faf6ff!important;-webkit-text-fill-color:#faf6ff!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-glow{
-    background:none!important;color:#e2c3ff!important;
-    -webkit-text-fill-color:#e2c3ff!important;text-shadow:none!important;
-  }
   html.mobile-classic body #home.hero.mk-unified-hero :is(.subtitle,.mk-unified-identity > p,.mk-unified-identity :where(.hero-role-panel) > p){
     max-width:42ch!important;
-    color:#eee3fa!important;-webkit-text-fill-color:#eee3fa!important;
     font-size:16px!important;line-height:1.58!important;
     margin:0 auto!important;
   }
@@ -87,17 +65,14 @@
     display:block!important;order:6!important;
     width:100%!important;max-width:42ch!important;
     margin:0 auto!important;
-    color:#eee3fa!important;-webkit-text-fill-color:#eee3fa!important;
   }
   html.mobile-classic body #home .mk-unified-vision :is(p,h2,.mk-vision-kicker){
-    color:#eee3fa!important;-webkit-text-fill-color:#eee3fa!important;
     font-size:16px!important;line-height:1.55!important;
   }
   html.mobile-classic body #home .mk-unified-vision .mk-vision-kicker{
     font-size:12px!important;letter-spacing:.07em!important;
   }
   html.mobile-classic body #home .eyebrowline .eyebrow{
-    color:#dcc6ee!important;-webkit-text-fill-color:#dcc6ee!important;
     font-size:12px!important;line-height:1.5!important;
   }
   html.mobile-classic body #main-content :is(.page-hero,.sectionhead){
@@ -110,22 +85,9 @@
     line-height:1.15!important;text-wrap:balance!important;
     max-width:100%!important;overflow-wrap:anywhere!important;
   }
-  html.mobile-classic #contact .mk-connect-left {
-    --mobile-card-heading:#392746;
-    --mobile-card-accent:#67408c;
-  }
-  html.mobile-classic body #main-content :is(.page-hero,.sectionhead) :is(h1,h2,p,.eyebrow,.back,.mk-mobile-milestone-link),
-  html.mobile-classic body #main-content > section > .container > :is(h1,h2,h3){
-    color:var(--mobile-card-heading,#f7f1ff)!important;-webkit-text-fill-color:var(--mobile-card-heading,#f7f1ff)!important;
-  }
-  html.mobile-classic body #main-content :is(.page-hero,.sectionhead) :is(.mk-title-glow,.highlight){
-    background:none!important;color:var(--mobile-card-accent,#dec4ff)!important;
-    -webkit-text-fill-color:var(--mobile-card-accent,#dec4ff)!important;text-shadow:none!important;
-  }
   html.mobile-classic body #main-content :is(.page-hero,.sectionhead) p{
     font-size:16px!important;line-height:1.58!important;
-    max-width:43ch!important;color:#e6d9f4!important;
-    -webkit-text-fill-color:#e6d9f4!important;
+    max-width:43ch!important;
   }
   html.mobile-classic body #main-content :is(p,li,.subtitle,.description,.dev-meta,.sectionhead p,.page-hero p){
     font-size:16px!important;line-height:1.58!important;
@@ -141,27 +103,13 @@
   html.mobile-classic body #main-content :is(.card,.job,.large-panel,.project-block,
     .mk-bento-tile,.network-event-slide,.hobby-slide,.mk-connect-left,.mk-chat-panel,
     .mk-skill-category-card,.dev-program){
-    background:var(--phone-card)!important;background-image:none!important;
-    color:var(--phone-ink)!important;
-    border:1px solid #d9cae7!important;
     box-shadow:none!important;
     padding:clamp(16px,4vw,24px)!important;
   }
   html.mobile-classic body #main-content :is(.card,.job,.large-panel,.project-block,
     .mk-bento-tile,.network-event-slide,.hobby-slide,.mk-connect-left,.mk-chat-panel,
     .mk-skill-category-card,.dev-program) :is(p,li,h2,h3,h4,strong,small,.dev-meta,.eyebrow){
-    color:var(--phone-ink)!important;-webkit-text-fill-color:var(--phone-ink)!important;
     opacity:1!important;
-  }
-  html.mobile-classic body #main-content :is(.card,.job,.large-panel,.project-block,
-    .mk-bento-tile,.network-event-slide,.hobby-slide,.mk-connect-left,.mk-chat-panel,
-    .mk-skill-category-card,.dev-program) :is(a,button){
-    color:#503078!important;-webkit-text-fill-color:#503078!important;
-  }
-  html.mobile-classic body #main-content :is(.card,.job,.large-panel,.project-block,
-    .mk-bento-tile,.network-event-slide,.hobby-slide,.mk-connect-left,.mk-chat-panel,
-    .mk-skill-category-card,.dev-program) :is(a,button):is(:hover,:focus-visible){
-    color:#2d174b!important;
   }
   html.mobile-classic body #main-content :is(.timeline,.selected-projects-grid,.three,.grid,
     .mk-bento-grid,.mk-connect-layout,.widegrid,.slide-deck-grid,.dev-track){
@@ -220,7 +168,6 @@
     gap:10px!important;width:100%!important;min-width:0!important;
     min-height:54px!important;padding:8px 10px!important;
     border:1px solid #bfa9d6!important;border-radius:12px!important;
-    background:#f9f5ff!important;color:#312044!important;
     font:700 16px/1.25 'DM Sans',system-ui,sans-serif!important;
     text-align:left!important;box-shadow:none!important;
   }
@@ -234,15 +181,12 @@
     display:inline-flex;align-items:center;justify-content:center;
     flex:0 0 29px;width:29px;height:29px;
     border:1px solid #ab90cc;border-radius:7px;
-    background:#e7d9f8;color:#3b225a;
     font:800 12px/1 system-ui,sans-serif;
   }
   html.mobile-classic body #main-content .mk-mobile-skill[aria-pressed="true"]{
-    background:#e8d9fa!important;border-color:#6b3b9a!important;
     outline:2px solid #6b3b9a!important;outline-offset:1px;
   }
-  html.mobile-classic body #main-content .mk-mobile-skill-status{
-    color:#eee0fa!important;font-size:16px!important;line-height:1.5!important;
+  html.mobile-classic body #main-content .mk-mobile-skill-status{font-size:16px!important;line-height:1.5!important;
     margin:0 0 16px!important;
   }
   /* Keep existing Michael TV graphic intro; remove only heavy decorative motion. */
@@ -250,7 +194,7 @@
     animation:none!important;filter:none!important;
   }
   html.mobile-classic body #main-content :is(.mk-animated-title,.mk-reveal){
-    animation:none!important;text-shadow:none!important;
+    animation:none!important;
   }
   html.mobile-classic body :is(.mk-mobile-chat-button,.mk-mobile-close){
     min-width:44px!important;min-height:44px!important;

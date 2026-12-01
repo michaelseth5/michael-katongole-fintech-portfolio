@@ -1,12 +1,12 @@
 /* Mobile-only presentation: activated by JS matchMedia('(max-width:767px) and (pointer:coarse)'). */
 html.mobile-classic{scroll-behavior:smooth!important;overflow-x:clip!important}
-html.mobile-classic body{background:#faf8fc!important;color:#2c2436!important;margin:0!important;overflow:visible!important;min-height:100vh!important;max-height:none!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:16px!important;line-height:1.6!important}
+html.mobile-classic body{margin:0!important;overflow:visible!important;min-height:100vh!important;max-height:none!important;font-family:'DM Sans',system-ui,sans-serif!important;font-size:16px!important;line-height:1.6!important}
 html.mobile-classic *,html.mobile-classic *::before,html.mobile-classic *::after{box-sizing:border-box!important}
 html.mobile-classic :is(.tv-hardware,.tv-osd,.tv-effects-control,.tv-static,.tv-scanlines,.tv-screen-glass,.tv-noise,.tv-fade-shutter,.tv-bezel-bottom,.tv-remote-toggle,.tv-remote-cursor,.tv-channel-number,.tv-power,.tv-controls){display:none!important}
-html.mobile-classic #main-content{position:static!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;overflow:visible!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:68px 0 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;isolation:auto!important}
+html.mobile-classic #main-content{position:static!important;inset:auto!important;transform:none!important;display:flex!important;flex-direction:column!important;overflow:visible!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:68px 0 0!important;border:0!important;border-radius:0!important;box-shadow:none!important;isolation:auto!important}
 html.mobile-classic #main-content > :is(section,aside,div,footer){position:relative!important;inset:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;float:none!important;order:var(--mobile-order,50)!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;scroll-margin-top:76px!important}
 html.mobile-classic :is(.tv-page,.tv-page.is-active){position:static!important;width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;visibility:visible!important;opacity:1!important;display:contents!important}
-html.mobile-classic #main-content > section.section{width:100%!important;height:auto!important;min-height:0!important;padding:48px 18px!important;margin:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+html.mobile-classic #main-content > section.section{width:100%!important;height:auto!important;min-height:0!important;padding:48px 18px!important;margin:0!important;box-shadow:none!important;border:0!important}
 html.mobile-classic .container{width:100%!important;max-width:100%!important;padding-inline:18px!important;margin-inline:auto!important}
 html.mobile-classic #main-content > .container{padding-inline:18px!important}
 html.mobile-classic :is(.page-hero,.sectionhead){padding:0!important;margin:0 0 24px!important;max-width:100%!important;text-align:left!important}
@@ -19,7 +19,7 @@ html.mobile-classic :is(a,button,summary,input){outline-offset:3px}
 html.mobile-classic :is(a,button,summary,input):focus-visible{outline:3px solid #7448b0!important}
 html.mobile-classic :is(.btn,.mk-connect-link,.ug-chip-scroll,.ug-chip-rail button){min-height:44px!important}
 html.mobile-classic :is(.mk-unified-gradient,.mk-unified-globe-hint,.gf-shell,.gf-stage,.gf-hud,.gf-panel,.gf-status,.gf-expand,.globe-hint,.visual-noise,.market-glow){display:none!important}
-html.mobile-classic #home{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:0!important;height:auto!important;padding:34px 20px 48px!important;text-align:center!important;overflow:visible!important;background:#f5f0fb!important}
+html.mobile-classic #home{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;min-height:0!important;height:auto!important;padding:34px 20px 48px!important;text-align:center!important;overflow:visible!important;}
 
 
 html.mobile-classic #home .mk-unified-identity{order:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:12px!important;width:100%!important;max-width:100%!important;transform:none!important}
@@ -30,7 +30,7 @@ html.mobile-classic #home :is(.subtitle,p){max-width:370px!important;margin:0 au
 html.mobile-classic #home .actions{justify-content:center!important;display:flex!important;flex-wrap:wrap!important}
 html.mobile-classic #home .mk-socials{justify-content:center!important;gap:12px!important;flex-wrap:wrap!important}
 html.mobile-classic #home .mk-unified-vision{order:6!important;position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:390px!important;margin:8px auto 0!important;text-align:center!important}
-html.mobile-classic #portfolio-intro-grid{order:2!important;width:100%!important;padding:48px 18px!important;margin:0!important;background:#fff!important}
+html.mobile-classic #portfolio-intro-grid{order:2!important;width:100%!important;padding:48px 18px!important;margin:0!important;}
 html.mobile-classic #experience{order:3!important}
 html.mobile-classic #project-details{order:4!important}
 html.mobile-classic #skills{order:5!important}
@@ -99,7 +99,7 @@ html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reve
   html.mobile-classic body,
   html.mobile-classic body.tv-mode {
     width:100%!important;max-width:100%!important;
-    overflow-x:clip!important;background:#faf8fc!important;color:#332a40!important;
+    overflow-x:clip!important;
   }
   html.mobile-classic body #main-content,
   html.mobile-classic body #main-content.tv-stage {
@@ -108,8 +108,7 @@ html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reve
     overflow:visible!important;position:relative!important;
     inset:auto!important;border:0!important;border-radius:0!important;
     margin:0!important;padding:calc(64px + env(safe-area-inset-top)) 0 0!important;
-    display:flex!important;flex-direction:column!important;
-    background:transparent!important;transform:none!important;
+    display:flex!important;flex-direction:column!important;transform:none!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero {
     width:100%!important;max-width:100%!important;
@@ -118,8 +117,7 @@ html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reve
     align-items:center!important;justify-content:flex-start!important;
     padding:36px 18px 44px!important;margin:0!important;gap:20px!important;
     border:0!important;border-radius:0!important;
-    overflow:visible!important;position:relative!important;
-    background:#f5f0fb!important;text-align:center!important;
+    overflow:visible!important;position:relative!important;text-align:center!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero > .fade.mk-unified-identity {
     position:relative!important;inset:auto!important;
@@ -148,21 +146,14 @@ html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reve
     line-height:1.12!important;text-align:center!important;
     letter-spacing:-.055em!important;
     text-wrap:balance!important;overflow-wrap:anywhere!important;
-    color:#292238!important;-webkit-text-fill-color:#292238!important;
   }
-  html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-solid {
-    color:#292238!important;-webkit-text-fill-color:#292238!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-glow {
-    color:#8656b6!important;-webkit-text-fill-color:#8656b6!important;
-    background:none!important;filter:none!important;text-shadow:none!important;
+  html.mobile-classic body #home.hero.mk-unified-hero .demo-hero-identity h1 .mk-title-glow {filter:none!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .subtitle,
   html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-identity > p,
   html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-identity :where(.hero-role-panel) > p {
     width:100%!important;max-width:390px!important;margin:0 auto!important;
-    font-size:16px!important;line-height:1.6!important;
-    color:#51435e!important;-webkit-text-fill-color:#51435e!important;text-align:center!important;
+    font-size:16px!important;line-height:1.6!important;text-align:center!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero .actions,
   html.mobile-classic body #home.hero.mk-unified-hero .mk-socials {
@@ -182,11 +173,7 @@ html.mobile-classic :is(.marquee,.marquee-inner,.preview-track,.mk-glow,.mk-reve
   }
   html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-vision h2,
   html.mobile-classic body #home.hero.mk-unified-hero .mk-vision-kicker {
-    color:#3a2a4d!important;-webkit-text-fill-color:#3a2a4d!important;
     text-align:center!important;
-  }
-  html.mobile-classic body #home.hero.mk-unified-hero .mk-unified-vision h2 span{
-    color:#8756af!important;-webkit-text-fill-color:#8756af!important;
   }
   html.mobile-classic body #home.hero.mk-unified-hero :is(.mk-unified-gradient,.mk-unified-globe-hint){
     display:none!important;
