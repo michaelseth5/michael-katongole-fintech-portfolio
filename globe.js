@@ -10,6 +10,12 @@
 
   const placeholder = document.createComment('Home globe');
   column.before(placeholder);
+  const tuningSessionKey = 'michael-tv-globe-tuned-v1';
+  const tuningDuration = 10_000;
+  let tuningEndsAt;
+  try {
+    if (sessionStorage.getItem(tuningSessionKey) === '1') tuningEndsAt = 0;
+  } catch {}
   let teardown;
   let library;
   let geography;
@@ -45,6 +51,7 @@
   sync();
 
   function mountGlobe(mount) {
+    tuningEndsAt ??= performance.now() + tuningDuration;
     const controller = new AbortController();
     const { signal } = controller;
     const cleanup = [];
@@ -510,13 +517,18 @@
         on(window, 'pageshow',refreshVisibleGlobe);
         resize();
         syncChannelPlayback();
-        wrap.classList.add('is-globe-ready');
         const usa = state.features.find(feature => countryCode(feature) === 840);
         if (usa) selectCountry(usa);
         else {
           state.message = 'Select a country to inspect reported trade.';
           drawArcs();
         }
+        const remaining = tuningEndsAt - performance.now();
+        if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+        if (signal.aborted) return;
+        wrap.classList.add('is-globe-ready');
+        tuningEndsAt = 0;
+        try { sessionStorage.setItem(tuningSessionKey, '1'); } catch {}
       } catch (error) {
         if (signal.aborted) return;
         status.textContent = 'Interactive globe unavailable · WebGL or network connection required.';

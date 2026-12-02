@@ -322,7 +322,11 @@ body.tv-mode #home .globe-wrap:not(:fullscreen) {
   }
 }
 
-/* Sony-style standby card confined to the globe area; never cover a working globe. */
+/* Keep the globe layout measurable while the TV shows the tuning screen. */
+#home .mk-unified-globe:not(.is-globe-ready) > .gf-shell {
+  visibility:hidden;
+}
+
 #home .mk-globe-signal {
   position:absolute;
   inset:0;
