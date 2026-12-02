@@ -7848,32 +7848,44 @@ body.tv-mode .tv-hardware>.apple-topbar .tv-effects-description{display:none}
     align-items:center;
     gap:12px;
     min-width:0;
-    container-type:inline-size;
+    container:mk-tv-branding / inline-size;
   }
 }
 
-@container(min-width:485px){
+@container mk-tv-branding (min-width:470px){
   .mk-tv-status{
-    display:grid;
-    flex:none;
-    gap:4px;
-    font:700 12px/1 ui-monospace,monospace;
-    letter-spacing:.05em;
-    color:#fff;
+    display:flex;
+    flex:1;
+    min-width:0;
+    container:mk-tv-status / inline-size;
+  }
+}
+
+.mk-tv-status-signal,.mk-tv-status-live{display:none}
+@container mk-tv-status (min-width:145px){
+  .mk-tv-status-signal,.mk-tv-status-live{
+    display:flex;
+    flex:1;
+    align-items:center;
+    justify-content:center;
+    gap:.45em;
+    font:700 clamp(9px,min(6.1cqi,max(17px,5.15cqi)),20px)/1 Arial,sans-serif;
+    letter-spacing:.065em;
     white-space:nowrap;
   }
 }
-.mk-tv-status-signal,.mk-tv-status-live{display:flex;align-items:center;gap:6px}
 .mk-tv-status-signal{color:#54f68d;text-shadow:0 0 5px #3fff8066}
-.mk-tv-status-bars{display:flex;align-items:flex-end;gap:2px;height:12px}
-.mk-tv-status-bars i{display:block;width:3px;height:3px;background:currentColor}
-.mk-tv-status-bars i:nth-child(2){height:6px}
-.mk-tv-status-bars i:nth-child(3){height:9px}
-.mk-tv-status-bars i:nth-child(4){height:12px}
+.mk-tv-status-live{color:#fff}
+.mk-tv-status-bars{display:flex;flex:none;align-items:flex-end;gap:.12em;height:1.15em}
+.mk-tv-status-bars i{display:block;width:.21em;height:25%;background:currentColor}
+.mk-tv-status-bars i:nth-child(2){height:50%}
+.mk-tv-status-bars i:nth-child(3){height:75%}
+.mk-tv-status-bars i:nth-child(4){height:100%}
 .mk-tv-status-live::before{
   content:"";
-  width:8px;
-  height:8px;
+  flex:none;
+  width:.62em;
+  height:.62em;
   border-radius:50%;
   background:#ff4759;
   box-shadow:0 0 5px #ff4759bb;
