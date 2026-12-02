@@ -11,7 +11,7 @@
   const placeholder = document.createComment('Home globe');
   column.before(placeholder);
   const tuningSessionKey = 'michael-tv-globe-tuned-v1';
-  const tuningDuration = 10_000;
+  const tuningDuration = 16_000;
   let tuningEndsAt;
   try {
     if (sessionStorage.getItem(tuningSessionKey) === '1') tuningEndsAt = 0;
