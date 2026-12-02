@@ -60,8 +60,29 @@
 
     const wrap = mount.parentElement;
     const standby = wrap.querySelector('.mk-globe-signal-state');
+    const countdown = wrap.querySelector('.mk-globe-signal-countdown');
+    let countdownTimer;
+    const stopCountdown = () => {
+      clearInterval(countdownTimer);
+      if (countdown) countdown.hidden = true;
+    };
+    cleanup.push(stopCountdown);
     wrap.classList.remove('is-globe-ready');
     if (standby) standby.textContent = 'TUNING SIGNAL';
+    if (countdown) {
+      const updateCountdown = () => {
+        const seconds = Math.ceil((tuningEndsAt - performance.now()) / 1000);
+        if (seconds <= 0) {
+          stopCountdown();
+          return;
+        }
+        countdown.hidden = false;
+        const label = String(seconds);
+        if (countdown.textContent !== label) countdown.textContent = label;
+      };
+      updateCountdown();
+      if (!countdown.hidden) countdownTimer = setInterval(updateCountdown, 100);
+    }
     const shell = document.createElement('div');
     shell.className = 'gf-shell';
     const stage = document.createElement('div');
@@ -526,6 +547,7 @@
         const remaining = tuningEndsAt - performance.now();
         if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
         if (signal.aborted) return;
+        stopCountdown();
         wrap.classList.add('is-globe-ready');
         tuningEndsAt = 0;
         try { sessionStorage.setItem(tuningSessionKey, '1'); } catch {}
@@ -533,6 +555,7 @@
         if (signal.aborted) return;
         status.textContent = 'Interactive globe unavailable · WebGL or network connection required.';
         wrap.classList.remove('is-globe-ready');
+        stopCountdown();
         if (standby) standby.textContent = 'NO SIGNAL';
         else mount.innerHTML = '<div class="gf-fallback">Globe unavailable. Your portfolio remains accessible.</div>';
       }

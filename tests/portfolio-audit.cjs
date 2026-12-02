@@ -32,5 +32,5 @@ assert.ok(!html.includes('Market quotes · Connecting to source…'),'Market loa
 assert.match(html,/aria-label="Education at Northeastern University"/,'Education tile needs accurate emphasis');
 assert.match(html,/Computer Science at Northeastern University/,'Use requested Northeastern wording');
 assert.ok(!/MSCS|M\.S\. Computer Science|MS Align|Computer Science \(Align\)/i.test(html),'No graduate-program labels on public page');
-assert.match(html,/Finance \+ Computer Science at UT Dallas/,'Finance undergraduate program should remain distinct');
+assert.match(html,/<strong>EDUCATION<\/strong><span>Computer Science at Northeastern University\.<\/span>/,'Homepage Education card description');
 console.log('PASS: document landmarks, unique ids, script structure, unlisted headers, factual copy, and source assets');

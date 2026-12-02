@@ -325,6 +325,7 @@ body.tv-mode #home .globe-wrap:not(:fullscreen) {
 /* Keep the globe layout measurable while the TV shows the tuning screen. */
 #home .mk-unified-globe:not(.is-globe-ready) > .gf-shell {
   visibility:hidden;
+  opacity:0;
 }
 
 #home .mk-globe-signal {
@@ -361,7 +362,7 @@ body.tv-mode #home .globe-wrap:not(:fullscreen) {
   background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px);
   pointer-events:none;
 }
-#home .mk-globe-signal-brand,#home .mk-globe-signal-state {
+#home .mk-globe-signal-brand,#home .mk-globe-signal-state,#home .mk-globe-signal-countdown {
   color:white;
   background:#0a0814df;
   padding:7px 15px;
@@ -371,5 +372,21 @@ body.tv-mode #home .globe-wrap:not(:fullscreen) {
 }
 #home .mk-globe-signal-brand { font:900 clamp(19px,3vw,36px)/1 Georgia,serif;letter-spacing:.12em; }
 #home .mk-globe-signal-state { font:400 clamp(13px,1.6vw,22px)/1.2 "MichaelVT323",monospace;letter-spacing:.12em; }
-#home .mk-unified-globe.is-globe-ready .mk-globe-signal,
+#home .mk-globe-signal-countdown {
+  min-width:2ch;
+  font:400 clamp(26px,4vw,48px)/1 "MichaelVT323",monospace;
+  font-variant-numeric:tabular-nums;
+}
+#home .mk-unified-globe.is-globe-ready .mk-globe-signal {
+  opacity:0;
+  visibility:hidden;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #home .mk-unified-globe.is-globe-ready > .gf-shell {
+    transition:opacity .65s ease;
+  }
+  #home .mk-unified-globe.is-globe-ready .mk-globe-signal {
+    transition:opacity .65s ease,visibility 0s linear .65s;
+  }
+}
 html.mobile-classic #home .mk-globe-signal { display:none; }
