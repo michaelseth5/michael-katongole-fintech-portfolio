@@ -38,12 +38,16 @@
       return;
     }
     if (!column.isConnected) placeholder.after(column);
-    if (!teardown && (!window.__portfolioChannelIsActive || window.__portfolioChannelIsActive('home'))) {
-      teardown = mountGlobe(mount);
-    }
+    if (teardown || root.matches('.sony-booting, .mk-return-pending') ||
+        document.querySelector('#mtv-choice[open], #mtv-intro[open]')) return;
+    if (window.__portfolioChannelIsActive && !window.__portfolioChannelIsActive('home')) return;
+    teardown = mountGlobe(mount);
   };
   document.addEventListener('portfolio:globe-layout', sync);
   document.addEventListener('portfolio:channel-change', sync);
+  document.addEventListener('sony:startup-complete', sync, {once: true});
+  document.addEventListener('portfolio:return-revealed', sync, {once: true});
+  window.addEventListener('michael-tv:home-enter', sync);
   window.addEventListener('pageshow', sync);
   window.addEventListener('pagehide', event => {
     if (!event.persisted) teardown?.();

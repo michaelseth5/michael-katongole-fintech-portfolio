@@ -105,6 +105,7 @@
         root.classList.add('mk-return-fading');
         setTimeout(() => root.classList.remove('mk-return-fading'), 180);
       }
+      document.dispatchEvent(new Event('portfolio:return-revealed'));
     };
     const failsafe = setTimeout(() => {
       if (window.__mkFinishReturn && fallbackSection) root.classList.add('mk-return-fallback');
@@ -5070,7 +5071,7 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=sony-signal-4" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=sony-signal-5" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
