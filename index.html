@@ -3857,8 +3857,9 @@ html.mobile-classic body .mk-mobile-menu a:focus-visible,html.mobile-classic bod
 
 <link rel="stylesheet" href="/theme-controls.css?v=light-switch-1"><script src="/theme.js?v=light-switch-1" defer></script><link rel="preload" href="/theme-dark.css?v=da746cbc8045f620" as="style"></head><body><div class="mk-theme-cluster"><button type="button" class="mk-theme-toggle" aria-label="Switch to dark mode"><span aria-hidden="true">MK</span><svg class="mk-theme-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 1v3m0 12v3M1 10h3m12 0h3M4 4l2 2m8 8 2 2M16 4l-2 2m-8 8-2 2"/></svg><svg class="mk-theme-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.6A7.3 7.3 0 0 1 7.4 3.2a7.4 7.4 0 1 0 9.4 9.4Z"/></svg></button></div><a class="mk-skip-link" href="#main-content">Skip to main content</a><header class="topbar apple-topbar"><div class="mk-tv-branding"><a class="mk-network-wordmark" href="#home" aria-label="Michael TV (The Fin-Tech Network) — Home">Michael TV (The Fin-Tech Network)</a><span class="mk-tv-status">
   <span class="mk-tv-status-live">ON AIR</span>
+</span></div><nav aria-label="Main navigation" class="apple-nav"><div class="apple-navlinks" id="apple-navlinks"><span aria-hidden="true" class="apple-nav-indicator" id="apple-nav-indicator"></span><a aria-current="page" class="active" href="#home">Home</a><a href="#project-details">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#networking">Networking</a><a href="#reading">Literature</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a></div></nav><div class="mk-tv-navbar-right"><span class="mk-tv-status-right">
   <span class="mk-tv-status-signal"><span class="mk-tv-status-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SIGNAL LOCKED</span>
-</span></div><nav aria-label="Main navigation" class="apple-nav"><div class="apple-navlinks" id="apple-navlinks"><span aria-hidden="true" class="apple-nav-indicator" id="apple-nav-indicator"></span><a aria-current="page" class="active" href="#home">Home</a><a href="#project-details">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#networking">Networking</a><a href="#reading">Literature</a><a href="#hobbies">Hobbies</a><a href="#contact">Contact</a></div></nav></header><main id="main-content" tabindex="-1"><section class="container hero mk-unified-hero" id="home"><div class="mk-unified-gradient" aria-hidden="true"></div><div class="home-profile-v2"><div class="home-profile-eyebrow"><span class="signal"></span><span class="home-profile-kicker">Software Engineering × Artificial Intelligence</span></div><div class="home-profile-heading"><img alt="Michael Katongole headshot" class="home-profile-photo" src="assets/portfolio-photo-01.webp" width="142" height="164" fetchpriority="high"/><h1 class="home-profile-name"><span class="home-profile-greeting">Hi, I'm</span><span class="home-profile-name-text">Michael Katongole.</span></h1></div><div class="hero-roles hero-lanes" data-hero-roles>
+</span></div></header><main id="main-content" tabindex="-1"><section class="container hero mk-unified-hero" id="home"><div class="mk-unified-gradient" aria-hidden="true"></div><div class="home-profile-v2"><div class="home-profile-eyebrow"><span class="signal"></span><span class="home-profile-kicker">Software Engineering × Artificial Intelligence</span></div><div class="home-profile-heading"><img alt="Michael Katongole headshot" class="home-profile-photo" src="assets/portfolio-photo-01.webp" width="142" height="164" fetchpriority="high"/><h1 class="home-profile-name"><span class="home-profile-greeting">Hi, I'm</span><span class="home-profile-name-text">Michael Katongole.</span></h1></div><div class="hero-roles hero-lanes" data-hero-roles>
   <div class="hero-role-tabs hero-lane-tabs" role="tablist" aria-label="Professional roles">
     <button id="hero-tab-engineer" type="button" role="tab" aria-selected="true" aria-controls="hero-role-engineer">Software Engineer</button>
     <button id="hero-tab-quant" type="button" role="tab" aria-selected="false" aria-controls="hero-role-quant" tabindex="-1">Data</button>
@@ -7839,8 +7840,8 @@ body.tv-mode .tv-hardware>.apple-topbar .tv-effects-description{display:none}
 }
 </style>
 <style id="mk-tv-navbar-status">
-.mk-tv-branding{display:contents}
-.mk-tv-status{display:none}
+.mk-tv-branding,.mk-tv-navbar-right{display:contents}
+.mk-tv-status,.mk-tv-status-right{display:none}
 
 @media(min-width:1024px){
   body.tv-mode .tv-hardware>.apple-topbar .mk-tv-branding{
@@ -7850,9 +7851,19 @@ body.tv-mode .tv-hardware>.apple-topbar .tv-effects-description{display:none}
     min-width:0;
     container:mk-tv-branding / inline-size;
   }
+  body.tv-mode .tv-hardware>.apple-topbar .mk-tv-navbar-right{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) max-content;
+    align-items:center;
+  }
+  body.tv-mode .tv-hardware>.apple-topbar .mk-tv-status-right{
+    display:flex;
+    min-width:0;
+    container:mk-tv-signal / inline-size;
+  }
 }
 
-@container mk-tv-branding (min-width:470px){
+@container mk-tv-branding (min-width:420px){
   .mk-tv-status{
     display:flex;
     flex:1;
@@ -7861,18 +7872,21 @@ body.tv-mode .tv-hardware>.apple-topbar .tv-effects-description{display:none}
   }
 }
 
-.mk-tv-status-signal,.mk-tv-status-live{display:none}
-@container mk-tv-status (min-width:145px){
-  .mk-tv-status-signal,.mk-tv-status-live{
-    display:flex;
-    flex:1;
-    align-items:center;
-    justify-content:center;
-    gap:.45em;
-    font:700 clamp(9px,min(6.1cqi,max(17px,5.15cqi)),20px)/1 Arial,sans-serif;
-    letter-spacing:.065em;
-    white-space:nowrap;
-  }
+.mk-tv-status-signal,.mk-tv-status-live{
+  display:none;
+  flex:1;
+  align-items:center;
+  justify-content:center;
+  gap:.45em;
+  font:700 1rem/1 Arial,sans-serif;
+  letter-spacing:.065em;
+  white-space:nowrap;
+}
+@container mk-tv-status (min-width:100px){
+  .mk-tv-status-live{display:flex;font-size:clamp(18px,18cqi,40px)}
+}
+@container mk-tv-signal (min-width:145px){
+  .mk-tv-status-signal{display:flex;font-size:clamp(12px,8cqi,20px)}
 }
 .mk-tv-status-signal{color:#54f68d;text-shadow:0 0 5px #3fff8066}
 .mk-tv-status-live{color:#fff}
@@ -7898,10 +7912,10 @@ body.tv-mode .tv-hardware>.apple-topbar .tv-effects-description{display:none}
 </style>
 <script id="mk-network-nav-controls">
 document.addEventListener('DOMContentLoaded',()=>{
- const header=document.querySelector('.tv-hardware > .apple-topbar');
+ const right=document.querySelector('.tv-hardware > .apple-topbar .mk-tv-navbar-right');
  const controls=document.querySelector('.tv-effects-control');
- if(!header||!controls)return;
- header.appendChild(controls);
+ if(!right||!controls)return;
+ right.appendChild(controls);
  const theme=document.querySelector('.mk-theme-cluster');
  if(theme)controls.appendChild(theme);
 },{once:true});
