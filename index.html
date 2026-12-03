@@ -5431,6 +5431,7 @@ specs.forEach(cfg=>{
  repoLink.setAttribute("aria-label",cfg.linkLabel|| (cfg.repo?"View "+cfg.name+" repository on GitHub":cfg.name+" standalone repository unavailable; open GitHub profile"));
  intro.body.append(repoLink);
  if(!cfg.repo)intro.body.append(pick("p","walk-repo-note","Standalone repository not published."));
+ if(cfg.kind==="financial"){const related=pick("a","walk-repo-link","Related Accenture Presentation ↗");related.href="https://canva.link/5m4u9krpl28zm87";related.target="_blank";related.rel="noopener noreferrer";intro.body.append(related);}
  const introMedia=pick("div","walk-intro-media");intro.grid.append(introMedia);
  if(cfg.kind==="synapse"&&screenshots.length){
   let selected=0;
