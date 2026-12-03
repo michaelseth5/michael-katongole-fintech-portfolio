@@ -7970,4 +7970,13 @@ document.getElementById('mk-lit-writing')?.addEventListener('click', event => {
   entry.searchParams.set('from', 'writing');
   history.replaceState(history.state, '', entry);
 });
-</script><link rel="stylesheet" href="/theme-dark.css?v=da746cbc8045f620"></body></html>
+</script><link rel="stylesheet" href="/theme-dark.css?v=da746cbc8045f620"><style id="mk-three-presentation-cards">
+@media(min-width:901px){
+#project-details #slide-decks .slide-deck-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch}
+#project-details #slide-decks .slide-deck-grid>a.slide-deck-tile{min-width:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto auto!important;display:grid!important;text-align:center!important;justify-items:center!important;align-content:start!important;gap:9px!important;padding:14px!important}
+#project-details #slide-decks .slide-deck-tile .slide-cover{grid-area:auto!important;grid-column:1!important;grid-row:auto!important;width:100%!important;max-width:220px!important;height:auto!important;aspect-ratio:16/9;object-fit:contain!important}
+#project-details #slide-decks .slide-deck-tile>*{grid-column:1!important;grid-row:auto!important;min-width:0!important}
+}
+@media(min-width:701px) and (max-width:900px){#project-details #slide-decks .slide-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){#project-details #slide-decks .slide-deck-grid{grid-template-columns:minmax(0,1fr)!important}}
+</style></body></html>
