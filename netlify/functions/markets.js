@@ -2,6 +2,18 @@
 // All sources are public, read-only endpoints; no API keys are committed.
 const {marketData}=require('../../api/markets.js');
 
+function apiError(statusCode, body, headers = {}) {
+  return {
+    statusCode,
+    headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store', ...headers},
+    body:JSON.stringify(body)
+  };
+}
+
+function methodNotAllowed() {
+  return apiError(405, {error:'Method not allowed. Use GET.'}, {Allow:'GET'});
+}
+
 const tradeCache = new Map();
 const inFlightTrade = new Map();
 async function tradeFlows(event) {
@@ -10,7 +22,10 @@ async function tradeFlows(event) {
   const year = Number(params.year || 2023);
   if (!Number.isInteger(reporter) || reporter < 1 || reporter > 999 ||
       !Number.isInteger(year) || year < 2015 || year > 2025) {
-    return { statusCode: 400, headers: {'Content-Type':'application/json'}, body: JSON.stringify({error:'Invalid reporter or year'}) };
+    return apiError(400, {
+      error:'Use a numeric UN reporter code (1–999) and a year from 2015 to 2025.',
+      example:'/api/financial?dataset=trade&reporter=842&year=2024'
+    });
   }
   const key = reporter + ':' + year;
   const cached = tradeCache.get(key);
@@ -59,8 +74,7 @@ async function tradeFlows(event) {
     tradeCache.set(key,{expires:Date.now()+3600000,response});
     return response;
   } catch(err) {
-    return {statusCode:503,headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({error:'UN Comtrade data currently unavailable',flows:[]})};
+    return apiError(503,{error:'UN Comtrade data currently unavailable',flows:[]});
   }
   })().finally(()=>inFlightTrade.delete(key));
   inFlightTrade.set(key,pending);
@@ -75,7 +89,10 @@ async function gdpData(event) {
   const headers = {'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=600, s-maxage=86400'};
   const reply = (statusCode,body)=>({statusCode,headers,body:JSON.stringify(body)});
   if (!/^[A-Z]{3}$/.test(iso) || !Number.isInteger(year) || year < 2015 || year > 2025)
-    return reply(400,{error:'Invalid ISO3 country or year'});
+    return apiError(400,{
+      error:'Use a three-letter ISO country code and a year from 2015 to 2025.',
+      example:'/api/financial?dataset=gdp&country=USA&year=2024'
+    });
   const key=iso+':'+year, cached=gdpCache.get(key);
   if(cached && cached.expires>Date.now())return cached.response;
   try {
@@ -91,18 +108,30 @@ async function gdpData(event) {
     const result=reply(200,body);
     gdpCache.set(key,{response:result,expires:Date.now()+86400000});
     return result;
-  } catch(e){return reply(503,{error:'GDP source temporarily unavailable',value:null});}
+  } catch(e){return apiError(503,{error:'GDP source temporarily unavailable',value:null});}
 }
 
+exports.financialHandler = async function(event) {
+  if(event.httpMethod!=='GET') return methodNotAllowed();
+  if(event.queryStringParameters?.dataset==='trade') return tradeFlows(event);
+  if(event.queryStringParameters?.dataset==='gdp') return gdpData(event);
+  return apiError(400,{
+    error:'Set dataset to trade or gdp.',
+    examples:[
+      '/api/financial?dataset=trade&reporter=842&year=2024',
+      '/api/financial?dataset=gdp&country=USA&year=2024'
+    ]
+  });
+};
+
 exports.handler=async function(event){
- if(event.httpMethod!=='GET') return {statusCode:405,headers:{'Content-Type':'application/json'},body:JSON.stringify({error:'Method not allowed'})};
- if(event.queryStringParameters?.dataset==='trade') return tradeFlows(event);
- if(event.queryStringParameters?.dataset==='gdp') return gdpData(event);
+ if(event.httpMethod!=='GET') return methodNotAllowed();
+ const dataset = event.queryStringParameters?.dataset;
+ if(dataset==='trade' || dataset==='gdp') return exports.financialHandler(event);
  const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60, s-maxage=120, stale-while-revalidate=120'};
- const reply=(statusCode,body)=>({statusCode,headers,body:JSON.stringify(body)});
- if(event.httpMethod!=='GET')return reply(405,{error:'Method not allowed'});
  try{
   const data=await marketData();
-  return reply(Object.keys(data.quotes).length?200:503,data);
- }catch(e){return reply(503,{error:'Market feeds unavailable',quotes:{}});}
+  if(Object.keys(data.quotes).length) return {statusCode:200,headers,body:JSON.stringify(data)};
+ }catch(e){}
+ return apiError(503,{error:'Market feeds unavailable',quotes:{}});
 };
