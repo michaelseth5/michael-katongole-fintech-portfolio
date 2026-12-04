@@ -17,6 +17,6 @@
 
 [[redirects]]
   from = "/api/financial"
-  to = "/.netlify/functions/markets"
+  to = "/.netlify/functions/financial"
   status = 200
   force = true
