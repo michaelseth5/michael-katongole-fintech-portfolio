@@ -2496,7 +2496,7 @@ main{
   border-color:rgba(194,164,246,.3)!important;
 }
 @media(max-width:600px){#site-preview-notice{width:calc(100% - 24px)!important;margin:18px auto 32px!important;padding:16px!important}}
-</style><link rel="stylesheet" href="tv-channels.css?v=8b391d1e7ab3b12a"/><link rel="stylesheet" href="sports-emoji.css?v=c4cda5834d23f161"/><link rel="stylesheet" href="michael-tv.css?v=eb2bc96a56854913"/><link rel="stylesheet" href="tv-bezel.css?v=6c468dba87c369d2"/><link rel="stylesheet" href="home-scroll-cue.css?v=e8c89c98b433def1"/><style id="mk-featured-skills">
+</style><link rel="stylesheet" href="tv-channels.css?v=8b391d1e7ab3b12a"/><link rel="stylesheet" href="sports-emoji.css?v=c4cda5834d23f161"/><link rel="stylesheet" href="michael-tv.css?v=e32cd28ed1783ed2"/><link rel="stylesheet" href="tv-bezel.css?v=6c468dba87c369d2"/><link rel="stylesheet" href="home-scroll-cue.css?v=e8c89c98b433def1"/><style id="mk-featured-skills">
 /* Highlight the eight user-selected strengths without removing any skills. */
 #skills .skill.skill-featured{
   position:relative!important;
@@ -5071,7 +5071,62 @@ requestAnimationFrame(()=>{
  },{rootMargin:'0px 0px -7% 0px',threshold:.06});
  items.forEach(item=>observer.observe(item));
 })();
-</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script><script src="michael-tv.js?v=8862fcb291c63284" defer></script><script src="globe.js?v=sony-signal-6" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
+</script><script src="tv-channels.js?v=d4943bf3932b1737" defer></script><script src="tv-bezel.js?v=ced47f83342aef69" defer></script><script src="tv-remote-cursor.min.js?v=e79345b945ac909b" defer></script><script src="home-scroll-cue.js?v=602e6ba3c863bc92" defer></script>
+<template id="mtv-choice-template">
+  <div class="mtv-choice-shell">
+    <div class="mtv-choice-inner">
+      <header class="mtv-choice-masthead">
+        <span class="mtv-choice-wordmark">MICHAEL TV</span>
+        <span class="mtv-choice-network">THE FINTECH NETWORK</span>
+      </header>
+      <h2 id="mtv-choice-title">Choose Your Experience</h2>
+      <p class="mtv-choice-subtitle">Discover the story. Explore the work.</p>
+      <div class="mtv-choice-buttons">
+        <button type="button" class="mtv-choice-btn" data-choice="cinema" aria-labelledby="mtv-premiere-cta mtv-premiere-title" aria-describedby="mtv-premiere-description">
+          <span class="mtv-choice-card">
+            <span class="mtv-choice-art">
+              <img src="assets/michael-tv/premiere-boston-480.webp"
+                srcset="assets/michael-tv/premiere-boston-480.webp 480w, assets/michael-tv/premiere-boston-960.webp 960w"
+                sizes="(max-width: 520px) calc(100vw - 36px), (max-width: 639px) 480px, (max-width: 1060px) 46vw, 490px"
+                width="960" height="540" alt="" decoding="async">
+            </span>
+            <span class="mtv-choice-content">
+              <span class="mtv-choice-kicker">MICHAEL TV ORIGINAL</span>
+              <strong id="mtv-premiere-title">The Premiere</strong>
+              <span class="mtv-choice-meta" aria-label="2026, HD, Original"><span>2026</span><span>HD</span><span>Original</span></span>
+              <span class="mtv-choice-genres">Documentary &middot; Biography &middot; Technology</span>
+              <span class="mtv-choice-description" id="mtv-premiere-description">An immersive cinematic introduction to my journey through finance, engineering, innovation, and the experiences that shaped me.</span>
+              <span class="mtv-choice-cta" id="mtv-premiere-cta"><span aria-hidden="true">&#9654;</span> Play Introduction</span>
+              <span class="mtv-choice-caption">Opening Credits &middot; Full Experience</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="mtv-choice-btn" data-choice="instant" aria-labelledby="mtv-story-cta mtv-story-title" aria-describedby="mtv-story-description">
+          <span class="mtv-choice-card">
+            <span class="mtv-choice-art">
+              <img src="assets/michael-tv/behind-the-story-workstation-480.webp"
+                srcset="assets/michael-tv/behind-the-story-workstation-480.webp 480w, assets/michael-tv/behind-the-story-workstation-960.webp 960w"
+                sizes="(max-width: 520px) calc(100vw - 36px), (max-width: 639px) 480px, (max-width: 1060px) 46vw, 490px"
+                width="960" height="540" alt="" decoding="async">
+            </span>
+            <span class="mtv-choice-content">
+              <span class="mtv-choice-kicker">MICHAEL TV COLLECTION</span>
+              <strong id="mtv-story-title">Behind the Story</strong>
+              <span class="mtv-choice-meta" aria-label="2026, Interactive"><span>2026</span><span>Interactive</span></span>
+              <span class="mtv-choice-genres">Finance &middot; Engineering &middot; AI</span>
+              <span class="mtv-choice-description" id="mtv-story-description">Explore my professional experience, technical projects, research, education, and interests through an interactive portfolio.</span>
+              <span class="mtv-choice-cta" id="mtv-story-cta"><span aria-hidden="true">&#9654;</span> Explore Portfolio</span>
+              <span class="mtv-choice-caption">Instant Access &middot; Skip Introduction</span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <label class="mtv-choice-remember"><input type="checkbox" id="mtv-m-remember">Remember my choice</label>
+      <p class="mtv-choice-foot">Two Ways to Explore. One Story.</p>
+    </div>
+  </div>
+</template>
+<script src="michael-tv.js?v=c64a01641e6ab77c" defer></script><script src="globe.js?v=sony-signal-6" defer></script><script src="polish.js?v=4c9bb07d5c1864af" defer></script><script src="hover-personalities.js?v=645179f013ec60cb" defer></script><script src="mindset-photo-rotation.js?v=a5d1c11707dfb276" defer></script><script src="connect-chatbot.js" defer></script><script src="sports-emoji.js?v=d0b2caff31853329" defer></script><script src="unified-gallery.js?v=9980311bc1453312" defer></script><!-- mobile-clarity-v1: compact phone layout; desktop unchanged -->
 <style id="mobile-clarity-v1">
 @media (max-width: 640px) {
   html, body { max-width: 100%; overflow-x: clip; }
@@ -5185,7 +5240,7 @@ requestAnimationFrame(()=>{
  });
 })();
 </script>
-<script src="desktop-theatre.js?v=477e889e460046b4" defer></script><script src="mobile-classic.js?v=dbcd1e198aff29ea" defer></script><style id="mk-home-welcome-audio-styles">
+<script src="desktop-theatre.js?v=477e889e460046b4" defer></script><script src="mobile-classic.js?v=fbdd2779f97ea42d" defer></script><style id="mk-home-welcome-audio-styles">
 #home .mk-home-welcome {
  box-sizing:border-box;position:relative;z-index:5;
  width:min(100%,410px);margin:16px 0 8px;padding:14px 16px;

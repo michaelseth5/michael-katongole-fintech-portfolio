@@ -70,43 +70,21 @@
 
   // Preserve mobile's graphic-only PRESS PLAY screen; show it only after Cinema is selected.
   intro.style.display='none';
-  const choice=document.createElement('div');
+  const choice=document.createElement('dialog');
   choice.id='mtv-mobile-choice';
-  choice.setAttribute('role','dialog');
-  choice.setAttribute('aria-modal','true');
-  choice.setAttribute('aria-labelledby','mtv-mobile-choice-title');
-  const style=document.createElement('style');
-  style.textContent=`
-  #mtv-mobile-choice{position:fixed;inset:0;z-index:2147483646;overflow-y:auto;min-height:100dvh;background:radial-gradient(ellipse at 52% 32%,rgba(105,67,155,.22),transparent 65%),#0d0b14;color:#faf7ff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,sans-serif}
-  #mtv-mobile-choice *{box-sizing:border-box}
-  #mtv-mobile-choice .mtv-m-inner{min-height:100dvh;padding:calc(36px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:520px;margin:auto}
-  #mtv-mobile-choice .mtv-m-eyebrow{font-size:10px;letter-spacing:.22em;opacity:.65;font-weight:500}
-  #mtv-mobile-choice h2{font:600 clamp(32px,8vw,45px)/1.12 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;margin:19px 0 9px;text-wrap:balance}
-  #mtv-mobile-choice .mtv-m-subtitle{font-size:15px;color:#d2c8dd;margin:0 0 30px}
-  #mtv-mobile-choice .mtv-m-cards{display:grid;gap:14px;width:100%}
-  #mtv-mobile-choice .mtv-m-card{display:grid;justify-items:start;gap:15px;text-align:left;width:100%;min-height:150px;padding:23px;border-radius:28px;border:1px solid rgba(237,220,255,.27);background:rgba(210,176,255,.075);color:#fff;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px rgba(255,255,255,.1),0 18px 38px #0004;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s cubic-bezier(.22,1,.36,1);cursor:pointer}
-  #mtv-mobile-choice .mtv-m-card strong{font-size:20px;font-weight:600;letter-spacing:-.03em}
-  #mtv-mobile-choice .mtv-m-card span{font-size:14px;color:#ddd2e7;line-height:1.45}
-  #mtv-mobile-choice .mtv-m-card em{font-style:normal;font-size:14px;font-weight:600;border:1px solid #ffffff45;border-radius:999px;padding:9px 17px}
-  #mtv-mobile-choice .mtv-m-card:focus-visible{outline:2px solid #d7b9ff;outline-offset:4px}
-  #mtv-mobile-choice .mtv-m-card:active{transform:scale(.98)}
-  #mtv-mobile-choice .mtv-m-remember{display:flex;align-items:center;gap:9px;margin-top:27px;color:#e8dff1;font-size:14px}
-  #mtv-mobile-choice .mtv-m-remember input{accent-color:#b99af2;width:18px;height:18px}
-  #mtv-mobile-choice .mtv-m-footer{color:#d3c6df;font-size:14px;margin:20px 0 0}
-  #mtv-mobile-choice.is-leaving{opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
-  @media(prefers-reduced-motion:reduce){#mtv-mobile-choice .mtv-m-card{transition:none!important;transform:none!important}#mtv-mobile-choice.is-leaving{transition:opacity .17s ease}}
-  @media(prefers-reduced-transparency:reduce){#mtv-mobile-choice .mtv-m-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#262034!important;border-color:#81718c!important}}
-  `;
-  document.head.append(style);
-  choice.innerHTML=`<div class="mtv-m-inner"><div class="mtv-m-eyebrow">M I C H A E L&nbsp; T V&nbsp; P R E S E N T S</div><h2 id="mtv-mobile-choice-title">Welcome to Michael TV (The Fin-Tech Network)</h2><p class="mtv-m-subtitle">Choose your experience.</p><div class="mtv-m-cards"><button type="button" class="mtv-m-card" data-choice="cinema"><strong>Cinema Michael TV (The Fin-Tech Network)</strong><span>Full cinematic intro, credits, and the original experience.</span><em>Full Experience</em></button><button type="button" class="mtv-m-card" data-choice="instant"><strong>Instant Michael TV (The Fin-Tech Network)</strong><span>Skip the introduction and explore right away.</span><em>Enter Portfolio</em></button></div><label class="mtv-m-remember"><input type="checkbox" id="mtv-m-remember">Remember my choice</label><p class="mtv-m-footer">Your choice. Your experience.</p></div>`;
+  choice.addEventListener('cancel',event=>event.preventDefault());
+  choice.setAttribute('aria-labelledby','mtv-choice-title');
+  choice.append(document.getElementById('mtv-choice-template').content.cloneNode(true));
   const REMEMBER='michael-tv-remember-choice-v1';
   const showMobileIntro=()=>{intro.style.display='';$('.mk-mobile-play',intro)?.focus({preventScroll:true});};
   const selectMobile=mode=>{
+    if(choice.classList.contains('is-leaving'))return;
     const check=$('#mtv-m-remember',choice);
     try{if(check.checked)localStorage.setItem(REMEMBER,mode);else localStorage.removeItem(REMEMBER)}catch{}
     if(typeof navigator.vibrate==='function')navigator.vibrate(10);
     choice.classList.add('is-leaving');
     setTimeout(()=>{
+      choice.close();
       choice.remove();
       if(mode==='cinema')showMobileIntro();
       else {intro.style.display='none';try{sessionStorage.setItem(KEY,'1')}catch{}}
@@ -122,7 +100,13 @@
   reopen.href='#choose-experience';reopen.textContent='Choose experience';
   reopen.style.cssText='display:inline-block;margin:16px;color:#7651a6;font-weight:600;font-size:13px';
   (document.querySelector('.mk-footer')||document.querySelector('footer'))?.append(reopen);
-  const openChoice=()=>{intro.style.display='none';choice.classList.remove('is-leaving');document.body.append(choice);choice.querySelector('[data-choice]')?.focus({preventScroll:true})};
+  const openChoice=()=>{
+    intro.style.display='none';
+    choice.classList.remove('is-leaving');
+    document.body.append(choice);
+    choice.showModal();
+    choice.querySelector('[data-choice]')?.focus({preventScroll:true});
+  };
   reopen.addEventListener('click',e=>{e.preventDefault();openChoice()});
   let stored=null;try{stored=localStorage.getItem(REMEMBER)}catch{}
   if(stored==='cinema')showMobileIntro();

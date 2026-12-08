@@ -2,6 +2,25 @@
 /* Michael TV first-visit introduction. Real page HTML is never removed.
    No video or sound autoplay occurs before a user presses Play. */
 (() => {
+ const cardMotion=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+ const cardSelector='.mtv-choice-btn';
+ document.addEventListener('pointermove', event => {
+   if(!cardMotion.matches || event.pointerType==='touch')return;
+   const card=event.target.closest(cardSelector);
+   if(!card)return;
+   const rect=card.getBoundingClientRect();
+   const x=(event.clientX-rect.left)/rect.width;
+   const y=(event.clientY-rect.top)/rect.height;
+   card.style.setProperty('--shine-x', (x*100).toFixed(1)+'%');
+   card.style.setProperty('--shine-y', (y*100).toFixed(1)+'%');
+   card.style.setProperty('--tilt-x', ((.5-y)*8).toFixed(2)+'deg');
+   card.style.setProperty('--tilt-y', ((x-.5)*8).toFixed(2)+'deg');
+ }, {passive:true});
+ document.addEventListener('pointerout', event => {
+   const card=event.target.closest(cardSelector);
+   if(!card || card.contains(event.relatedTarget))return;
+   for(const property of ['--shine-x','--shine-y','--tilt-x','--tilt-y'])card.style.removeProperty(property);
+ });
  if(document.documentElement.classList.contains('mobile-classic'))return;
  const KEY='michael-tv-intro-seen-v1';
  const VID='OT9HsNszYCI';
@@ -22,55 +41,15 @@
  ];
 
 
- // Calm, image-free tvOS-style first-screen selector. No remote assets loaded here.
  const mobile=matchMedia('(max-width:767px)');
- const pickerStyle=document.createElement('style');
- pickerStyle.id='mtv-choice-styles';
- pickerStyle.textContent=`
- #mtv-choice{position:fixed;inset:0;box-sizing:border-box;border:0;padding:0;max-width:none;max-height:none;width:100%;height:100dvh;background:radial-gradient(ellipse 65% 55% at 80% 18%,rgba(201,143,107,.16),transparent 74%),linear-gradient(145deg,#FAF5EC,#F1E8D8);color:#2B2230;overflow:auto;overscroll-behavior:contain;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,sans-serif}
- #mtv-choice::backdrop{background:#FAF5EC}
- #mtv-choice *{box-sizing:border-box}
- .mtv-choice-shell{min-height:100%;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
- .mtv-choice-inner{width:min(100%,1000px);text-align:center;padding:clamp(18px,4vw,60px) 0}
- .mtv-choice-kicker{font-size:clamp(10px,1vw,12px);font-weight:500;letter-spacing:.28em;opacity:1;color:#7A4E6D}
- .mtv-choice-inner h2{margin:22px auto 10px;max-width:820px;font-size:clamp(36px,5.2vw,66px);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;color:#653D58}
- .mtv-choice-subtitle{font-size:clamp(15px,1.5vw,18px);margin:0 0 clamp(35px,5vw,65px);font-weight:400;color:#5E5262}
- .mtv-choice-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,26px);perspective:1200px}
- .mtv-choice-btn{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;overflow:hidden;min-width:0;min-height:260px;width:100%;padding:clamp(26px,3vw,40px);border:1px solid #E3D6C0;border-radius:28px;background:linear-gradient(145deg,#FFFFFF,#F1E8D8);color:#2B2230;text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px rgba(255,255,255,.11),0 18px 38px rgba(122,78,109,.10),0 6px 16px rgba(122,78,109,.06);transform:perspective(1100px) translateY(0) scale(1) rotateX(0deg) rotateY(0deg);transition:transform .43s cubic-bezier(.22,1,.36,1),box-shadow .43s cubic-bezier(.22,1,.36,1),opacity .35s cubic-bezier(.22,1,.36,1),background .35s cubic-bezier(.22,1,.36,1)}
- .mtv-choice-btn::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(370px circle at var(--mx,50%) var(--my,0%),rgba(201,143,107,.12),transparent 66%);opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
- .mtv-choice-btn:hover::before,.mtv-choice-btn:focus-visible::before{opacity:1}
- .mtv-choice-buttons:has(.mtv-choice-btn:hover) .mtv-choice-btn:not(:hover),.mtv-choice-buttons:has(.mtv-choice-btn:focus-visible) .mtv-choice-btn:not(:focus-visible){opacity:1}
- .mtv-choice-btn:hover,.mtv-choice-btn:focus-visible{transform:perspective(1100px) translateY(-6px) scale(1.04) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:inset 0 1px rgba(255,255,255,.22),0 22px 48px rgba(122,78,109,.16),0 8px 20px rgba(122,78,109,.10);background:linear-gradient(145deg,#FFFFFF,#EBD3BE)}
- .mtv-choice-btn:active{transform:scale(.98)!important}
- .mtv-choice-btn:focus-visible{outline:2px solid #7A4E6D;outline-offset:5px}
- .mtv-choice-copy{display:grid;gap:14px;align-content:start}
- .mtv-choice-copy strong{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.2}
- .mtv-choice-copy small{font-size:clamp(14px,1.25vw,16px);font-weight:400;line-height:1.55;color:#5E5262}
- .mtv-choice-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 19px;border-radius:999px;border:1px solid #7A4E6D;color:#FAF5EC;background:#7A4E6D;font-weight:600;font-size:14px}
- .mtv-choice-bottom{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:clamp(32px,4vw,53px);font-size:14px;color:#5E5262}
- .mtv-choice-remember{display:inline-flex;align-items:center;gap:9px;cursor:pointer}
- .mtv-choice-remember input{accent-color:#7A4E6D;width:17px;height:17px}
- .mtv-choice-foot{margin:25px 0 0;font-size:14px;color:#5E5262}
- #mtv-choice.mtv-choice-leaving .mtv-choice-inner{opacity:0;transform:scale(1.012);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .45s cubic-bezier(.22,1,.36,1)}
- #mtv-choice.mtv-choice-leaving .mtv-choice-btn.is-chosen{transform:scale(1.045)}
- @media(max-width:767px){.mtv-choice-inner{max-width:480px;padding:20px 0}.mtv-choice-buttons{grid-template-columns:1fr;gap:15px}.mtv-choice-btn{min-height:154px;padding:24px;gap:18px}.mtv-choice-inner h2{font-size:clamp(33px,8vw,47px)}.mtv-choice-subtitle{margin-bottom:29px}.mtv-choice-btn:hover,.mtv-choice-btn:focus-visible{transform:none}.mtv-choice-bottom{margin-top:27px}.mtv-choice-foot{margin-top:18px}}
- @media(prefers-reduced-motion:reduce){.mtv-choice-btn,.mtv-choice-btn::before{transition:opacity .2s ease!important;transform:none!important}.mtv-choice-btn:hover,.mtv-choice-btn:focus-visible,.mtv-choice-btn:active{transform:none!important}.mtv-choice-leaving .mtv-choice-inner{transition:opacity .2s ease!important;transform:none!important}}
- @media(prefers-reduced-transparency:reduce){#mtv-choice .mtv-choice-btn{background:#F1E8D8!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:#E3D6C0!important}#mtv-choice .mtv-choice-btn::before{display:none}}
- `;
- document.head.appendChild(pickerStyle);
  const choice=document.createElement('dialog');
  choice.id='mtv-choice';
  choice.setAttribute('aria-labelledby','mtv-choice-title');
- choice.innerHTML=`<div class="mtv-choice-shell"><div class="mtv-choice-inner">
- <div class="mtv-choice-kicker">M I C H A E L&nbsp;&nbsp; T V&nbsp;&nbsp; P R E S E N T S</div>
- <h2 id="mtv-choice-title">Welcome to Michael TV (The Fin-Tech Network)</h2>
- <p class="mtv-choice-subtitle">Choose your experience.</p>
- <div class="mtv-choice-buttons">
- <button type="button" class="mtv-choice-btn" data-mtv-choice="cinema" aria-label="Cinema Michael TV (The Fin-Tech Network). Full cinematic intro, credits, and the original experience. Full Experience"><span class="mtv-choice-copy"><strong>Cinema Michael TV (The Fin-Tech Network)</strong><small>Full cinematic intro, credits, and the original experience.</small></span><span class="mtv-choice-cta">Full Experience</span></button>
- <button type="button" class="mtv-choice-btn" data-mtv-choice="instant" aria-label="Instant Michael TV (The Fin-Tech Network). Skip the introduction and explore right away. Enter Portfolio"><span class="mtv-choice-copy"><strong>Instant Michael TV (The Fin-Tech Network)</strong><small>Skip the introduction and explore right away.</small></span><span class="mtv-choice-cta">Enter Portfolio</span></button>
- </div>
- <p class="mtv-choice-foot">Your choice. Your experience.</p>
- </div></div>`;
+ choice.append(document.getElementById('mtv-choice-template').content.cloneNode(true));
+ choice.querySelector('.mtv-choice-remember').remove();
+ choice.querySelectorAll('[data-choice]').forEach(card=>{
+   card.dataset.mtvChoice=card.dataset.choice;
+ });
  document.body.appendChild(choice);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let previouslySeen=false;
@@ -478,26 +457,6 @@
    cards[(index+step+cards.length)%cards.length].focus();
  };
  choice.addEventListener('keydown',moveFocus);
- const tiltAllowed=matchMedia('(hover:hover) and (pointer:fine)');
- let tiltFrame=0;
- cards.forEach(card=>{
-   card.addEventListener('pointermove',event=>{
-     if(!tiltAllowed.matches||reduced.matches)return;
-     const rect=card.getBoundingClientRect();
-     const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
-     cancelAnimationFrame(tiltFrame);
-     tiltFrame=requestAnimationFrame(()=>{
-       card.style.setProperty('--mx',(x*100)+'%');
-       card.style.setProperty('--my',(y*100)+'%');
-       card.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg');
-       card.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg');
-     });
-   },{passive:true});
-   card.addEventListener('pointerleave',()=>{
-     card.style.setProperty('--rx','0deg');
-     card.style.setProperty('--ry','0deg');
-   });
- });
  const completeInstant=()=>{
    markSeen();
    try{sessionStorage.setItem('michael-tv-spotlight-shown-v2','1')}catch{}
@@ -507,11 +466,10 @@
    document.querySelector('#apple-navlinks a[href="#home"]')?.focus?.({preventScroll:true});
  };
  const choose=selected=>{
+   if(choice.classList.contains('mtv-choice-leaving'))return;
    choice.classList.add('mtv-choice-leaving');
-   cards.find(card=>card.dataset.mtvChoice===selected)?.classList.add('is-chosen');
    const proceed=()=>{
      if(choice.open)choice.close();
-     cards.forEach(card=>card.classList.remove('is-chosen'));
      if(selected==='cinema')openIntro(false);
      else completeInstant();
    };
