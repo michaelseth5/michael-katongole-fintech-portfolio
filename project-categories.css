@@ -10,6 +10,14 @@
   margin-inline: auto;
 }
 
+#finance-presentations > [aria-label="Finance and business administration projects introduction"] {
+  text-align: center;
+}
+
+#finance-presentations > [aria-label="Finance and business administration projects introduction"] > p {
+  margin-inline: auto;
+}
+
 @media (max-width: 500px) {
   #project-details .mk-project-tabs button[role="tab"] {
     flex: 1 1 auto;
