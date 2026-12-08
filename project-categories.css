@@ -14,9 +14,6 @@
   text-align: center;
 }
 
-#finance-presentations > [aria-label="Finance and business administration projects introduction"] > p {
-  margin-inline: auto;
-}
 
 @media (width > 800px) {
   #project-details #business-communication .bcom-project-grid {
