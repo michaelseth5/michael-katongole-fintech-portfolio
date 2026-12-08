@@ -19,6 +19,8 @@
     reading:'listening-reading','listening-reading':'listening-reading',
     hobbies:'hobbies',contact:'contact'
   };
+  const resolvePage = id => Object.hasOwn(paths,id) ? paths[id] :
+    document.getElementById(id)?.closest('[data-project-panel]') ? 'project-details' : null;
   const ids=['home','experience','project-details','skills','networking',
     'listening-reading','hobbies','contact'];
   const pages=new Map(ids.map(id=>[id,document.getElementById(id)]).filter(([,el])=>el));
@@ -69,7 +71,7 @@
     requestAnimationFrame(()=>root.classList.remove('mk-mobile-route-switching'));
   }
   function navigate(id,{writeHistory=true,focus=false}={}){
-    const next=Object.hasOwn(paths,id)?paths[id]:'home';
+    const next=resolvePage(id)||'home';
     if(!pages.has(next))return;
     if(next===active){closeMenu();return;}
     if(active)document.body.classList.remove('mk-mobile-initial-return');
@@ -127,8 +129,8 @@
 
   // Ignore old deep scroll offsets from the long-page implementation on a fresh open.
   const initialKey=hashKey(window.__mkReturnHash || location.hash);
-  const initialPage=Object.hasOwn(paths,initialKey)?paths[initialKey]:'home';
-  if(!Object.hasOwn(paths,initialKey))history.replaceState({mobilePage:'home'},'','#home');
+  const initialPage=resolvePage(initialKey);
+  if(!initialPage)history.replaceState({mobilePage:'home'},'','#home');
   if(window.__mkWritingReturn)document.body.classList.add('mk-mobile-initial-return');
   navigate(initialPage,{writeHistory:false});
   root.classList.add('mk-mobile-ready');
