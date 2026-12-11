@@ -75,8 +75,6 @@
   #mtv-mobile-choice .mtv-m-subtitle{font-size:15px;color:#d2c8dd;margin:0 0 30px}
   #mtv-mobile-choice .mtv-m-cards{display:grid;gap:14px;width:100%}
   #mtv-mobile-choice .mtv-m-card{display:grid;justify-items:start;gap:15px;text-align:left;width:100%;min-height:150px;padding:23px;border-radius:28px;border:1px solid rgba(237,220,255,.27);background:rgba(210,176,255,.075);color:#fff;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px rgba(255,255,255,.1),0 18px 38px #0004;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s cubic-bezier(.22,1,.36,1);cursor:pointer}
-  #mtv-mobile-choice .mtv-m-card[data-choice="cinema"]{background-image:linear-gradient(180deg,rgba(13,10,20,.63),rgba(13,10,20,.78)),url('assets/experience-cinema.webp')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
-#mtv-mobile-choice .mtv-m-card[data-choice="instant"]{background-image:linear-gradient(180deg,rgba(13,10,20,.63),rgba(13,10,20,.78)),url('assets/experience-nyc.webp')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
   #mtv-mobile-choice .mtv-m-card strong{font-size:20px;font-weight:600;letter-spacing:-.03em}
   #mtv-mobile-choice .mtv-m-card span{font-size:14px;color:#ddd2e7;line-height:1.45}
   #mtv-mobile-choice .mtv-m-card em{font-style:normal;font-size:14px;font-weight:600;border:1px solid #ffffff45;border-radius:999px;padding:9px 17px}
