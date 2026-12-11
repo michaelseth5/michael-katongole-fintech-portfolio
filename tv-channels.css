@@ -6,7 +6,7 @@ body.tv-mode #apple-navlinks{background:rgba(233,225,249,.93)!important}
 body.tv-mode #apple-navlinks a.active{color:#190f2f!important}
 body.tv-mode #apple-nav-indicator{background:#fff!important}
 body.tv-mode #main-content.tv-stage{
- position:fixed!important;inset:88px 20px 16px!important;z-index:1;
+ position:fixed!important;inset:clamp(48px,12dvh,88px) clamp(8px,1.5vw,20px) clamp(8px,2dvh,16px)!important;z-index:1;
  display:block!important;width:auto!important;height:auto!important;max-width:none!important;
  margin:0 auto!important;padding:0!important;min-height:0!important;overflow:hidden!important;
  border-radius:36px!important;border:1px solid rgba(209,180,255,.24)!important;
@@ -34,11 +34,11 @@ body.tv-mode #main-content.tv-stage .tv-page > section:not(#home):not(#portfolio
 body.tv-mode #main-content.tv-stage .tv-page > section > .container{width:min(1200px,100%)!important;margin-inline:auto!important}
 body.tv-mode #main-content.tv-stage .tv-page > #portfolio-intro-grid{width:100%!important;min-height:auto!important;margin:0!important}
 body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero{
- width:100%!important;height:100%!important;min-height:610px!important;max-height:none!important;
+ width:100%!important;height:auto!important;min-height:100%!important;max-height:none!important;
  margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 body.tv-mode #main-content.tv-stage .tv-page-home{scrollbar-width:thin}
-body.tv-mode #main-content.tv-stage .tv-page-home > #home{min-height:min(690px,100%)!important}
+body.tv-mode #main-content.tv-stage .tv-page-home > #home{min-height:100%!important}
 body.tv-mode #main-content.tv-stage #site-preview-notice{margin-top:32px!important;margin-bottom:35px!important}
 body.tv-mode #main-content.tv-stage .tv-static{
  position:absolute!important;inset:0!important;display:block!important;z-index:60!important;
@@ -61,20 +61,12 @@ body.tv-mode #main-content.tv-stage .tv-page.is-active .section{scroll-margin-to
 body.tv-mode .tv-page .back{scroll-margin-top:0}
 body.tv-mode .tv-page > footer,body.tv-mode .tv-page > .mk-footer-quotes{width:100%;position:relative}
 body.tv-mode .tv-page #contact + footer{margin-top:0}
-body.tv-mode #main-content.tv-stage .tv-page-tv-exit{animation:tv-page-out .175s ease both!important}
-body.tv-mode #main-content.tv-stage .tv-page-tv-enter{animation:tv-page-in .175s ease both!important}
-@keyframes tv-page-out{0%{opacity:1}100%{opacity:0}}
-@keyframes tv-page-in{0%{opacity:0}100%{opacity:1}}
-body.tv-mode #main-content.tv-stage .tv-page.is-active.tv-mobile-enter-forward{animation:tv-mobile-in-forward .23s cubic-bezier(.2,.8,.2,1) both!important}
-body.tv-mode #main-content.tv-stage .tv-page.is-active.tv-mobile-enter-back{animation:tv-mobile-in-back .23s cubic-bezier(.2,.8,.2,1) both!important}
-@keyframes tv-mobile-in-forward{from{opacity:.2;transform:translateX(32px)}to{opacity:1;transform:translateX(0)}}
-@keyframes tv-mobile-in-back{from{opacity:.2;transform:translateX(-32px)}to{opacity:1;transform:translateX(0)}}
-@media(max-width:819px){
+@media(max-width:767px){
  body.tv-mode #main-content.tv-stage{inset:82px 10px 10px!important;border-radius:27px!important}
  body.tv-mode .apple-topbar{padding:0 8px!important;top:12px!important}
  body.tv-mode #main-content.tv-stage .tv-channel-number{right:18px;top:14px;font-size:11px}
  body.tv-mode #main-content.tv-stage .tv-page > section.section{padding:45px 14px!important}
- body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero{height:840px!important;min-height:840px!important}
+ body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero{height:auto!important;min-height:100%!important}
  body.tv-mode #main-content.tv-stage .tv-page-home{overflow-y:auto!important}
 }
 @media(prefers-reduced-motion:reduce){
@@ -88,11 +80,6 @@ body.tv-mode #main-content.tv-stage .tv-fade-shutter{
  position:absolute;inset:0;z-index:59;background:#0e0b1c;
  opacity:0;pointer-events:none;
 }
-/* Home uses the underlying 3D globe at 128% card height, clipped by TV bezel. */
-body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-globe.globe-wrap:not(:fullscreen){
- width:97%!important;height:128%!important;top:-13%!important;right:-14%!important;
- bottom:auto!important;left:auto!important;
-}
 body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-gradient{
  background:linear-gradient(90deg,#0e0b1c 18%,rgba(14,11,28,.78) 40%,rgba(14,11,28,.2) 60%,transparent 70%)!important;
 }
@@ -105,10 +92,8 @@ body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .demo-hero-identi
 body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .demo-hero-identity .hero-headshot{
  box-shadow:0 0 0 6px rgba(179,140,255,.1),0 0 48px rgba(130,78,243,.42),0 22px 58px rgba(0,0,0,.38)!important;
 }
-@media(max-width:819px){
- body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-globe.globe-wrap:not(:fullscreen){
-  width:165%!important;height:82%!important;top:auto!important;bottom:-26%!important;right:-44%!important;
- }
+@media(max-width:767px){
+
  body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .mk-unified-gradient{
   background:linear-gradient(180deg,#0e0b1c 18%,rgba(14,11,28,.92) 42%,rgba(14,11,28,.3) 67%,transparent 86%)!important;
  }
@@ -123,7 +108,7 @@ body.tv-mode #main-content.tv-stage #home.hero.mk-unified-hero .demo-hero-identi
 }
 
 /* Home TV: remove the empty light-colored strip below Featured Projects. */
-@media (min-width:820px) {
+@media (min-width:768px) {
   body.tv-mode #main-content.tv-stage .tv-page-home > #portfolio-intro-grid {
     padding-bottom:0!important;
     margin-bottom:0!important;

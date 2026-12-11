@@ -52,17 +52,63 @@
 @media(min-width:701px) and (max-width:900px){#listening-reading .lr-podcasts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){#listening-reading .lr-podcasts{grid-template-columns:1fr}}
 
-/* Three-book shelf, including the Good Will Hunting screenplay. */
+/* Centered, categorized book collection. */
 #listening-reading .lr-card--goodwill{--lr-accent:154,104,69}
-@media(min-width:1101px){
- #listening-reading .lr-books{grid-template-columns:repeat(3,minmax(0,1fr))}
- #listening-reading .lr-books .lr-card>a{gap:14px;padding:16px}
- #listening-reading .lr-books .lr-art{width:105px;min-width:105px}
- #listening-reading .lr-books .lr-description{line-height:1.5}
+#listening-reading .lr-books-heading{flex-direction:column;align-items:center;text-align:center;gap:12px}
+#listening-reading .lr-books-heading p{max-width:640px;margin:0 auto}
+#listening-reading .lr-book-category{margin:30px auto 0;width:100%;max-width:1100px}
+#listening-reading .lr-category-title{text-align:center;font-size:clamp(21px,2.2vw,29px);font-weight:700;letter-spacing:-.025em;color:#392945;margin:0 0 18px}
+#listening-reading .lr-books{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:center;align-items:stretch}
+#listening-reading .lr-books .lr-card>a{align-items:center;justify-content:center}
+#listening-reading .lr-books .lr-copy{align-self:center;align-items:center;text-align:center;flex:1}
+#listening-reading .lr-books .lr-card p.lr-description{text-align:center}
+#listening-reading .lr-books .lr-link{margin-top:0}
+@media(max-width:700px){#listening-reading .lr-books{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){#listening-reading .lr-books .lr-card>a{gap:12px;padding:13px}}
+
+/* Center the two finance/business podcasts on row two of the four-column desktop playlist. */
+@media(min-width:901px){
+ #listening-reading .lr-podcasts .lr-card--allin{grid-column:2}
+ #listening-reading .lr-podcasts .lr-card--wallstreet{grid-column:3}
 }
-@media(min-width:701px) and (max-width:1100px){
- #listening-reading .lr-books{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Literature: match the dedicated Projects card lift and brand-colored halo.
+   Existing cover frames remain unchanged; effects are hover-only. */
+#listening-reading .lr-card,
+#listening-reading :is(article,a,div):has(> a[href*="writings/"]),
+#listening-reading a[href*="writings/"]:is([class*="card"],[class*="tile"]){
+  --literature-light:145,92,210;
+  position:relative;
+  isolation:isolate;
+  transition:transform 260ms cubic-bezier(.2,.82,.25,1),box-shadow 260ms ease,border-color 260ms ease!important;
 }
-@media(max-width:700px){
- #listening-reading .lr-books{grid-template-columns:1fr}
+#listening-reading .lr-card{--literature-light:var(--lr-accent,145,92,210)}
+#listening-reading .lr-card--purpose{--literature-light:191,132,66}
+#listening-reading .lr-card--huberman{--literature-light:34,119,242}
+#listening-reading .lr-card--ceo{--literature-light:145,82,204}
+#listening-reading .lr-card--monk{--literature-light:52,145,196}
+#listening-reading .lr-card--rich{--literature-light:38,160,99}
+#listening-reading .lr-card--allin{--literature-light:225,82,54}
+#listening-reading .lr-card--wallstreet{--literature-light:31,142,125}
+#listening-reading .lr-card:has(a[href*="liars"],a[href*="liar-s"],a[href*="liar%27"]){--literature-light:208,61,70}
+#listening-reading .lr-card:has(a[href*="good-strategy"],a[href*="Good-Strategy"]){--literature-light:225,139,43}
+#listening-reading .lr-card:has(a[href*="financial-machine"],a[href*="Financial-Machine"]){--literature-light:37,136,174}
+#listening-reading :is(article,a,div):has(> a[href*="what-is-fintech"]),#listening-reading a[href*="what-is-fintech"]:is([class*="card"],[class*="tile"]){--literature-light:32,155,129}
+#listening-reading :is(article,a,div):has(> a[href*="seo-career-summit"]),#listening-reading a[href*="seo-career-summit"]:is([class*="card"],[class*="tile"]){--literature-light:225,133,44}
+#listening-reading :is(article,a,div):has(> a[href*="meeting-jamie-dimon"]),#listening-reading a[href*="meeting-jamie-dimon"]:is([class*="card"],[class*="tile"]){--literature-light:35,105,220}
+#listening-reading :is(article,a,div):has(> a[href*="the-future-of-ai"]),#listening-reading a[href*="the-future-of-ai"]:is([class*="card"],[class*="tile"]){--literature-light:155,76,226}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #listening-reading .lr-card:hover,
+ #listening-reading :is(article,div):has(> a[href*="writings/"]):not(:has(> a[href*="writings/"]:is([class*="card"],[class*="tile"]))):hover,
+ #listening-reading a[href*="writings/"]:is([class*="card"],[class*="tile"]):hover{
+  transform:translate3d(0,-13px,0) scale(1.035)!important;
+  border-color:rgba(var(--literature-light),.95)!important;
+  box-shadow:0 0 0 2px rgba(var(--literature-light),.6),0 0 24px 6px rgba(var(--literature-light),.52),0 0 65px 15px rgba(var(--literature-light),.36),0 24px 44px -12px rgba(19,15,41,.3)!important;
+  z-index:15!important;
+  filter:none!important;
+ }
+ #listening-reading .lr-card:hover img{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #listening-reading .lr-card,#listening-reading a[href*="writings/"],#listening-reading :is(article,div):has(> a[href*="writings/"]){transition:none!important;transform:none!important}
 }

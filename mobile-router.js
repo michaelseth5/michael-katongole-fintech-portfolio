@@ -8,6 +8,10 @@
   if(!main)return;
   if('scrollRestoration' in history)history.scrollRestoration='manual';
 
+  const hashKey = hash => {
+    try { return decodeURIComponent(hash.slice(1)).toLowerCase(); }
+    catch { return ''; }
+  };
   const paths={
     home:'home',projects:'project-details','project-details':'project-details',
     experience:'experience',achievements:'experience',milestone:'experience',
@@ -15,11 +19,13 @@
     reading:'listening-reading','listening-reading':'listening-reading',
     hobbies:'hobbies',contact:'contact'
   };
+  const resolvePage = id => Object.hasOwn(paths,id) ? paths[id] :
+    document.getElementById(id)?.closest('[data-project-panel]') ? 'project-details' : null;
   const ids=['home','experience','project-details','skills','networking',
     'listening-reading','hobbies','contact'];
   const pages=new Map(ids.map(id=>[id,document.getElementById(id)]).filter(([,el])=>el));
   if(!pages.has('home'))return;
-  const homeParts=['site-preview-notice','portfolio-intro-grid'];
+  const homeParts=['site-preview-notice','portfolio-intro-grid','projects'];
   const quote=document.querySelector('.mk-footer-quotes');
   const menu=document.querySelector('.mk-mobile-menu');
   const menuButton=document.querySelector('.mk-mobile-menu-button');
@@ -49,7 +55,7 @@
   // Milestones remain inside the Experience page, so they never create a second long route.
   const footerLinks=main.querySelectorAll('.mk-site-footer .mk-footer-nav a');
   const allMenuLinks=menu?[...menu.querySelectorAll('a[href^="#"]')]:[];
-  let active='home';
+  let active=null;
 
   function closeMenu(){
     if(!menu||!menuButton)return;
@@ -65,8 +71,10 @@
     requestAnimationFrame(()=>root.classList.remove('mk-mobile-route-switching'));
   }
   function navigate(id,{writeHistory=true,focus=false}={}){
-    const next=paths[id]||'home';
+    const next=resolvePage(id)||'home';
     if(!pages.has(next))return;
+    if(next===active){closeMenu();return;}
+    if(active)document.body.classList.remove('mk-mobile-initial-return');
     active=next;
     for(const [key,nodes] of owned){
       const show=key===next;
@@ -76,7 +84,7 @@
       });
     }
     for(const a of [...allMenuLinks,...footerLinks]){
-      const target=paths[decodeURIComponent(a.hash.slice(1))];
+      const target=paths[hashKey(a.hash)];
       if(target===next)a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     }
@@ -106,25 +114,25 @@
     if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
     const link=event.target.closest('a[href^="#"]');
     if(!link)return;
-    const hash=decodeURIComponent(link.hash.slice(1)).toLowerCase();
-    const target=document.getElementById(hash);
-    const owner=target?.closest('[data-mk-mobile-page]')?.dataset.mkMobilePage;
-    if(!Object.prototype.hasOwnProperty.call(paths,hash)&&!owner)return;
+    const hash=hashKey(link.hash);
+    if(!Object.prototype.hasOwnProperty.call(paths,hash))return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    navigate(paths[hash]?hash:owner,{focus:link!==brand});
-    if(target && target!==pages.get(paths[hash]||owner))requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+    navigate(hash,{focus:link!==brand});
   },true);
-  addEventListener('popstate',()=>{
-    const key=decodeURIComponent(location.hash.slice(1)).toLowerCase();
-    navigate(key,{writeHistory:false});
-  });
+  const syncLocation=()=>navigate(hashKey(location.hash),{writeHistory:false});
+  addEventListener('popstate',syncLocation);
+  addEventListener('hashchange',syncLocation);
   addEventListener('pageshow',event=>{
-    if(event.persisted)navigate(active,{writeHistory:false});
+    if(event.persisted)syncLocation();
   });
 
   // Ignore old deep scroll offsets from the long-page implementation on a fresh open.
-  history.replaceState({mobilePage:'home'},'','#home');
-  navigate('home',{writeHistory:false});
+  const initialKey=hashKey(window.__mkReturnHash || location.hash);
+  const initialPage=resolvePage(initialKey);
+  if(!initialPage)history.replaceState({mobilePage:'home'},'','#home');
+  if(window.__mkWritingReturn)document.body.classList.add('mk-mobile-initial-return');
+  navigate(initialPage,{writeHistory:false});
   root.classList.add('mk-mobile-ready');
+  window.__mkFinishReturn?.();
 })();

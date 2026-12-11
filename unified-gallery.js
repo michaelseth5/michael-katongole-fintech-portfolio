@@ -1,7 +1,7 @@
 'use strict';
 /* One album viewer for Hobbies and Networking. Existing captions and images are
    read from the authored DOM; no article text or links are changed. */
-const initializePortfolioGalleries = () => {
+(() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const roots = ['hobbies', 'networking'].map(id => document.getElementById(id)).filter(Boolean);
   if (!roots.length) return;
@@ -131,9 +131,6 @@ const initializePortfolioGalleries = () => {
     let hasDragged = false;
     let pending = null;
     function preloadAdjacent(index) {
-      const page=shell.closest('.tv-page');
-      const box=shell.getBoundingClientRect();
-      if((page&&!page.classList.contains('is-active')) || !box.width || box.bottom<=0 || box.top>=innerHeight)return;
       // Avoid prefetching images for categories that are not visible yet.
       const parentSlide = shell.closest('.hobby-slide,.network-event-slide');
       if (parentSlide && !parentSlide.classList.contains('ug-current')) return;
@@ -258,32 +255,24 @@ const initializePortfolioGalleries = () => {
     buttons.forEach(b => b.addEventListener('click', () => requestAnimationFrame(sync)));
     const mo = new MutationObserver(() => requestAnimationFrame(sync));
     buttons.forEach(b => mo.observe(b, {attributes:true, attributeFilter:['class','aria-selected']}));
-    window.addEventListener('resize', sync, {passive:true});
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(sync, 100);
+    }, {passive:true});
     root.classList.add('ug-root-ready');
     sync();
   }
-  const initialized=new WeakSet();
-  function activate(root){
-    if(initialized.has(root))return;
-    initialized.add(root);
-    root.querySelectorAll('.photo-carousel-shell').forEach(shell=>setupAlbum(shell,root));
-    if(root.id==='hobbies')setupChips(root,'.hobby-carousel-controls','.hobby-carousel-dots button','.hobby-carousel-track > article');
-    if(root.id==='networking'){
-      const controls=root.querySelector('.network-carousel-controls');
-      if(controls&&!controls.querySelector('.ug-event-number')){
-        const badge=document.createElement('span');badge.className='ug-event-number';badge.setAttribute('aria-label','Event number');controls.prepend(badge);
-      }
-      setupChips(root,'.network-carousel-controls','.network-carousel-tabs button','.network-carousel-track > article');
+  roots.forEach(root => root.querySelectorAll('.photo-carousel-shell').forEach(shell => setupAlbum(shell, root)));
+  const hobbies = document.getElementById('hobbies');
+  if (hobbies) setupChips(hobbies, '.hobby-carousel-controls', '.hobby-carousel-dots button', '.hobby-carousel-track > article');
+  const networking = document.getElementById('networking');
+  if (networking) {
+    const controls = networking.querySelector('.network-carousel-controls');
+    if (controls && !controls.querySelector('.ug-event-number')) {
+      const badge = document.createElement('span');badge.className = 'ug-event-number';badge.setAttribute('aria-label','Event number');
+      controls.prepend(badge);
     }
+    setupChips(networking, '.network-carousel-controls', '.network-carousel-tabs button', '.network-carousel-track > article');
   }
-  const activateCurrent=()=>roots.forEach(root=>{
-    const active=window.__portfolioChannelIsActive?window.__portfolioChannelIsActive(root.id):root.hasAttribute('data-mk-active');
-    if(active)activate(root);
-  });
-  document.addEventListener('portfolio:channel-change',activateCurrent);
-  document.addEventListener('portfolio:mobile-page-change',activateCurrent);
-  activateCurrent();
-
-};
-if(document.readyState==='complete')initializePortfolioGalleries();
-else document.addEventListener('DOMContentLoaded',initializePortfolioGalleries,{once:true});
+})();

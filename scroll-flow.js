@@ -16,7 +16,6 @@
     '.mk-site-footer'
   ].join(',');
   let io=null,scrollRoot=null,raf=0,activePage=null;
-  const ready=new WeakSet();
   let parallaxNodes=[];
   const supportsTimeline=CSS.supports?.('animation-timeline: view()')||false;
   function rootFor(page){return page?.classList.contains('tv-page')?page:null}
@@ -27,7 +26,7 @@
     const r=el.getBoundingClientRect();
     const top=scrollRoot?scrollRoot.getBoundingClientRect().top:0;
     const bottom=scrollRoot?scrollRoot.getBoundingClientRect().bottom:innerHeight;
-    return r.bottom>top && r.top<bottom;
+    return r.width>0 && r.height>0 && r.bottom>top && r.top<bottom;
   }
   function onScroll(){
     if(raf||reduce.matches)return;
@@ -63,7 +62,7 @@
   }
   function activate(page){
     clear();
-    if(!page || reduce.matches){host.classList.remove('flow-enabled');return}
+    if(!page || reduce.matches){activePage=null;host.classList.remove('flow-enabled');return}
     activePage=page;scrollRoot=rootFor(page);
     const elements=[...page.querySelectorAll(revealSelector)].filter(el=>
       !el.closest('[hidden],[aria-hidden="true"],dialog') &&
@@ -72,10 +71,9 @@
     );
     const groups=new Map();
     elements.forEach(el=>{
-      if(!ready.has(el)){
-        ready.add(el);
-        el.setAttribute('data-flow-reveal','');
-      }
+      // A previously tagged element can now be in view after a resize or a route reset.
+      if(visible(el))el.classList.add('is-visible');
+      if(!el.hasAttribute('data-flow-reveal'))el.setAttribute('data-flow-reveal','');
       const parent=el.parentElement;
       const index=groups.get(parent)||0;
       groups.set(parent,index+1);
@@ -87,16 +85,21 @@
     parallaxNodes=small.matches?[]:[...page.querySelectorAll('.dev-logo-frame img,.bc-tile img,.network-event-slide img')]
       .filter(el=>!el.closest('[data-flow-reveal]') || el.closest('[data-flow-reveal]')!==el);
     parallaxNodes.forEach(el=>el.setAttribute('data-flow-parallax',''));
-    io=new IntersectionObserver(entries=>{
+    if(!('IntersectionObserver' in window)){
+      elements.forEach(el=>el.classList.add('is-visible'));
+      host.classList.add('flow-enabled');return;
+    }
+    const observer=new IntersectionObserver(entries=>{
+      if(io!==observer)return;
       const hits=entries.filter(x=>x.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
       hits.forEach((entry,i)=>{
         const el=entry.target;
         el.style.setProperty('--flow-delay',Math.min(i,5)*80+'ms');
-        el.classList.add('is-visible','flow-animating');
-        el.addEventListener('transitionend',()=>el.classList.remove('flow-animating'),{once:true});
-        io.unobserve(el);
+        el.classList.add('is-visible','flow-animated');
+        observer.unobserve(el);
       });
     },{root:scrollRoot,threshold:.06,rootMargin:'0px 0px 70px 0px'});
+    io=observer;
     elements.forEach(el=>{
       if(el.classList.contains('is-visible'))return;
       io.observe(el);
@@ -105,19 +108,21 @@
     (scrollRoot||window).addEventListener('scroll',onScroll,{passive:true});
     onScroll();
   }
-  function settled(){
-    const page=currentPage();
-    requestAnimationFrame(()=>activate(page));
+  function activateCurrentPage(){
+    activate(currentPage());
   }
-  /* Start at navigation settle, not the intermediate channel-change moment. */
-  document.addEventListener('portfolio:channel-settled',settled);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',settled,{once:true});
-  else settled();
+  // The router changes the active panel before this event and before the next paint.
+  document.addEventListener('portfolio:channel-change',event=>{
+    if(typeof event.detail?.poweredOff!=='boolean')activateCurrentPage();
+  });
+  document.addEventListener('portfolio:mobile-page-change',activateCurrentPage);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',activateCurrentPage,{once:true});
+  else activateCurrentPage();
   reduce.addEventListener('change',()=>{
     if(reduce.matches){
       clear();host.classList.remove('flow-enabled');
       host.querySelectorAll('[data-flow-reveal]').forEach(el=>el.classList.add('is-visible'));
       host.querySelectorAll('[data-flow-exit]').forEach(el=>{el.style.removeProperty('opacity');el.style.removeProperty('transform')});
-    }else settled();
+    }else activateCurrentPage();
   });
 })();

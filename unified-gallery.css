@@ -302,24 +302,24 @@ body.tv-mode #networking .page-hero h1 .highlight{
  color:#9357b7!important;-webkit-text-fill-color:#9357b7!important;
 }
 body.tv-mode #networking .page-hero p,
-body.tv-mode #networking .network-carousel-eyebrow {
+body #networking .network-carousel-eyebrow {
  color:#443450!important;
 }
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-header .eyebrow,
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-header .eyebrow * {
+body #networking .network-event-slide.ug-current .seo-event-header .eyebrow,
+body #networking .network-event-slide.ug-current .seo-event-header .eyebrow * {
  color:#76518c!important;-webkit-text-fill-color:#76518c!important;
 }
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-header h2,
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-header h2 * {
+body #networking .network-event-slide.ug-current .seo-event-header h2,
+body #networking .network-event-slide.ug-current .seo-event-header h2 * {
  color:#24192f!important;-webkit-text-fill-color:#24192f!important;
  text-shadow:none!important;
 }
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-header p,
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-header p * {
+body #networking .network-event-slide.ug-current .seo-event-header p,
+body #networking .network-event-slide.ug-current .seo-event-header p * {
  color:#40344d!important;-webkit-text-fill-color:#40344d!important;
  opacity:1!important;
 }
-body.tv-mode #networking .network-event-slide.ug-current .seo-event-label {
+body #networking .network-event-slide.ug-current .seo-event-label {
  color:#563a71!important;-webkit-text-fill-color:#563a71!important;
  border-color:#a998bd!important;background:#f8f3fc!important;
 }
@@ -346,7 +346,7 @@ body.tv-mode #hobbies .hobby-slide.ug-current .photo-carousel-shell {
    Presentation-only; existing HTML text, albums, and controls are preserved. */
 body.tv-mode #main-content.tv-stage .tv-page > #networking,
 body.tv-mode #networking.tv-gallery-page,
-body.tv-mode #networking.ug-root-ready {
+body #networking.ug-root-ready {
   background:
     radial-gradient(ellipse at 82% 2%,rgba(231,187,255,.36),transparent 46%),
     linear-gradient(125deg,#fff9f1 0%,#fbf1ec 48%,#f8ebf8 100%)!important;
@@ -375,6 +375,11 @@ body.tv-mode #main-content.tv-stage #networking .page-hero .eyebrow {
   text-align:left!important;
   text-transform:uppercase!important;
 }
+html.mobile-classic body #networking .page-hero .eyebrow {
+  color:#99784f!important;
+  -webkit-text-fill-color:#99784f!important;
+}
+
 body.tv-mode #main-content.tv-stage #networking .page-hero h1,
 body.tv-mode #main-content.tv-stage #networking .page-hero .page-title,
 body.tv-mode #main-content.tv-stage #networking .page-hero h1 * {
@@ -397,11 +402,28 @@ body.tv-mode #main-content.tv-stage #networking .page-hero h1 * {
   background-clip:text!important;
   text-shadow:none!important;
 }
+html.mobile-classic body #networking .page-hero h1,
+html.mobile-classic body #networking .page-hero .page-title,
+html.mobile-classic body #networking .page-hero h1 * {
+  color:#b687e9!important;
+  -webkit-text-fill-color:transparent!important;
+  background-image:linear-gradient(95deg,#a879db 0%,#c698f8 49%,#e1b4ff 89%)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  text-shadow:none!important;
+}
+
 body.tv-mode #main-content.tv-stage #networking .page-hero h1 .highlight {
   color:#a46bd3!important;
   -webkit-text-fill-color:#a46bd3!important;
   background:none!important;
 }
+html.mobile-classic body #networking .page-hero h1 .highlight {
+  color:#a46bd3!important;
+  -webkit-text-fill-color:#a46bd3!important;
+  background:none!important;
+}
+
 body.tv-mode #main-content.tv-stage #networking .page-hero > p {
   align-self:flex-start!important;
   max-width:850px!important;
@@ -412,27 +434,55 @@ body.tv-mode #main-content.tv-stage #networking .page-hero > p {
   font-size:clamp(15px,1.12vw,18px)!important;
   line-height:1.55!important;
 }
+html.mobile-classic body #networking .page-hero > p {
+  color:#65566b!important;
+  -webkit-text-fill-color:#65566b!important;
+}
+
 body.tv-mode #networking .network-carousel-eyebrow {
   color:#99784f!important;
   -webkit-text-fill-color:#99784f!important;
   letter-spacing:.16em!important;
 }
+html.mobile-classic body #networking .network-carousel-eyebrow {
+  color:#99784f!important;
+  -webkit-text-fill-color:#99784f!important;
+}
+
 body.tv-mode #networking .ug-chip-rail button {
   border-color:rgba(159,110,206,.25)!important;
   background:rgba(255,255,255,.77)!important;
   color:#674780!important;
 }
+html.mobile-classic body #networking .ug-chip-rail button {
+  border-color:rgba(159,110,206,.25)!important;
+  background:rgba(255,255,255,.77)!important;
+  color:#674780!important;
+}
+
 body.tv-mode #networking .ug-chip-rail button.active,
 body.tv-mode #networking .ug-chip-rail button[aria-selected="true"] {
   border-color:#b784e5!important;
   background:#b784e5!important;
   color:#fff!important;
 }
+html.mobile-classic body #networking .ug-chip-rail button.active,
+html.mobile-classic body #networking .ug-chip-rail button[aria-selected="true"] {
+  border-color:#b784e5!important;
+  background:#b784e5!important;
+  color:#fff!important;
+}
+
 body.tv-mode #networking .network-event-slide.ug-current {
   background:rgba(255,255,255,.87)!important;
   border:1px solid rgba(182,135,220,.23)!important;
   box-shadow:0 20px 46px rgba(93,54,122,.11)!important;
 }
+html.mobile-classic body #networking .network-event-slide.ug-current {
+  background:rgba(255,255,255,.87)!important;
+  border:1px solid rgba(182,135,220,.23)!important;
+}
+
 @media(max-width:850px){
  body.tv-mode #main-content.tv-stage #networking .page-hero {
    padding:42px 4px 22px!important;

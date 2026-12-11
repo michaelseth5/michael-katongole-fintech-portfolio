@@ -1,13 +1,7 @@
 /* Financial globe / independent statistics rail — HTML + vanilla JS only. */
 .globe-wrap {
-  position: relative;
-  min-width: 0;
-  height: 570px;
   isolation: isolate;
 }
-.globe-wrap .globe-label,
-.globe-wrap .globe-badge,
-.globe-wrap .fx-demo-panel { display: none !important; }
 
 .gf-shell {
   display: block;
@@ -15,14 +9,6 @@
   height: 100%;
   min-width: 0;
 }
-/* Globe, stats rail and introduction are independent siblings in the homepage grid. */
-.hero.gf-hero-layout {
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.35fr) minmax(220px, .67fr);
-  gap: 16px;
-}
-.hero.gf-hero-layout > .fade,
-.hero.gf-hero-layout > .globe-wrap,
-.hero.gf-hero-layout > .gf-panel { min-width: 0; }
 .gf-stage {
   position: relative;
   height: 100%;
@@ -226,23 +212,9 @@
 .gf-panel .gf-unavailable { color: #bcb5ce; margin: 14px 0; }
 .gf-fallback { padding: 75px 12px; text-align: center; color: #b5b1c9; }
 
-/* At tablet widths, the intro gets its own row; globe and rail stay side by side. */
-@media (max-width: 1050px) {
-  .hero.gf-hero-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(215px, 245px);
-    gap: 14px;
-    overflow: visible;
-  }
-  .hero.gf-hero-layout > .fade { grid-column: 1 / -1; }
-  .hero.gf-hero-layout > .globe-wrap { height: 470px; order: 0; }
-  .hero.gf-hero-layout > .gf-panel { height: 470px; }
-}
-/* On phones the panel remains outside the globe and stacks underneath. */
+/* Compact globe controls. */
 @media (max-width: 650px) {
-  .hero.gf-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .hero.gf-hero-layout > .fade { grid-column: auto; }
-  .hero.gf-hero-layout > .globe-wrap { height: 390px !important; order: 0; }
-  .hero.gf-hero-layout > .gf-panel { height: auto; max-height: none; }
+
   .gf-hud { top: 9px; left: 9px; padding: 7px 9px; }
   .gf-expand { right: 9px; top: 9px; }
   .gf-status { left: 9px; bottom: 9px; font-size: 9px; }
@@ -316,3 +288,105 @@
     right:12px;
   }
 }
+
+/* Home globe: one container owns the canvas area at every eligible viewport size. */
+html:not(.mk-no-globe) #home.hero { --home-columns: minmax(0,1.12fr) minmax(0,1fr); }
+#home .mk-home-right { display: flex; }
+html.mk-no-globe #home .mk-home-right { display: none; }
+#home .mk-home-right > .globe-wrap:not(:fullscreen) {
+  position: relative;
+  width: min(100%, 680px);
+  aspect-ratio: 5 / 4;
+  max-height: clamp(220px, 47dvh, 480px);
+  padding-inline: clamp(36px, 4vw, 48px);
+  margin-inline: auto;
+}
+/* The TV channel offsets the globe within the bezel. Fullscreen uses its own geometry. */
+body.tv-mode #home .globe-wrap:not(:fullscreen) {
+  width: 97%;
+  height: 128%;
+  inset: -13% -14% auto auto;
+}
+@media (768px <= width < 1280px) {
+  html:not(.mk-no-globe) #home .home-profile-heading {
+    grid-template-columns: minmax(0, clamp(82px, 11vw, 128px)) minmax(0,1fr);
+  }
+  html:not(.mk-no-globe) #home .home-profile-name {
+    font-size: clamp(35px, 4vw, 52px);
+  }
+  html.mk-no-globe #home .home-profile-v2 { max-width: none; }
+}
+@media (min-width: 1280px) {
+  html.mk-no-globe #home .home-profile-v2 {
+    grid-template-columns: minmax(0, 230px) minmax(0,1fr);
+  }
+}
+
+/* Keep the globe layout measurable while the TV shows the tuning screen. */
+#home .mk-unified-globe:not(.is-globe-ready) > .gf-shell {
+  visibility:hidden;
+  opacity:0;
+}
+
+#home .mk-globe-signal {
+  position:absolute;
+  inset:0;
+  z-index:7;
+  display:grid;
+  place-items:center;
+  padding:clamp(12px,3vw,36px);
+  box-sizing:border-box;
+  pointer-events:none;
+}
+#home .mk-globe-signal-screen {
+  position:relative;
+  isolation:isolate;
+  width:min(100%,420px);
+  aspect-ratio:4/3;
+  max-height:100%;
+  overflow:hidden;
+  border:8px solid #30223d;
+  border-radius:24px;
+  background:linear-gradient(90deg,#d9dbdc 0 14.3%,#f4e54a 14.3% 28.6%,#5ce7ee 28.6% 42.9%,#3ecc63 42.9% 57.2%,#ed5ac1 57.2% 71.5%,#ed504f 71.5% 85.8%,#365ce8 85.8% 100%);
+  box-shadow:inset 0 0 25px #0007,0 12px 30px #17101f26;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+#home .mk-globe-signal-screen::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 4px);
+  pointer-events:none;
+}
+#home .mk-globe-signal-brand,#home .mk-globe-signal-state,#home .mk-globe-signal-countdown {
+  color:white;
+  background:#0a0814df;
+  padding:7px 15px;
+  border-radius:4px;
+  z-index:1;
+  text-align:center;
+}
+#home .mk-globe-signal-brand { font:900 clamp(19px,3vw,36px)/1 Georgia,serif;letter-spacing:.12em; }
+#home .mk-globe-signal-state { font:400 clamp(13px,1.6vw,22px)/1.2 "MichaelVT323",monospace;letter-spacing:.12em; }
+#home .mk-globe-signal-countdown {
+  min-width:2ch;
+  font:400 clamp(26px,4vw,48px)/1 "MichaelVT323",monospace;
+  font-variant-numeric:tabular-nums;
+}
+#home .mk-unified-globe.is-globe-ready .mk-globe-signal {
+  opacity:0;
+  visibility:hidden;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #home .mk-unified-globe.is-globe-ready > .gf-shell {
+    transition:opacity .65s ease;
+  }
+  #home .mk-unified-globe.is-globe-ready .mk-globe-signal {
+    transition:opacity .65s ease,visibility 0s linear .65s;
+  }
+}
+html.mobile-classic #home .mk-globe-signal { display:none; }

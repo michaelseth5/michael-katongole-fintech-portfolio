@@ -1,0 +1,52 @@
+﻿#project-details :is(.mk-project-tabs, [data-project-panel])[hidden] {
+  display: none;
+}
+
+#project-details .page-hero {
+  text-align: center;
+}
+
+#project-details .page-hero p {
+  margin-inline: auto;
+}
+
+#finance-presentations > [aria-label="Finance and business administration projects introduction"] {
+  text-align: center;
+}
+
+
+@media (width > 800px) {
+  #project-details #business-communication .bcom-project-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #project-details #business-communication .bcom-project-grid > .bcom-project-card {
+    grid-column: span 2;
+  }
+
+  #project-details #business-communication .bcom-project-grid > .bcom-capstone-card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+@media (max-width: 500px) {
+  #project-details .mk-project-tabs button[role="tab"] {
+    flex: 1 1 auto;
+    min-width: min-content;
+    min-height: 44px;
+    padding: 8px 2px;
+    font-size: clamp(.6875rem, 3vw, .8125rem);
+  }
+}
+
+html[data-theme="dark"] body #main-content #project-details .mk-project-tabs,
+html[data-theme="dark"] body #main-content #project-details .mk-project-tabs button {
+  background: var(--dark-card);
+  border-color: var(--dark-line);
+  color: var(--dark-ink);
+}
+
+html[data-theme="dark"] body #main-content #project-details .mk-project-tabs button[aria-selected="true"] {
+  background: #614579;
+  border-color: #b68cdb;
+}

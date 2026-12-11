@@ -1,5 +1,6 @@
 /* Mindset photo rotator: preserves original portrait, cycles four uploaded moments. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
  const rotator=document.querySelector('#portfolio-intro-grid .mk-mindset-photo-rotator');
  if(!rotator)return;
  const frames=[...rotator.querySelectorAll('.mk-mindset-frame')];
@@ -21,7 +22,8 @@
   new IntersectionObserver(entries=>visible=entries[0]?.isIntersecting??false,{threshold:.05}).observe(rotator);
  }
  setInterval(()=>{
-  if(!reduced.matches&&visible&&!hovered&&!focused&&!document.hidden)show(current+1);
+  if(!reduced.matches&&visible&&!hovered&&!focused&&!document.hidden&&
+     !rotator.closest('.tv-page:not(.is-active), .tv-hardware.is-powered-off'))show(current+1);
  },4700);
  show(0);
 

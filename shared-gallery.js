@@ -61,7 +61,11 @@
      },true);
      rail.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
      rail.addEventListener('touchend',()=>setTimeout(update,200),{passive:true});
-     window.addEventListener('resize',update,{passive:true});
+     let resizeTimer;
+     window.addEventListener('resize', () => {
+       clearTimeout(resizeTimer);
+       resizeTimer = setTimeout(update, 100);
+     }, {passive:true});
      const slides=page.querySelector('.network-carousel-track');
      if(slides){page.querySelectorAll('.network-tab').forEach(tab=>tab.addEventListener('click',()=>setTimeout(update,180)));}
      update();

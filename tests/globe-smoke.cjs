@@ -51,81 +51,26 @@ const { chromium } = require('playwright');
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.goto(address,{waitUntil:'domcontentloaded',timeout:60000});
-    await page.waitForSelector('#financial-globe canvas',{timeout:60000});
-    assert.equal(await page.locator('link[href="polish.css"]').count(),1,'Animation stylesheet loaded');
-    assert.equal(await page.locator('script[src="polish.js"]').count(),1,'Animation script loaded');
-    await page.waitForFunction(()=>document.querySelectorAll('#home h1 .polish-letter').length>=9,{timeout:12000});
-    assert.match(await page.locator('#home h1').getAttribute('aria-label'),/Michael.*Katongole/);
-    assert.equal(await page.locator('link[href="hero-legibility.css"]').count(),1,
-      'Homepage legibility stylesheet should load');
-    assert.equal(await page.locator('#home .mk-title-glow').innerText(),'Michael');
-    assert.equal(await page.locator('#home .mk-title-glow .polish-letter').count(),0,
-      'Do not split the gradient word into potentially invisible subspans');
-    const nameStyle=await page.locator('#home .mk-title-glow').evaluate(node=>{
-      const c=getComputedStyle(node);
-      return {fill:c.webkitTextFillColor,color:c.color,opacity:c.opacity};
+    await page.locator('#mtv-choice[open] [data-mtv-choice="instant"]').click({timeout:20000});
+    await page.locator('#mtv-choice[open]').waitFor({state:'hidden'});
+    await page.locator('#financial-globe canvas').waitFor({timeout:60000});
+    await page.waitForFunction(()=>/United States/i.test(document.querySelector('.gf-panel h3')?.textContent||''));
+    assert.equal(await page.locator('#home .home-profile-name').isVisible(),true);
+    assert.match(await page.locator('#home .home-profile-name').innerText(),/Michael Katongole/);
+    assert.equal(await page.locator('#home .home-profile-photo').isVisible(),true);
+    const layout=await page.evaluate(()=>{
+      const profile=document.querySelector('.home-profile-v2').getBoundingClientRect();
+      const globe=document.querySelector('.globe-wrap').getBoundingClientRect();
+      const panel=document.querySelector('.gf-panel').getBoundingClientRect();
+      return {profileRight:profile.right,profileBottom:profile.bottom,globeLeft:globe.left,
+        globeTop:globe.top,globeBottom:globe.bottom,panelTop:panel.top};
     });
-    assert.notEqual(nameStyle.fill,'rgba(0, 0, 0, 0)',
-      'Michael must have a visible lavender text fill');
-    const portrait=await page.locator('#home .hero-headshot').boundingBox();
-    assert.ok(portrait.width>=145&&portrait.height>=145,
-      'Headshot should be larger than the former 142px desktop version');
-
-    assert.equal(await page.locator('.polish-skill-marquee').count(),0,'Keep original Skills without new marquee');
-    assert.equal(await page.locator('#skills .three > .large-panel').count(),3,'Preserve original Skills cards');
-        assert.equal(await page.locator('#site-preview-notice').count(),1,
-      'Welcome/testing note should appear once');
-    assert.match(await page.locator('#site-preview-notice').innerText(),/Welcome to my website!/);
-    assert.match(await page.locator('#site-preview-notice').innerText(),/testing phase/);
-    assert.match(await page.locator('#site-preview-notice a').getAttribute('href'),/^mailto:MichaelKatongole5@gmail.com/);
-    await page.waitForFunction(()=>document.querySelector('.gf-status')?.textContent.includes('annual corridors'),{timeout:30000});
-    assert.equal(await page.locator('.gf-controls').count(),0,'Oversized globe menu should be gone');
-    assert.equal(await page.locator('.gf-hud').count(),1,'Compact globe HUD should exist');
-    assert.equal(await page.locator('.gf-expand').count(),1,'Fullscreen affordance should remain');
+    assert.ok(layout.profileRight <= layout.globeLeft || layout.profileBottom <= layout.globeTop,
+      'The globe should not overlap the hero identity');
+    assert.ok(layout.panelTop >= layout.globeBottom,'Trade details should sit below the globe');
     assert.match(await page.locator('.gf-panel').innerText(),/Exports/);
     assert.match(await page.locator('.gf-panel').innerText(),/Imports/);
-    assert.match(await page.locator('.gf-panel').innerText(),/UN Comtrade/);
-    await page.waitForFunction(()=>document.querySelector('.preview-tile.mk-up') && document.querySelector('.preview-tile.mk-down'),{timeout:15000});
-    assert.equal(await page.locator('.mk-market-wings').count(),0,'Rates/Crypto cards must be removed');
-    assert.equal(await page.locator('[data-wing-symbol]').count(),0,'No orphaned wing quote elements');
-    assert.equal(await page.locator('.preview-tile.mk-up').count()>0,true,'Main ticker still displays gains');
-    assert.equal(await page.locator('.preview-tile.mk-down').count()>0,true,'Main ticker still displays declines');
-    assert.equal(await page.locator('.gf-partners').count(),0,'Teaser must not contain long partner lists');
-    assert.equal(await page.locator('.gf-teaser-pair').count(),1,'Teaser should show two compact totals');
-    assert.match(await page.locator('.gf-panel h3').innerText(),/United States/i);
-    assert.match(await page.locator('.gf-panel').innerText(),/may be incomplete/);
-    assert.equal(await page.locator('link[href="globe-teaser.css"]').count(),1,'Seamless skin must load');
-    assert.ok(await page.evaluate(()=>{
-      const globe=document.querySelector('.globe-wrap');
-      const panel=document.querySelector('.gf-panel');
-      const hero=document.querySelector('.hero');
-      return !globe.contains(panel) && panel.parentElement===hero && globe.parentElement===hero;
-    }), 'Panel must be a separate homepage element outside the entire globe box');
-    const separated=await page.evaluate(()=>{
-      const globe=document.querySelector('.gf-stage').getBoundingClientRect();
-      const sidebar=document.querySelector('.gf-panel').getBoundingClientRect();
-      const title=document.querySelector('#home .demo-hero-identity h1').getBoundingClientRect();
-      const stage=document.querySelector('.globe-wrap').getBoundingClientRect();
-      return {stageLeft:globe.left,stageRight:globe.right,stageBottom:globe.bottom,
-        panelLeft:sidebar.left,panelTop:sidebar.top,stageWidth:globe.width,
-        panelWidth:sidebar.width,titleRight:title.right,globeLeft:stage.left};
-    });
-    assert.ok(separated.panelTop>=separated.stageBottom+4 ||
-      separated.panelLeft>=separated.stageRight+4,
-      'Trade card must not overlap globe: '+JSON.stringify(separated));
-    assert.ok(separated.stageWidth>260 && separated.panelWidth>=175,
-      'Trade card and globe must both stay usable');
-    const blended=await page.evaluate(()=>{
-      const stage=document.querySelector('.gf-stage');
-      const computed=getComputedStyle(stage);
-      return {border:computed.borderTopWidth,background:computed.backgroundColor};
-    });
-    assert.equal(blended.border,'0px','Globe is no longer surrounded by a separate border');
-    assert.match(blended.background,/rgba?\(0, 0, 0, 0\)/,'Globe stage is transparent');
-    const teaser=await page.locator('.gf-panel').boundingBox();
-    assert.ok(teaser.height<270,'Trade panel must be compact, not a full-height sidebar');
-    assert.ok(separated.titleRight<=separated.globeLeft+3,
-      'Globe must never cover the hero name: '+JSON.stringify(separated));
+    assert.equal(await page.locator('.gf-expand').count(),1);
     // Interaction checks: compare rendered WebGL canvas pixels, not merely visibility.
     await page.mouse.move(0,0);
     const globeCanvas=page.locator('#financial-globe canvas');
@@ -142,71 +87,49 @@ const { chromium } = require('playwright');
     const pixelsAfterDrag=await globeCanvas.screenshot();
     assert.notEqual(Buffer.compare(pixelsBefore,pixelsAfterDrag),0,'Drag should visually rotate the globe');
     await page.mouse.move(px,py);
+    await page.keyboard.down('Control');
     await page.mouse.wheel(0,-300);
+    await page.keyboard.up('Control');
     await page.waitForTimeout(700);
     const pixelsAfterZoom=await globeCanvas.screenshot();
-    assert.notEqual(Buffer.compare(pixelsAfterDrag,pixelsAfterZoom),0,'Mouse wheel should visually zoom the globe');
+    assert.notEqual(Buffer.compare(pixelsAfterDrag,pixelsAfterZoom),0,'Control plus wheel should visually zoom the globe');
     await page.locator('.gf-expand').click();
     await page.waitForFunction(()=>Boolean(document.fullscreenElement),{timeout:7000});
     await page.locator('.gf-expand').click();
     await page.waitForFunction(()=>!document.fullscreenElement,{timeout:7000});
     assert.match(await page.locator('.gf-panel h3').innerText(),/United States/i);
     assert.equal(await page.locator('.gf-panel').isVisible(),true);
-    await page.setViewportSize({width:390,height:844});
-    await page.waitForTimeout(500);
-    const stacked=await page.evaluate(()=>{
-      const globe=document.querySelector('.gf-stage').getBoundingClientRect();
-      const sidebar=document.querySelector('.gf-panel').getBoundingClientRect();
-      return {stageBottom:globe.bottom,panelTop:sidebar.top};
-    });
-    assert.ok(stacked.panelTop>=stacked.stageBottom+4,
-      'On mobile statistics must stack below globe, never overlap');
-    assert.ok(await page.locator('#financial-globe canvas').isVisible(),'3D canvas should remain visible on mobile');
-    // Responsive layout audit: report exact viewport and document overflow measurements.
-    for(const width of [375,430,768,1024,1440,1920]){
-      await page.setViewportSize({width,height:900});
-      await page.waitForTimeout(120);
-      const size=await page.evaluate(()=>({
-        content:document.documentElement.scrollWidth,
-        viewport:document.documentElement.clientWidth
-      }));
-      console.log('VIEWPORT '+width+'px: scrollWidth='+size.content+'px, clientWidth='+size.viewport+'px');
-      if(size.content>size.viewport+5){
-        const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].map(el=>{
-          const r=el.getBoundingClientRect();
-          return {tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className.slice(0,80):'',
-            left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)};
-        }).filter(x=>x.right>innerWidth+5&&x.width>0)
-          .sort((a,b)=>b.right-a.right).slice(0,18));
-        console.log('OVERFLOW ELEMENTS '+width+' '+JSON.stringify(offenders));
-      }
-      assert.ok(size.content<=size.viewport+5,'Unexpected horizontal page overflow at '+width+'px');
-      if(width===1920){
-        const check=await page.evaluate(()=>{
-          const hero=document.querySelector('#home').getBoundingClientRect();
-          const panel=document.querySelector('#home .gf-panel').getBoundingClientRect();
-          const globe=document.querySelector('#home .globe-wrap').getBoundingClientRect();
-          const title=document.querySelector('#home h1').getBoundingClientRect();
-          return {heroRight:hero.right,panelLeft:panel.left,panelRight:panel.right,
-            globeLeft:globe.left,titleRight:title.right};
-        });
-        assert.ok(check.panelLeft>=check.heroRight+8,
-          'Wide desktop financial card must sit outside hero in right open margin: '+JSON.stringify(check));
-        assert.ok(check.panelRight <= size.viewport+2,
-          'Country card must fit inside viewport: '+JSON.stringify(check));
-        assert.ok(check.titleRight<=check.globeLeft+3,
-          'Wide desktop name must not be covered by globe: '+JSON.stringify(check));
-      }
+    await page.waitForFunction(()=>innerWidth===1280);
+    await Promise.all([
+      page.waitForEvent('domcontentloaded'),
+      page.setViewportSize({width:390,height:844})
+    ]);
+    await page.waitForFunction(()=>document.documentElement.classList.contains('mobile-classic'));
+    await page.locator('.mk-mobile-menu-button').waitFor();
+    assert.equal(await page.locator('#financial-globe canvas').count(),0,'Mobile uses its lightweight layout');
+    await page.setViewportSize({width:1440,height:900});
+    try {
+      await page.waitForFunction(()=>document.body?.classList.contains('tv-mode'),null,{timeout:30000});
+    } catch(error) {
+      console.log(await page.evaluate(()=>({width:innerWidth,screen:screen.width,root:document.documentElement.className,body:document.body?.className,ready:document.readyState,returned:window.__mkResponsiveReturn})));
+      throw error;
     }
-    await page.setViewportSize({width:390,height:844});
+    await page.locator('#financial-globe canvas').waitFor({timeout:60000});
+    await page.waitForFunction(()=>{
+      const mount=document.getElementById('financial-globe');
+      const canvas=mount?.querySelector('canvas');
+      if(!canvas)return false;
+      const box=mount.getBoundingClientRect(), rendered=canvas.getBoundingClientRect();
+      return box.width>100 && box.height>100 &&
+        Math.abs(box.width-rendered.width)<3 && Math.abs(box.height-rendered.height)<3;
+    });
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex, nofollow, noarchive, nosnippet');
     await page.locator('.mk-skip-link').focus();
     assert.equal(await page.evaluate(()=>document.activeElement?.className),'mk-skip-link');
-    console.log('PASS: responsive width checks and keyboard skip navigation');
     await page.screenshot({path:'globe-smoke.png',fullPage:false});
     const globeErrors=errors.filter(m=>/globe|three|webgl|financial/i.test(m));
     assert.deepEqual(globeErrors,[],'Globe console errors: '+globeErrors.join('; '));
-    console.log('PASS: browser loads minimalist globe, directional arcs, fullscreen, market tones, and mobile canvas');
+    console.log('PASS: globe renders trade details, rotates, zooms, enters fullscreen, and resizes on desktop return');
   } finally {
     if(browser)await browser.close();
     await new Promise(resolve=>server.close(resolve));

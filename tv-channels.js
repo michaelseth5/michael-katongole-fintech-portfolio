@@ -2,6 +2,7 @@
 /* Eight full-screen channel views. Existing section DOM stays mounted and is moved,
    not duplicated, so carousels, panels, linked data, and form state are retained. */
 (() => {
+ if(document.documentElement.classList.contains('mobile-classic'))return;
   const host = document.getElementById('main-content');
   const nav = document.getElementById('apple-navlinks');
   if (!host || !nav) return;
@@ -16,6 +17,10 @@
     {key:'hobbies', id:'hobbies', label:'Hobbies'},
     {key:'contact', id:'contact', label:'Contact'}
   ];
+  const hashKey = hash => {
+    try { return decodeURIComponent(hash.slice(1)).toLowerCase(); }
+    catch { return ''; }
+  };
   const aliases = new Map(channels.flatMap((entry,i) => [
     [entry.key,i],[entry.id,i]
   ]));
@@ -23,6 +28,70 @@
   aliases.set('milestones',2);
   aliases.set('achievements',2);
 
+  // Fold the original milestone DOM into Experience without recreating cards or photos.
+  const experience=document.getElementById('experience');
+  const milestones=document.getElementById('achievements');
+  if(experience && milestones){
+    const careerPane=document.createElement('div');
+    careerPane.className='mk-exp-pane';
+    careerPane.id='mk-exp-professional';
+    while(experience.firstChild)careerPane.appendChild(experience.firstChild);
+    const tabs=document.createElement('div');
+    tabs.className='mk-exp-tabs';
+    tabs.setAttribute('role','tablist');
+    tabs.setAttribute('aria-label','Experience categories');
+    tabs.innerHTML='<button type="button" role="tab" id="mk-exp-tab-career" aria-controls="mk-exp-professional" data-exp-tab="career">Professional</button><button type="button" role="tab" id="mk-exp-tab-milestones" aria-controls="achievements" data-exp-tab="milestones">Milestones &amp; Leadership</button>';
+    experience.append(tabs,careerPane,milestones);
+    careerPane.setAttribute('role','tabpanel');
+    careerPane.setAttribute('aria-labelledby','mk-exp-tab-career');
+    milestones.setAttribute('role','tabpanel');
+    milestones.setAttribute('aria-labelledby','mk-exp-tab-milestones');
+    milestones.classList.add('mk-exp-milestones');
+    const style=document.createElement('style');
+    style.textContent=`
+    #experience .mk-exp-tabs{position:relative;z-index:4;display:flex;justify-content:center;gap:5px;width:max-content;max-width:calc(100% - 32px);margin:32px auto 0;padding:5px;border:1px solid rgba(174,130,218,.32);border-radius:999px;background:rgba(32,22,52,.64);backdrop-filter:blur(14px)}
+    #experience .mk-exp-tabs button{border:0;border-radius:999px;background:transparent;color:inherit;opacity:.7;padding:12px clamp(14px,2vw,24px);font:650 13px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:normal}
+    #experience .mk-exp-tabs button[aria-selected="true"]{background:#b69ae9;color:#1b1027;opacity:1;box-shadow:0 4px 14px #0002}
+    #experience .mk-exp-tabs button:focus-visible{outline:2px solid #cdafff;outline-offset:3px}
+    #experience .mk-exp-pane[hidden],#experience .mk-exp-milestones[hidden]{display:none!important}
+    #experience .mk-exp-milestones{border-bottom:0!important}
+    @media(max-width:500px){#experience .mk-exp-tabs{width:calc(100% - 28px)}#experience .mk-exp-tabs button{flex:1;font-size:12px;padding:11px 8px}}
+    `;
+    document.head.append(style);
+    const controls=[...tabs.querySelectorAll('[data-exp-tab]')];
+    const setExperienceTab=(tab,changeHash=false)=>{
+      const showMilestones=tab==='milestones';
+      careerPane.hidden=showMilestones;
+      milestones.hidden=!showMilestones;
+      // Fade in the selected panel. Both panels inherit the same Experience background,
+      // so switching never exposes the former light-theme section surface.
+      const activePane=showMilestones?milestones:careerPane;
+      if(changeHash && !matchMedia('(prefers-reduced-motion:reduce)').matches)
+        activePane.animate([{opacity:0},{opacity:1}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'});
+      for(const button of controls){
+        const selected=(button.dataset.expTab===tab);
+        button.setAttribute('aria-selected',String(selected));
+        button.tabIndex=selected?0:-1;
+      }
+      if(changeHash)history.replaceState(null,'',showMilestones?'#achievements':'#experience');
+      experience.closest('.tv-page')?.scrollTo({top:0,behavior:'instant'});
+    };
+    controls.forEach(button=>button.addEventListener('click',()=>setExperienceTab(button.dataset.expTab,true)));
+    tabs.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();event.stopPropagation();
+      const target=event.key==='ArrowRight'?controls[1]:controls[0];
+      setExperienceTab(target.dataset.expTab,true);target.focus();
+    });
+    const syncTabFromHash=()=>{
+      const hash=location.hash.slice(1).toLowerCase();
+      if(['achievements','milestone','milestones'].includes(hash))setExperienceTab('milestones');
+      else if(hash==='experience')setExperienceTab('career');
+    };
+    setExperienceTab(['#achievements','#milestone','#milestones'].includes(location.hash.toLowerCase())?'milestones':'career');
+    window.addEventListener('hashchange',syncTabFromHash);
+    window.addEventListener('popstate',syncTabFromHash);
+  }
   const found = channels.map(item => document.getElementById(item.id));
   if (found.some(item => !item)) return;
 
@@ -30,13 +99,14 @@
   const homeExtras = [
     document.getElementById('site-preview-notice'),
     document.querySelector('.mk-purple-section-transition'),
-    document.getElementById('portfolio-intro-grid')
+    document.getElementById('portfolio-intro-grid'),
+    document.getElementById('projects')
   ].filter(Boolean);
   const finalExtras = [
     document.querySelector('.mk-footer-quotes')
   ].filter(Boolean);
   const activeFromHash = () => {
-    const raw = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase();
+    const raw = hashKey(window.__mkReturnHash || location.hash);
     if (aliases.has(raw)) return aliases.get(raw);
     const target = raw ? document.getElementById(raw) : null;
     if (target) {
@@ -94,9 +164,7 @@
   const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
   const indicator=document.getElementById('apple-nav-indicator');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile=matchMedia('(max-width:819px)');
-  let current=startIndex, busy=false, pendingAnchor=null, queued=null;
-  host.dataset.channelBusy='false';
+  let current=startIndex, busy=false, pending=null;
   window.__portfolioChannelIsActive = key => channels[current].key===key;
   const emitChange = () => {
     document.dispatchEvent(new CustomEvent('portfolio:channel-change',{
@@ -115,32 +183,31 @@
       const r=link.getBoundingClientRect(),base=nav.getBoundingClientRect();
       indicator.style.transform='translate3d('+(r.left-base.left+nav.scrollLeft)+'px,0,0)';
       indicator.style.width=r.width+'px';
-      if(!mobile.matches && !reduced.matches){
+      if(!reduced.matches){
         link.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
       }
     }
   };
   const setPanel = (next,announce=true) => {
-    panels[current].classList.remove('is-active','tv-mobile-enter-forward','tv-mobile-enter-back','tv-page-tv-exit','tv-page-tv-enter');
+    const moveFocus=panels[current].contains(document.activeElement);
+    panels[current].classList.remove('is-active');
     panels[current].setAttribute('aria-hidden','true');
     panels[current].inert=true;
     current=next;
     const active=panels[current];
-    active.classList.add('is-active');
-    active.scrollTop=0; // Native instant reset on each channel change.
+    active.scrollTo({top:0,left:0,behavior:'instant'});
     active.setAttribute('aria-hidden','false');
     active.inert=false;
+    active.classList.add('is-active');
     updateNav();
+    if(moveFocus)navLinks[current]?.focus({preventScroll:true});
     emitChange();
-    if(pendingAnchor && active.contains(pendingAnchor)) {
-      const target=pendingAnchor;pendingAnchor=null;
-      requestAnimationFrame(()=>active.scrollTo({top:active.scrollTop+target.getBoundingClientRect().top-active.getBoundingClientRect().top-24,behavior:'instant'}));
-    }
     if(announce)announcer.textContent=channels[current].label+' page, channel '+(current+1);
   };
   panels[current].classList.add('is-active');
   updateNav();
   emitChange();
+  window.__mkFinishReturn?.();
 
   const paintNoise=() => {
     if(!ctx||!noiseImage)return;
@@ -153,34 +220,25 @@
   };
   function go(index,options={}){
     if(index<0 || index>=channels.length)return;
-    if(busy){queued={index,options};return;}
+    if(busy){pending={index,options};return;}
     if(index===current)return;
-    const previous=current;
-    busy=true;host.dataset.channelBusy='true';
+    busy=true;
     if(options.push !== false){
       history.pushState({channel:channels[index].key},'','#'+channels[index].key);
     }
     const finish=()=>{
       noiseCanvas.style.opacity='0';
       fadeShutter.style.opacity='0';
-      busy=false;host.dataset.channelBusy='false';
       document.dispatchEvent(new CustomEvent('portfolio:channel-settled',{
         detail:{key:channels[current].key,index:current}
       }));
-      if(queued){const next=queued;queued=null;go(next.index,next.options);}
+      const queued=pending;pending=null;
+      busy=false;
+      if(queued && queued.index!==current)go(queued.index,queued.options);
     };
-    if(mobile.matches){
-      setPanel(index);
-      const active=panels[index];
-      active.classList.add(index>previous?'tv-mobile-enter-forward':'tv-mobile-enter-back');
-      setTimeout(()=>{
-        active.classList.remove('tv-mobile-enter-forward','tv-mobile-enter-back');
-        finish();
-      },240);
-      return;
-    }
-    // Reduced motion: 350ms simple fade using a card-color shutter.
-    if(reduced.matches || !ctx){
+    if(reduced.matches){setPanel(index);finish();return;}
+    // Fall back to the shutter if the canvas context is unavailable.
+    if(!ctx){
       const began=performance.now();let swapped=false;
       const frame=now=>{
         const t=now-began;
@@ -194,10 +252,10 @@
     }
     // Active only for the 300ms transition; 192×108 pixelated grayscale texture.
     const began=performance.now();let swapped=false;
+    paintNoise(); // One texture, not fresh random flashing on every frame.
     const frame=now=>{
       const t=now-began;
       const alpha=t<140?Math.min(.9,.9*t/140):Math.max(0,.9*(1-(t-140)/160));
-      paintNoise();
       noiseCanvas.style.opacity=String(alpha);
       if(t>=140&&!swapped){setPanel(index);swapped=true;}
       if(t<300)requestAnimationFrame(frame);
@@ -207,7 +265,7 @@
   }
   const routeForHref = href => {
     if(!href || href[0]!=='#')return -1;
-    const key=decodeURIComponent(href.slice(1)).toLowerCase();
+    const key=hashKey(href);
     if(aliases.has(key))return aliases.get(key);
     const target=document.getElementById(key);
     const owner=target?.closest('.tv-page');
@@ -222,25 +280,20 @@
     if(index<0)return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const raw=decodeURIComponent(link.hash.slice(1));
-    const target=document.getElementById(raw);
-    const isSection=target && target!==found[index];
-    if(isSection){
-      if(index===current){
-        panels[current].scrollTo({top:panels[current].scrollTop+target.getBoundingClientRect().top-panels[current].getBoundingClientRect().top-24,behavior:reduced.matches?'instant':'smooth'});
-        return;
-      }
-      pendingAnchor=target;
-    }
     go(index);
   },true);
 
   const syncLocation=()=>{
     const wanted=activeFromHash();
-    if(wanted!==current && !busy)go(wanted,{push:false});
+    if(busy || wanted!==current)go(wanted,{push:false});
   };
   addEventListener('popstate',syncLocation);
   addEventListener('hashchange',syncLocation);
+  addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    syncLocation();
+    updateNav();
+  });
   addEventListener('resize',updateNav,{passive:true});
 
   // Don't hijack left/right arrows while editing text or operating existing galleries.
@@ -248,7 +301,7 @@
     if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
     const target=event.target;
-    if(target.closest('button,a,summary,dialog,input,textarea,select,[contenteditable="true"],[role="slider"],[role="tablist"],.mk-skills-orbit,.ug-album,.photo-carousel-rail,.hobby-carousel-track,.mk-carousel,.deck-viewer'))return;
+    if(target.closest('input, textarea, select, [contenteditable="true"], [role="slider"], [role="tablist"], dialog, .photo-carousel, .photo-carousel-rail, .hobbies-carousel-wrap, .network-carousel-controls, .mk-carousel, .deck-viewer'))return;
     event.preventDefault();
     go((current+(event.key==='ArrowRight'?1:channels.length-1))%channels.length);
   });
@@ -259,6 +312,7 @@
     if(target.closest('.photo-carousel-rail,.hobby-carousel-track,.photo-carousel,.mk-carousel,canvas')){touchStart=null;return;}
     const t=event.touches[0];touchStart={x:t.clientX,y:t.clientY};
   },{passive:true});
+  host.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
   host.addEventListener('touchend',event=>{
     if(!touchStart||event.changedTouches.length!==1)return;
     const t=event.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
@@ -275,6 +329,8 @@
   // The intro has its own channel static. Hand off directly to Home without a
   // second transition or a momentary flash of a deep-linked section.
   window.portfolioEnterHomeFromIntro = () => {
+    // Keep a shared Projects category open after the first-visit experience.
+    if(document.getElementById(hashKey(location.hash))?.closest('[data-project-panel]'))return;
     if(current!==0 && !busy)setPanel(0);
     const target='#home';
     if(location.hash!==target)history.replaceState({channel:'home'},'',target);

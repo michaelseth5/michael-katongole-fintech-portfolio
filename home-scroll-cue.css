@@ -1,8 +1,4 @@
 /* Home channel scroll guidance only, within the authentic Michael TV glass. */
-body.tv-mode #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero{
-  height:90%!important;min-height:0!important;max-height:none!important;flex:0 0 90%!important;
-  position:relative!important;
-}
 /* The former full-width translucent scroll fade painted over Home content.
    The separate SCROLL button provides guidance without a covering band. */
 body.tv-mode #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero::after{
@@ -62,10 +58,7 @@ body.tv-mode #main-content.tv-stage .tv-home-progress button:focus-visible{
 }
 body.tv-mode #main-content.tv-stage .tv-home-scroll-cue[hidden],
 body.tv-mode #main-content.tv-stage .tv-home-progress[hidden]{display:none!important}
-@media(max-width:819px){
- body.tv-mode #main-content.tv-stage .tv-page-home > #home.hero.mk-unified-hero{
-   height:max(90%,700px)!important;min-height:700px!important;flex:0 0 auto!important;
- }
+@media(max-width:1023px){
  body.tv-mode #main-content.tv-stage .tv-home-scroll-cue{bottom:13px;padding:8px 12px}
  body.tv-mode #main-content.tv-stage .tv-home-scroll-cue .tv-scroll-word{display:none}
  body.tv-mode #main-content.tv-stage .tv-home-progress{right:3px;gap:12px;padding:7px 1px}
