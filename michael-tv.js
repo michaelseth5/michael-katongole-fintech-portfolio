@@ -21,7 +21,7 @@
  ];
 
 
- // Calm, image-free tvOS-style first-screen selector. No remote assets loaded here.
+ // First-screen selector with editorial cinema and Wall Street photography.
  const mobile=matchMedia('(max-width:767px)');
  const pickerStyle=document.createElement('style');
  pickerStyle.id='mtv-choice-styles';
@@ -36,6 +36,8 @@
  .mtv-choice-subtitle{font-size:clamp(15px,1.5vw,18px);margin:0 0 clamp(35px,5vw,65px);font-weight:400;color:#d2c8dd}
  .mtv-choice-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2vw,26px);perspective:1200px}
  .mtv-choice-btn{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:22px;overflow:hidden;min-width:0;min-height:260px;width:100%;padding:clamp(26px,3vw,40px);border:1px solid rgba(237,220,255,.25);border-radius:28px;background:rgba(210,176,255,.075);color:#fff;text-align:left;cursor:pointer;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px rgba(255,255,255,.11),0 18px 38px rgba(0,0,0,.24),0 6px 16px rgba(0,0,0,.14);transform:perspective(1100px) translateY(0) scale(1) rotateX(0deg) rotateY(0deg);transition:transform .43s cubic-bezier(.22,1,.36,1),box-shadow .43s cubic-bezier(.22,1,.36,1),opacity .35s cubic-bezier(.22,1,.36,1),background .35s cubic-bezier(.22,1,.36,1)}
+ .mtv-choice-btn[data-mtv-choice="cinema"]{background-image:linear-gradient(180deg,rgba(13,10,20,.63),rgba(13,10,20,.78)),url('https://images.unsplash.com/photo-1759103570737-8485420df3a5?auto=format&fit=crop&w=1000&q=85')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
+.mtv-choice-btn[data-mtv-choice="instant"]{background-image:linear-gradient(180deg,rgba(13,10,20,.63),rgba(13,10,20,.78)),url('https://images.unsplash.com/photo-1661959118121-c3f0ebf1345e?auto=format&fit=crop&w=1000&q=85')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;}
  .mtv-choice-btn::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(370px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 66%);opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
  .mtv-choice-btn:hover::before,.mtv-choice-btn:focus-visible::before{opacity:1}
  .mtv-choice-buttons:has(.mtv-choice-btn:hover) .mtv-choice-btn:not(:hover),.mtv-choice-buttons:has(.mtv-choice-btn:focus-visible) .mtv-choice-btn:not(:focus-visible){opacity:.66}
