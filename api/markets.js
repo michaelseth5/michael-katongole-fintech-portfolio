@@ -82,11 +82,19 @@ async function marketData(){
 }
 module.exports=async function handler(req,res){
  res.setHeader('Content-Type','application/json; charset=utf-8');
- res.setHeader('Cache-Control','public, s-maxage=120, stale-while-revalidate=120');
- if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});
+ if(req.method!=='GET'){
+  res.setHeader('Allow','GET');
+  res.setHeader('Cache-Control','no-store');
+  return res.status(405).json({error:'Method not allowed. Use GET.'});
+ }
  try{
   const data=await marketData();
-  return res.status(Object.keys(data.quotes).length?200:503).json(data);
- }catch(e){return res.status(503).json({error:'Market feeds unavailable',quotes:{}});}
+  if(Object.keys(data.quotes).length){
+   res.setHeader('Cache-Control','public, s-maxage=120, stale-while-revalidate=120');
+   return res.status(200).json(data);
+  }
+ }catch(e){}
+ res.setHeader('Cache-Control','no-store');
+ return res.status(503).json({error:'Market feeds unavailable',quotes:{}});
 };
 module.exports.marketData=marketData;

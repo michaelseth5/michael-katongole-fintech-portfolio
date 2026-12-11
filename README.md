@@ -22,7 +22,28 @@ Personal portfolio with an interactive financial-data globe, projects, experienc
 - Open `index.html` locally to view the site. Embedded TradingView widgets require internet; Yahoo prices require a deployed API.
 - For serverless functions locally: `npx netlify-cli dev` (requires Node.js). Visit the local URL Netlify prints.
 
+## Portfolio API
+
+Send a GET request to the portfolio host or the URL printed by `npx netlify-cli dev`.
+Responses are JSON and the routes require no API key.
+
+| Route | Example | Response |
+| --- | --- | --- |
+| Markets | `/api/markets` | Available quotes, source and timestamp maps, and an update timestamp. Individual symbols may be missing. |
+| Merchandise trade | `/api/financial?dataset=trade&reporter=842&year=2024` | Annual UN Comtrade flows in USD. Each flow includes origin, destination, direction (`X` for export or `M` for import), and year. Check `limited` for the upstream preview limit. |
+| GDP | `/api/financial?dataset=gdp&country=USA&year=2024` | World Bank GDP in current USD. The response gives the actual observation year and returns null for both year and value when no observation is available. |
+
+For trade, provide a numeric UN reporter code from 1 to 999. The default year is 2023.
+For GDP, provide a three-letter ISO country code. The default year is 2024.
+Both routes accept request years from 2015 through 2025. GDP uses the most recent
+available observation in the four-year window ending in the requested year.
+
+Invalid requests return 400 with a usable example. Unsupported methods return
+405 with an `Allow: GET` header. If the upstream data is unavailable, the API
+returns 503. Error responses are served with `Cache-Control: no-store`.
+
 ## Navigation smoke test
+
 
 Use Node.js 22. Run `npm ci`, then `npx playwright install chromium` and
 `npm run test:navigation`. The test serves the site locally and checks all
