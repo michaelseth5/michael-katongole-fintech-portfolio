@@ -1146,6 +1146,24 @@ img{image-rendering:auto;vertical-align:middle}
 #portfolio-intro-grid .mk-bento-rule{width:45px;height:2px;background:#b997e4;margin:0 0 14px}
 #portfolio-intro-grid .mk-bento-mindset p,#portfolio-intro-grid .mk-bento-craft p{font:16px/1.7 Inter,Arial,sans-serif;color:#6f6b79;margin:0 0 16px}
 #portfolio-intro-grid .mk-bento-mindset p strong,#portfolio-intro-grid .mk-bento-craft p strong{font-weight:750;color:#4b4656}
+/* "What I run on": two mini cards inside the Mindset tile, styled after .mk-bento-fact */
+#portfolio-intro-grid .mk-run-on{margin:0 0 16px;padding-top:14px;border-top:1px solid rgba(117,89,141,.22)}
+#portfolio-intro-grid .mk-run-on .mk-bento-eyebrow{margin:0 0 11px}
+#portfolio-intro-grid .mk-run-on-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#portfolio-intro-grid .mk-run-on-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:15px 11px 13px;border:1px solid rgba(117,89,141,.22);border-radius:14px;background:rgba(255,255,255,.55);box-shadow:0 8px 20px #1d17281c;text-align:center;transition:transform .25s ease,box-shadow .25s ease}
+#portfolio-intro-grid .mk-run-on-card:hover{transform:translateY(-5px);box-shadow:0 16px 28px #20142d33;outline:2px solid #aa80cf}
+#portfolio-intro-grid .mk-run-on-num{position:absolute;top:9px;left:11px;font:800 10px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#a477d4}
+#portfolio-intro-grid .mk-run-on-card h4{margin:6px 0 0;font:800 19px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#2B2230}
+#portfolio-intro-grid .mk-run-on-kanji{font-size:12px;font-weight:600;letter-spacing:0;color:#a477d4;margin-left:2px}
+#portfolio-intro-grid .mk-run-on-sub{font:700 8.5px/1.5 'Space Grotesk',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#5E5262;margin-bottom:4px;min-height:3em;display:flex;align-items:center;justify-content:center}
+#portfolio-intro-grid .mk-bento-mindset .mk-run-on-card p{font-size:12.5px;line-height:1.55;margin:0}
+@media(max-width:767px){#portfolio-intro-grid .mk-run-on-grid{grid-template-columns:1fr}#portfolio-intro-grid .mk-run-on-sub{min-height:0;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){#portfolio-intro-grid .mk-run-on-card{transition:none}#portfolio-intro-grid .mk-run-on-card:hover{transform:none}}
+html[data-theme="dark"] body #portfolio-intro-grid .mk-run-on{border-top-color:var(--dark-line)}
+html[data-theme="dark"] body #portfolio-intro-grid .mk-run-on-card{background:var(--dark-raised);border-color:var(--dark-line);box-shadow:none}
+html[data-theme="dark"] body #portfolio-intro-grid .mk-run-on-card h4{color:var(--dark-ink)}
+html[data-theme="dark"] body #portfolio-intro-grid :is(.mk-run-on-sub){color:var(--dark-muted)}
+html[data-theme="dark"] body #portfolio-intro-grid :is(.mk-run-on-num,.mk-run-on-kanji){color:var(--dark-accent)}
 #portfolio-intro-grid .mk-bento-mini-photo{height:118px;max-width:165px;width:100%;margin:0 auto 15px;border:2px solid #b995e4;border-radius:15px;overflow:hidden;box-shadow:0 10px 22px rgba(89,59,116,.18)}
 #portfolio-intro-grid .mk-bento-mini-photo img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
 #portfolio-intro-grid .mk-bento-bottom-copy{margin-top:auto!important}
@@ -3929,6 +3947,23 @@ html.mobile-classic body .mk-mobile-menu a:focus-visible,html.mobile-classic bod
   <p><strong>Building More Than Software.</strong></p>
   <p>I'm Driven By Curiosity, Hungry To Learn, And Committed To Continuous Growth. I Believe In <strong>Discipline, Consistency, And Embracing Pressure As A Privilege.</strong> I Value Meaningful Relationships, Enjoying The Journey, And Not Taking Myself Too Seriously.</p>
   <p>I'm Confident In My Abilities, Hungry To Expand My Knowledge, And Excited About What Lies Ahead. I Have Big Ambitions, High Standards, And The Discipline To Turn Them Into Reality.</p>
+  <div class="mk-run-on" role="group" aria-labelledby="mk-run-on-title">
+   <div class="mk-bento-eyebrow" id="mk-run-on-title">WHAT I RUN ON</div>
+   <div class="mk-run-on-grid">
+    <article class="mk-run-on-card">
+     <span class="mk-run-on-num" aria-hidden="true">01</span>
+     <h4>Kaizen <span class="mk-run-on-kanji" lang="ja">改善</span></h4>
+     <span class="mk-run-on-sub">Continuous improvement</span>
+     <p>Get a little better every day. A rep, a page, a commit. I don't wait for the big leap; I stack the small ones until they add up.</p>
+    </article>
+    <article class="mk-run-on-card">
+     <span class="mk-run-on-num" aria-hidden="true">02</span>
+     <h4>Antifragile</h4>
+     <span class="mk-run-on-sub">Stronger under pressure</span>
+     <p>Some things break under pressure and some get stronger. I try to be the second kind. Every setback is information for the next rep.</p>
+    </article>
+   </div>
+  </div>
   <div class="mk-bento-mini-photo mk-mindset-photo-rotator" role="group" aria-label="Rotating Mindset photos of personal growth, mentorship, and networking">
    
    <img loading="lazy" decoding="async" class="mk-mindset-frame is-active" data-deferred-src="assets/gym-locker-room-photo.png" alt="Gym locker-room mirror selfie"  decoding="async"/>
